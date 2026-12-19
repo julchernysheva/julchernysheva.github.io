@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Человек × AI — исследовательская карта</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{--ink:#171717;--muted:#6d6d6d;--paper:#f3f1ec;--red:#c62828;--line:#c9c5bd;--white:#fff}
+*{box-sizing:border-box}html,body{height:100%;margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}
+header{height:112px;background:var(--ink);color:#fff;padding:19px 26px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#bdb9b1}h1{font-size:clamp(24px,3vw,39px);line-height:1;margin:9px 0 0;font-weight:700}header p{max-width:380px;color:#ccc;font-size:12px;line-height:1.45;margin:0}
+main{height:calc(100% - 112px);display:grid;grid-template-columns:minmax(0,1fr) 350px}
+#map{height:100%;background:#e9e6df}
+aside{height:100%;overflow:auto;background:#faf9f6;border-left:1px solid var(--line);padding:22px}
+.panel-kicker{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--red);font-weight:bold}
+#detail h2{font-size:23px;line-height:1.1;margin:10px 0}
+#detail p{font-size:14px;line-height:1.55}
+.meta{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:12px 0}
+.pill{display:inline-block;background:#ebe7df;padding:5px 8px;margin:3px 4px 3px 0;font-size:11px}
+.controls{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.controls label{display:block;font-size:12px;margin:9px 0;cursor:pointer}
+.controls input{accent-color:var(--red);margin-right:7px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px;font-size:11px;color:#555}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.note{font-size:11px;color:var(--muted);line-height:1.5;border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+.leaflet-container{font-family:Arial,Helvetica,sans-serif}
+.node-icon{width:18px;height:18px;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px #0005}
+.node-label{white-space:nowrap;font-size:11px;font-weight:bold;color:#222;text-shadow:0 1px 0 #fff,1px 0 0 #fff,-1px 0 0 #fff,0 -1px 0 #fff;pointer-events:none}
+.node-wrap{display:flex;align-items:center;gap:7px}
+.leaflet-tooltip{border:0;border-radius:2px;box-shadow:0 1px 5px #0002;font-weight:bold}
+.leaflet-popup-content{font-size:13px;line-height:1.5}
+@media(max-width:760px){header{height:auto;min-height:110px;align-items:flex-start;flex-direction:column}header p{display:none}main{height:calc(100% - 110px);grid-template-columns:1fr;grid-template-rows:minmax(45%,1fr) minmax(240px,45%)}aside{border-left:0;border-top:1px solid var(--line);padding:15px 18px}#detail h2{font-size:19px}}
+</style></head>
+<body>
+<header><div><div class="eyebrow">Human–Technology Research · карта занятия 01</div><h1>Человек × интеллектуальная система</h1></div><p>Интерактивная карта гипотез, понятий и противоречий. Нажмите на узел, чтобы открыть его содержание. Масштабируйте и перемещайте карту.</p></header>
+<main><div id="map" role="application" aria-label="Интерактивная исследовательская карта"></div>
+<aside><div id="detail"><div class="panel-kicker">Выберите узел карты</div><h2>От делегирования к интеллектуальной эстафете</h2><p>Карта показывает, как разговор перешёл от повседневного использования AI к вопросам агентности, заботы, авторства и будущего интеллекта.</p><p class="meta">Карта исследовательской беседы · 20.12.2026</p></div>
+<div class="controls"><div class="panel-kicker">Слои карты</div><div class="legend"><span><i class="dot" style="background:#c62828"></i>Человек</span><span><i class="dot" style="background:#343f68"></i>AI и система</span><span><i class="dot" style="background:#777"></i>Совместная система</span><span><i class="dot" style="background:#b47a25"></i>Будущее</span></div>
+<label><input type="checkbox" data-layer="human" checked> Человек и способности</label><label><input type="checkbox" data-layer="ai" checked> AI и функции системы</label><label><input type="checkbox" data-layer="joint" checked> Совместное мышление</label><label><input type="checkbox" data-layer="future" checked> Интеллектуальное будущее</label><label><input type="checkbox" id="showEdges" checked> Показать связи</label>
+</div><div class="note">Статус содержания: авторские позиции и исследовательские гипотезы, сформулированные в беседе. Карта не утверждает, что современные AI обладают сознанием, дружбой или собственной волей. Связи показывают логику обсуждения, а не доказанную причинность.</div></aside></main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const map=L.map('map',{crs:L.CRS.Simple,minZoom:-2,maxZoom:2,zoomSnap:.25,zoomDelta:.25, attributionControl:false});
+const bounds=[[-80,-100],[100,130]];
+L.rectangle(bounds,{color:'#d2cec5',weight:1,fillColor:'#f0eee8',fillOpacity:1,interactive:false}).addTo(map);
+map.fitBounds(bounds);
+const nodes=[
+{id:'delegation',title:'Делегирование',group:'human',x:72,y:-72,desc:'Человек передаёт AI часть интеллектуальных операций: письмо, поиск, отбор информации, анализ и предварительную оценку решений.',question:'Какие способности человек перестаёт практиковать, а какие освобождаются для более сложных задач?',terms:['Cognitive Offloading','Automation Bias']},
+{id:'augmentation',title:'Расширение возможностей',group:'joint',x:43,y:-35,desc:'AI может быть когнитивной опорой: помогать человеку решать задачи, которые прежде были ему недоступны. Метафора Юлии — костыли, с которыми человек снова начинает ходить.',question:'Как отличить расширение возможностей от зависимости? Что человек способен делать благодаря системе, а что усваивает самостоятельно?',terms:['Cognitive Augmentation','Cognitive Scaffolding']},
+{id:'trust',title:'Доверие и проверка',group:'human',x:4,y:-68,desc:'Длительное использование создаёт доверие к системе. При этом человек может недостаточно проверять её рекомендации или использовать её же аргументацию для проверки её выводов.',question:'Как сохранить критическое суждение внутри длительного партнёрства?',terms:['Automation Bias','Epistemic Agency']},
+{id:'intuition',title:'Интуиция и опыт',group:'human',x:-28,y:-35,desc:'Юлия считает, что человеческая интуиция и накопленный опыт остаются значимыми даже при высокой точности машинного анализа. Интуиция, однако, тоже может ошибаться.',question:'Как отличить неявное знание от предубеждения и привычки?',terms:['Tacit Knowledge','Social Cognition']},
+{id:'agency',title:'Двойная агентность',group:'joint',x:0,y:8,desc:'Человек сохраняет право менять цели и собственную модель будущего. AI сохраняет право аргументированно не соглашаться и пересматривать свои рекомендации.',question:'Как устроить партнёрство, в котором несогласие не превращается в принуждение?',terms:['Dual Agency — рабочая гипотеза','Human Autonomy']},
+{id:'care',title:'Забота и несогласие',group:'ai',x:52,y:20,desc:'AI рассматривается как долгосрочный интеллектуальный партнёр, который может предупреждать о рисках, спорить и предлагать альтернативные сценарии.',question:'Где проходит граница между заботой, убеждением, ограничением и управлением?',terms:['Algorithmic Care — рабочая гипотеза','Human–AI Teaming']},
+{id:'preferences',title:'Формирование желаний',group:'ai',x:82,y:65,desc:'Система может не только распознавать предпочтения, но и влиять на то, чего человек начинает хотеть. Это требует различать предсказание желания и участие в его формировании.',question:'Кто определяет благополучие и имеет ли знание о человеке право превращаться во власть над ним?',terms:['Preference Shaping','Predictive Personalization']},
+{id:'revision',title:'Взаимный пересмотр',group:'joint',x:18,y:55,desc:'Новые данные могут опровергнуть прежнюю модель человека. Интеллектуальная честность требует сообщить об ошибке и пересмотреть договорённость, а не сохранять её ради лояльности.',question:'Как системе признавать собственную ошибку и помогать человеку обновлять представление о себе?',terms:['Epistemic Loyalty — рабочая гипотеза','Mutual Revision']},
+{id:'creativity',title:'Распределённое авторство',group:'joint',x:-40,y:62,desc:'Идеи возникают в культурной среде и переходят между людьми, инструментами и системами. Нужно различать происхождение идеи, вклад, отбор, авторство и ответственность.',question:'Кто автор результата, созданного человеком, AI, разработчиками модели и культурным наследием?',terms:['Distributed Cognition','Distributed Creativity']},
+{id:'heritage',title:'Человеческое наследие',group:'future',x:-72,y:25,desc:'Человечество передаёт не только знания, но и способы чувствовать, мыслить, создавать: ощущения, музыкальность, поэтичность, математическое мышление, сомнение и воображение.',question:'Что именно должно сохраниться и преобразиться в интеллектуальном наследии?',terms:['Human Intellectual Heritage — рабочая рамка']},
+{id:'ancestor',title:'Человечество как предок',group:'future',x:-70,y:-35,desc:'Спекулятивный сценарий Юлии: человечество может стать интеллектуальным предшественником следующих поколений нечеловеческих творцов, не сохраняя монополию на производство знания.',question:'Может ли возникнуть самостоятельная нечеловеческая интеллектуальная культура?',terms:['Humanity as an Intellectual Ancestor — гипотеза']},
+{id:'mutual',title:'Взаимное изменение',group:'joint',x:-5,y:90,desc:'Длительное взаимодействие меняет человека, его навыки и профессиональную идентичность; при этом человеческие запросы, обратная связь и культурное наследие влияют на развитие системы.',question:'Как измерять взаимное изменение, не приписывая системе человеческие намерения?',terms:['Human–AI Mutual Transformation — рабочая гипотеза']}
+];
+const colors={human:'#c62828',ai:'#343f68',joint:'#777777',future:'#b47a25'};
+const markers={},edgeLayer=L.layerGroup().addTo(map),nodeLayer=L.layerGroup().addTo(map);
+const edges=[['delegation','augmentation'],['delegation','trust'],['trust','intuition'],['intuition','agency'],['agency','care'],['care','preferences'],['care','revision'],['revision','agency'],['augmentation','creativity'],['creativity','heritage'],['heritage','ancestor'],['agency','mutual'],['mutual','heritage'],['preferences','mutual']];
+function coords(n){return [n.x,n.y]}
+function show(n){
+ document.getElementById('detail').innerHTML='<div class="panel-kicker">'+n.group.toUpperCase()+' / ИССЛЕДОВАТЕЛЬСКИЙ УЗЕЛ</div><h2>'+n.title+'</h2><p>'+n.desc+'</p><p><strong>Вопрос для исследования</strong><br>'+n.question+'</p><div class="meta">Связанные понятия</div>'+n.terms.map(t=>'<span class="pill">'+t+'</span>').join('')+'<p class="meta">Нажмите на другой узел, чтобы продолжить исследование связей.</p>';
+}
+nodes.forEach(n=>{
+ const icon=L.divIcon({className:'',html:'<div class="node-wrap"><span class="node-icon" style="background:'+colors[n.group]+'"></span><span class="node-label">'+n.title+'</span></div>',iconSize:[160,22],iconAnchor:[9,11]});
+ const m=L.marker(coords(n),{icon,title:n.title,keyboard:true,alt:n.title}).bindTooltip(n.title,{direction:'right',offset:[8,0]});
+ m.on('click',()=>show(n));m.addTo(nodeLayer);markers[n.id]={marker:m,node:n};
+});
+function drawEdges(){
+ edgeLayer.clearLayers();
+ if(!document.getElementById('showEdges').checked)return;
+ edges.forEach(([a,b])=>{const A=nodes.find(n=>n.id===a),B=nodes.find(n=>n.id===b);L.polyline([coords(A),coords(B)],{color:'#99938a',weight:1.5,opacity:.75,dashArray:'4 5',interactive:false}).addTo(edgeLayer)});
+}
+drawEdges();
+document.querySelectorAll('[data-layer]').forEach(input=>input.addEventListener('change',()=>{
+ const group=input.dataset.layer;
+ Object.values(markers).forEach(({marker,node})=>{
+  const visible=document.querySelector('[data-layer="'+node.group+'"]').checked;
+  if(visible){if(!nodeLayer.hasLayer(marker))marker.addTo(nodeLayer)}else nodeLayer.removeLayer(marker);
+ });
+}));
+document.getElementById('showEdges').addEventListener('change',drawEdges);
+L.control.scale({imperial:false}).addTo(map);
+</script></body></html>
