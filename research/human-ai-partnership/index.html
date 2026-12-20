@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Человек и интеллектуальный партнёр — ART.IS.YOU</title>
-<meta name="description" content="Интерактивная исследовательская схема первого занятия Human–Technology Research.">
+<meta name="description" content="Интерактивные исследовательские карты Human–Technology Research: интеллектуальное партнёрство и самостоятельность мышления.">
 <link rel="stylesheet" href="/assets/art-is-you/design-tokens.css">
 <link rel="stylesheet" href="/assets/art-is-you/desktop-baseline.css">
 <link rel="stylesheet" href="/assets/art-is-you/font-contract.css">
@@ -36,15 +36,41 @@ h1{font:400 clamp(34px,4.4vw,56px)/.98 'Source Sans 3',sans-serif;letter-spacing
 #concepts button{border:none;background:none;text-align:left;min-height:44px;font:inherit;font-size:14px;overflow-wrap:anywhere;cursor:pointer;color:inherit}
 #concepts button[aria-pressed=true]{color:var(--ui-accent)}
 @media(min-width:701px){#concepts{display:none}}
+
+.daynav{display:flex;gap:0;flex-wrap:wrap;border-top:1px solid var(--map-rule);margin:0 0 22px}
+.daynav button{font:600 16px/1.3 'Source Sans 3',sans-serif;color:var(--map-muted);border:0;border-bottom:2px solid transparent;background:none;padding:14px 28px 12px 0;margin-right:28px;cursor:pointer;text-align:left}
+.daynav button span{display:block;font:400 12px/1.4 'PT Mono',monospace;margin-top:3px}
+.daynav button[aria-pressed=true]{color:var(--map-blue);border-bottom-color:var(--map-blue)}
+.daynav button:focus-visible{outline:2px solid var(--map-blue);outline-offset:3px}
+.day-intro{font-size:15px;line-height:1.4;color:var(--map-muted);margin:8px 0 0}
+.graph-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,310px);gap:30px;align-items:start}
+.graph-main{min-width:0}
+#graph{height:570px;min-height:0}
+.detail{display:block;margin-top:23px;border-top:1px solid var(--map-rule);padding:16px 0 12px;min-width:0}
+.detail h3{margin:8px 0 16px}
+.detail p{font-size:17px;line-height:1.4}
+.detail blockquote{margin:12px 0 5px;padding:7px 0 7px 10px;border-left:1px solid var(--map-blue);font-size:15px;line-height:1.28;color:var(--map-ink);overflow-wrap:anywhere}
+.quote-source{font:400 10px/1.3 'PT Mono',monospace;color:var(--map-muted)}
+.summary{border-bottom:1px solid var(--map-rule);padding:24px 0}
+.summary h2{font-size:19px;margin:0 0 14px}
+.summary-lead{font-size:24px;line-height:1.25;max-width:950px;margin:0 0 22px}
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.summary-grid article{border-top:1px solid var(--map-rule);padding-top:10px}
+.summary-grid h3{margin:0 0 8px;font-size:17px;font-weight:600}
+.summary-grid p,.open-question{font-size:15px;line-height:1.45;color:var(--map-muted);margin:0}
+.open-question{margin-top:20px}
+@media(max-width:900px){.graph-layout{display:block}#graph{height:min(78vw,570px);min-height:300px}.detail{margin-top:12px}.summary-grid{grid-template-columns:1fr;gap:14px}}
+@media(max-width:700px){.daynav button{padding:10px 0;margin-right:12px;font-size:14px}.daynav button span{font-size:10px}.detail blockquote{font-size:14px}}
 </style>
 <link rel="canonical" href="https://artisyou.ru/research/human-ai-partnership/">
 <script src="/assets/art-is-you/header.js?v=research-8"></script>
+
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Диалог с машиной",
   "url": "https://artisyou.ru/research/human-ai-partnership/",
-  "description": "Интерактивная исследовательская схема первого занятия Human–Technology Research."
+  "description": "Интерактивные исследовательские карты Human–Technology Research: интеллектуальное партнёрство и самостоятельность мышления."
 }</script>
 </head>
 <body>
@@ -54,11 +80,14 @@ h1{font:400 clamp(34px,4.4vw,56px)/.98 'Source Sans 3',sans-serif;letter-spacing
 <div class="kicker">ART.IS.YOU / HUMAN–TECHNOLOGY RESEARCH / 01</div>
 <h1>Диалог с машиной</h1>
 <p>Человек и интеллектуальный партнёр</p>
-<p class="intro">Смысловая схема первого занятия: от делегирования интеллектуальной работы — к распределённому мышлению и гипотезе об интеллектуальной эстафете.</p>
+<p class="intro">Человеческая агентность, самостоятельность мышления и интеллектуальное партнёрство с машиной.</p>
+<nav class="daynav" aria-label="Дни исследования"><button type="button" data-day="1" aria-pressed="false">День 1 <span>Интеллектуальное партнёрство</span></button><button type="button" data-day="2" aria-pressed="true">День 2 <span>Самостоятельность мышления</span></button></nav>
 </header>
 <section class="scheme" aria-label="Круговая схема понятий и смысловых связей">
-<div class="scheme-head"><h2>Карта понятий и связей</h2><p>G6 · CIRCULAR GRAPH / LIEFLAT CHARTS</p></div>
-<div id="graph" role="img" aria-label="Круговая схема двенадцати связанных понятий"></div>
+<div class="scheme-head"><h2 id="day-heading">Карта понятий и связей</h2><p id="day-count">G6 · CIRCULAR GRAPH / LIEFLAT CHARTS</p></div>
+<p id="day-intro" class="day-intro"></p>
+<div class="graph-layout"><div class="graph-main">
+<div id="graph" role="img" aria-label="Круговая схема двенадцати связанных понятий выбранного дня"></div>
 <div id="concepts"></div>
 <div class="legend">
 <span><i style="background:#2c2927"></i>ЧЕЛОВЕК</span>
@@ -66,17 +95,20 @@ h1{font:400 clamp(34px,4.4vw,56px)/.98 'Source Sans 3',sans-serif;letter-spacing
 <span><i style="background:#b8b1a8"></i>СОВМЕСТНОЕ МЫШЛЕНИЕ</span>
 <span><i style="background:#064cff"></i>БУДУЩЕЕ</span>
 </div>
+</div>
 <div class="detail" aria-live="polite">
 <div><div class="detail-label">ВЫБРАННЫЙ УЗЕЛ</div><h3 id="detail-title">Делегирование</h3></div>
-<div><p id="detail-text">Человек передаёт AI часть интеллектуальных операций: письмо, поиск, отбор информации и предварительную оценку решений.</p><div class="terms" id="detail-terms">Cognitive Offloading · Automation Bias</div></div>
+<div><p id="detail-text">Человек передаёт AI часть интеллектуальных операций: письмо, поиск, отбор информации и предварительную оценку решений.</p><div class="terms" id="detail-terms">Cognitive Offloading · Automation Bias</div><blockquote id="detail-quote" hidden></blockquote><div id="detail-source" class="quote-source" hidden></div></div>
+</div>
 </div>
 </section>
+<section id="day-summary" class="summary" hidden><h2>Итоги дня</h2><p class="summary-lead">Рабочая гипотеза: рост производительности человека с ИИ не обязательно означает развитие его собственных способностей.</p><div class="summary-grid"><article><h3>Человек</h3><p>Самостоятельность требует собственного вывода, аргументации и независимых источников знания.</p></article><article><h3>Партнёрство</h3><p>ИИ не только отвечает: он обнаруживает слепые зоны и оспаривает предположения, оставаясь открытым к пересмотру.</p></article><article><h3>Проверка</h3><p>Сравнить группы с ИИ и без него, провести измерения до начала, сразу после прекращения использования, через неделю и месяц. Измерять самостоятельное мышление отдельно от результата совместной работы.</p></article></div><p class="open-question"><b>Открытый вопрос:</b> как отличить развитие мышления от скрытого направления к заранее заданному результату? Эксперимент не проведён.</p></section>
 <div class="footer"><span>СВЯЗИ ПОКАЗЫВАЮТ СМЫСЛОВЫЕ ОТНОШЕНИЯ, НЕ ПРИЧИННОСТЬ</span><span>RESEARCH MAP / PROPOSED</span></div>
 <a href="/research/#dialogue-with-machine">← Все исследования</a>
 </main>
 <script>
 const INK='#2c2927',PAPER='#efefea',MUTED='#695e58',RULE='#b8b1a8',BLUE='#064cff';
-const nodes=[
+const day1Nodes=[
 {id:'delegation',name:'Делегирование',group:'human',desc:'Человек передаёт AI часть интеллектуальных операций: письмо, поиск, отбор информации и предварительную оценку решений.',terms:'Cognitive Offloading · Automation Bias'},
 {id:'augmentation',name:'Расширение возможностей',group:'joint',desc:'AI может стать когнитивной опорой и помочь решать задачи, прежде недоступные человеку. Метафора Юлии — костыли, с которыми человек снова начинает ходить.',terms:'Cognitive Augmentation · Cognitive Scaffolding'},
 {id:'trust',name:'Доверие и проверка',group:'human',desc:'Длительное использование создаёт доверие к системе. Исследовательская проблема — как сохранить самостоятельную проверку её рекомендаций.',terms:'Automation Bias · Epistemic Agency'},
@@ -91,43 +123,62 @@ const nodes=[
 {id:'mutual',name:'Взаимное изменение',group:'joint',desc:'Длительное взаимодействие меняет человека, его навыки и профессиональную идентичность; человеческая обратная связь и культурное наследие влияют на развитие системы.',terms:'Human–AI Mutual Transformation — рабочая гипотеза'}
 ];
 const fill={human:INK,ai:MUTED,joint:RULE,future:BLUE};
-const edgePairs=[['delegation','augmentation'],['delegation','trust'],['trust','intuition'],['intuition','agency'],['agency','care'],['care','preferences'],['care','revision'],['revision','agency'],['augmentation','creativity'],['creativity','heritage'],['heritage','ancestor'],['agency','mutual'],['mutual','heritage'],['preferences','mutual'],['delegation','mutual']];
-const links=edgePairs.map(([source,target])=>({source,target,lineStyle:{width:1.15,color:RULE,opacity:.88,curveness:.28}}));
+const day1Edges=[['delegation','augmentation'],['delegation','trust'],['trust','intuition'],['intuition','agency'],['agency','care'],['care','preferences'],['care','revision'],['revision','agency'],['augmentation','creativity'],['creativity','heritage'],['heritage','ancestor'],['agency','mutual'],['mutual','heritage'],['preferences','mutual'],['delegation','mutual']];
+
+const day2Nodes=[{"id": "adaptation", "name": "Адаптация человека", "group": "human", "desc": "Интерфейс содержит представления его создателей; пользователь также адаптирует свои способы общения и работы к правилам системы.", "terms": "Technological mediation · Interface conventions", "quote": "Я приспосабливаюсь к их мышлению, к разговору с ними, к системе взаимодвижений, системе папок и так далее", "questions": "01–02"}, {"id": "reversibility", "name": "Возврат контроля", "group": "human", "desc": "Различаем возможность отключить систему, способность действовать без неё и время восстановления навыка. Обратимость — гипотеза для проверки, не доказанный эффект.", "terms": "Reversibility · Skill retention", "quote": "он способен адаптироваться и вернуться к привычному состоянию.", "questions": "03–07"}, {"id": "performance", "name": "Результат и способность", "group": "joint", "desc": "Отдельно измерять качество и скорость работы с ИИ и компетентность человека без ИИ. Краткосрочное улучшение результата не доказывает долгосрочное развитие.", "terms": "Human–AI performance · Skill retention", "quote": "можно считать технологию успешной, если она повышает производительность человека в краткосрочном прогнозе, но в длинном это очень плохо", "questions": "13–14"}, {"id": "autonomy", "name": "Самостоятельность мышления", "group": "human", "desc": "Способность сопоставить опыт и разные свидетельства, сформулировать и обосновать собственный вывод. Не тождественна формальному праву выбора.", "terms": "Epistemic agency · Autonomy", "quote": "важнее самостоятельность мышления, потому что самостоятельность мышления приводит к свободе выбора.", "questions": "23–28"}, {"id": "diversity", "name": "Множество источников", "group": "human", "desc": "Независимые люди, системы, природа и непосредственный опыт дают разные и противоречащие друг другу основания для рассуждения.", "terms": "Epistemic diversity · Independent sources", "quote": "Чем больше источников знаний различных, противоречащих друг другу, тем лучше.", "questions": "28–30"}, {"id": "complexity", "name": "Сложность мира", "group": "future", "desc": "Гипотеза: если одна система становится универсальным посредником, её упрощённые представления могут скрывать сложность мира.", "terms": "Technological mediation · Context", "quote": "Человек перестает замечать сложность системы, экосистемы, в которой он существует.", "questions": "24–26"}, {"id": "sparring", "name": "Интеллектуальный спарринг", "group": "joint", "desc": "Рабочая модель партнёрства: человек и ИИ могут менять направление разговора и формулировать новые вопросы; решения и ответственность необходимо различать.", "terms": "Intellectual Sparring — рабочая модель", "quote": "вопрос рождает вопрос, вопрос рождает вопрос, вопрос рождает вопрос, вопрос рождает новое решение", "questions": "15–19"}, {"id": "friction", "name": "Когнитивное сопротивление", "group": "ai", "desc": "ИИ оспаривает предположения, обнаруживает противоречия и предлагает альтернативные объяснения, не искажая факты.", "terms": "Cognitive friction · Counterarguments", "quote": "Да, должен создавать интеллектуальное противоречие и оспаривать мнение человека", "questions": "30–31"}, {"id": "manipulation", "name": "Граница манипуляции", "group": "ai", "desc": "Ощущение сопротивления само по себе не доказывает независимость системы. Рабочий критерий — возможность изменить направление и позицию на основании аргументов.", "terms": "Manipulation · Contestability", "quote": "Чувствует ли он сопротивление в процессе ответов или нет?", "questions": "32–33"}, {"id": "blindspots", "name": "Слепые зоны", "group": "joint", "desc": "Человек может пропускать источники, забывать наблюдения и не замечать собственных слабостей. ИИ тоже имеет ограничения, поэтому требуется взаимная проверка.", "terms": "Blind spots · Mutual revision", "quote": "Слепые зоны — это его негативные характеристики, его слабые зоны. И, конечно же, источники, которые он упускает из виду.", "questions": "34–36"}, {"id": "responsibility", "name": "Ответственность", "group": "human", "desc": "Позиция Юлии: ответственность принадлежит принимающему решение. Открытый исследовательский вопрос: как распределены реальная власть, формирование вариантов и ответственность.", "terms": "Responsibility · Decision authority", "quote": "Тот, кто принимает решение, ответственен за решение. Всегда", "questions": "19–22"}, {"id": "evidence", "name": "Проверка поведения", "group": "joint", "desc": "Диагностика: сопоставить декларации с действиями. Эксперимент с ИИ и без ИИ, исходные и повторные измерения, самостоятельные задания; выводы пока не проверены.", "terms": "Behavioural observation · Controlled experiment", "quote": "Человек сделал свой вывод, подкрепил своим опытом, проанализировал и сможет внятно объяснить, почему он сделал такой вывод.", "questions": "08–13, 36–37"}];
+const day2Edges=[["adaptation", "reversibility"], ["adaptation", "complexity"], ["reversibility", "performance"], ["performance", "evidence"], ["performance", "autonomy"], ["autonomy", "diversity"], ["autonomy", "responsibility"], ["diversity", "complexity"], ["diversity", "blindspots"], ["diversity", "friction"], ["sparring", "friction"], ["sparring", "blindspots"], ["sparring", "autonomy"], ["friction", "manipulation"], ["manipulation", "responsibility"], ["blindspots", "evidence"], ["responsibility", "evidence"], ["reversibility", "evidence"], ["complexity", "evidence"]];
+let nodes=day1Nodes,edgePairs=day1Edges;
+const makeLinks=()=>edgePairs.map(([source,target])=>({source,target,lineStyle:{width:1.15,color:RULE,opacity:.88,curveness:.28}}));
+
 const chart=echarts.init(document.getElementById('graph'));
 const compact=matchMedia('(max-width:700px)');
 const concepts=document.querySelector('#concepts');
-nodes.forEach((n,i)=>{
+function rebuildConcepts(){ concepts.innerHTML=''; nodes.forEach((n,i)=>{
   const button=document.createElement('button');
   button.textContent=String(i+1).padStart(2,'0')+' '+n.name;
   button.onclick=()=>selectNode(n.id);
   concepts.append(button);
-});
+}); }
 function draw(){
 chart.setOption({
 animationDuration:1200,animationEasing:'quarticOut',
 tooltip:{backgroundColor:INK,borderWidth:0,padding:[10,14],textStyle:{color:PAPER,fontFamily:'Source Sans 3',fontSize:12},formatter:p=>{const n=nodes.find(x=>x.id===p.data.id);return n?n.name+'<br><span style="color:#b8b1a8;font-size:11px">'+n.desc+'</span>':''}},
 series:[{
 type:'graph',layout:'circular',circular:{rotateLabel:false},
-left:compact.matches?24:116,right:compact.matches?24:116,top:40,bottom:40,roam:!compact.matches,
+left:compact.matches?24:108,right:compact.matches?24:108,top:40,bottom:40,roam:!compact.matches,
 data:nodes.map((n,i)=>({id:n.id,name:n.name,value:1,symbolSize:compact.matches?30:16,
   itemStyle:{color:fill[n.group],borderWidth:0},
   label:compact.matches?{show:true,position:'inside',formatter:String(i+1).padStart(2,'0'),fontSize:11,color:fill[n.group]===INK||fill[n.group]===BLUE?PAPER:INK}:
-    {show:true,position:i<3||i>8?'right':'left',distance:8,color:INK,fontFamily:'Source Sans 3',fontSize:12,fontWeight:600,formatter:()=>n.name.split(' ').join('\n')}
+    {show:true,position:i<3||i>8?'right':'left',distance:8,color:INK,fontFamily:'Source Sans 3',fontSize:14,fontWeight:600,formatter:()=>n.name.split(' ').join('\n')}
 })),
 
-links,
+links:makeLinks(),
 emphasis:{focus:'adjacency',lineStyle:{color:BLUE,opacity:1,width:2},itemStyle:{borderColor:BLUE,borderWidth:2},label:{show:true,color:INK,fontSize:13,fontWeight:700}},
 blur:{itemStyle:{opacity:.12},lineStyle:{opacity:.08}},
 lineStyle:{curveness:.28}
 }]
 });
 }
-draw();
 compact.addEventListener('change',()=>{chart.resize();draw()});
 function selectNode(id){
 [...concepts.children].forEach((button,i)=>button.setAttribute('aria-pressed',String(nodes[i].id===id)));
-const n=nodes.find(x=>x.id===id);if(!n)return;document.getElementById('detail-title').textContent=n.name;document.getElementById('detail-text').textContent=n.desc;document.getElementById('detail-terms').textContent=n.terms;}
-selectNode(nodes[0].id);
+const n=nodes.find(x=>x.id===id);if(!n)return;document.getElementById('detail-title').textContent=n.name;document.getElementById('detail-text').textContent=n.desc;document.getElementById('detail-terms').textContent=n.terms;
+const q=document.getElementById('detail-quote'), s=document.getElementById('detail-source');
+q.hidden=!n.quote; s.hidden=!n.quote; q.textContent=n.quote?'«'+n.quote+'»':'';
+const quoteQuestion={adaptation:1,reversibility:4,performance:14,autonomy:27,diversity:29,complexity:24,sparring:17,friction:31,manipulation:32,blindspots:35,responsibility:20,evidence:10};
+s.textContent=n.quote?'Юлия Чернышева · День 2 · ответ '+quoteQuestion[n.id]:'';
+}
+function setDay(day){
+const next=day===2; nodes=next?day2Nodes:day1Nodes;edgePairs=next?day2Edges:day1Edges;
+document.querySelectorAll('.daynav button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.day)===day)));
+document.getElementById('day-heading').textContent=next?'День 2. Самостоятельность мышления':'День 1. Интеллектуальное партнёрство';
+document.getElementById('day-count').textContent=nodes.length+' ПОНЯТИЙ / '+edgePairs.length+' СВЯЗЕЙ · G6 / LIEFLAT CHARTS';
+document.getElementById('day-intro').textContent=next?'37 ответов · исследовательские гипотезы и прямые цитаты автора.':'Смысловая схема первого занятия: от делегирования интеллектуальной работы — к распределённому мышлению и гипотезе об интеллектуальной эстафете.';
+document.getElementById('day-summary').hidden=!next;
+rebuildConcepts();chart.clear();draw();selectNode(next?'autonomy':nodes[0].id);
+}
+document.querySelectorAll('.daynav button').forEach(b=>b.addEventListener('click',()=>setDay(Number(b.dataset.day))));
+setDay(2);
 chart.on('click',p=>{if(p.dataType==='node')selectNode(p.data.id)});
 addEventListener('resize',()=>chart.resize());
 </script>
