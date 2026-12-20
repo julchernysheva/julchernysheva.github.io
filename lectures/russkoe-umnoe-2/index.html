@@ -3,6 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Русское умное — ART.IS.YOU</title>
+<meta name="author" content="Юлия Чернышева">
+<meta name="robots" content="noindex">
+<meta name="description" content="Презентация «Русское умное» доступна по запросу.">
 <link rel="canonical" href="https://artisyou.ru/lectures/russkoe-umnoe-2/">
 <link rel="stylesheet" href="/assets/art-is-you/desktop-baseline.css">
 <link rel="stylesheet" href="/assets/art-is-you/desktop-grid.css">
@@ -15,23 +18,9 @@
 <art-is-you-header></art-is-you-header>
 <main class="lecture-shell ay-page-shell">
 <div class="lecture-heading"><a href="/lectures/">← Лекции</a><h1>Русское умное</h1></div>
-<iframe title="Русское умное" allowfullscreen></iframe>
-<script>
-const viewer = document.querySelector('iframe');
-viewer.src = 'index-viewer.html' + location.search + location.hash;
-viewer.addEventListener('load', () => {
-  const win = viewer.contentWindow;
-  const sync = () => {
-    if (win.location.hash !== location.hash)
-      history.replaceState(null, '', location.pathname + location.search + win.location.hash);
-  };
-  win.addEventListener('hashchange', sync);
-  const replace = win.history.replaceState.bind(win.history);
-  win.history.replaceState = (...args) => { replace(...args); sync(); };
-  sync();
-  if (!location.hash || location.hash.startsWith('#slide-')) viewer.focus({preventScroll:true});
-});
-</script>
+<p>Интерактивная презентация доступна по запросу.</p>
+<p><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=julchernysheva%40gmail.com&amp;su=%D0%97%D0%B0%D0%BF%D1%80%D0%BE%D1%81%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%B0%20%D0%BA%20%D0%BF%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D0%B8%20%C2%AB%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B5%20%D1%83%D0%BC%D0%BD%D0%BE%D0%B5%C2%BB&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D1%80%D0%BE%D1%88%D1%83%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D0%B2%D0%B8%D1%82%D1%8C%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%20%D0%BA%20%D0%BF%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D0%B8%20%C2%AB%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%BE%D0%B5%20%D1%83%D0%BC%D0%BD%D0%BE%D0%B5%C2%BB.%0A%D0%9C%D0%BE%D0%B9%20Google-%D0%B0%D0%BA%D0%BA%D0%B0%D1%83%D0%BD%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%B4%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%B0%3A%20">Запросить презентацию ↗</a></p>
+
 </main>
 <footer class="ay-site-footer"></footer>
 </body></html>
