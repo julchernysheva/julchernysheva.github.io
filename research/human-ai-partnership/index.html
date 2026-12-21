@@ -122,6 +122,8 @@ h1{font:400 clamp(36px,4.4vw,60px)/1 'Source Sans 3',sans-serif;letter-spacing:-
 @media(max-width:900px){#day-layout[data-mode=overview] #concepts{max-height:360px}.overview-group{grid-column:1/-1}#day-layout[data-mode=overview] .graph-main #graph{height:clamp(380px,73vw,560px)}}@media(max-width:750px){.daynav button:nth-child(5){border-left:0;padding-left:0}.daynav button:nth-child(4){border-left:1px solid var(--map-rule)}}
 
 .reader-guide{display:grid;grid-template-columns:1.45fr 1fr;gap:5px 12px;border-top:1px solid var(--map-rule);padding:8px 0 0;margin-top:6px;color:var(--map-muted);font:400 13px/1.3 'Source Sans 3',sans-serif}.reader-guide h3{grid-column:1/-1;font:600 14px/1.2 'Source Sans 3',sans-serif;color:var(--map-ink);margin:0}.reader-keys{display:grid;grid-template-columns:1fr;gap:1px}.reader-guide p{margin:0}.reader-guide strong{color:var(--map-ink);font-weight:600}.theme-label{align-self:center;color:var(--map-muted);font:400 12px/1.2 'Source Sans 3',sans-serif;margin-right:3px}#day-layout[data-mode=overview] .graph-main #graph{height:clamp(390px,33vw,485px)}@media(max-width:900px){.reader-guide{grid-template-columns:1fr;gap:5px;font-size:13px}#day-layout[data-mode=overview] .graph-main #graph{height:clamp(360px,73vw,560px)}}
+
+.layout#day-layout{grid-template-columns:minmax(0,1fr);gap:16px}.graph-main{min-width:0}.graph-controls{align-items:center;gap:12px;justify-content:flex-end}#idea-picker{appearance:auto;max-width:245px;min-width:150px;padding:5px 8px;border:1px solid var(--map-rule);background:transparent;color:var(--map-ink);font:500 14px/1.2 'Source Sans 3',sans-serif;cursor:pointer}#idea-picker:focus-visible{outline:2px solid var(--map-blue);outline-offset:2px}@media(min-width:1150px){.layout#day-layout{grid-template-columns:minmax(0,1fr) minmax(290px,340px);gap:24px}#day-layout[data-mode=overview] .graph-main #graph{height:clamp(440px,39vw,550px)}}@media(max-width:600px){#idea-picker{max-width:100%;min-width:0;width:180px}.graph-controls{justify-content:space-between}}
 </style>
 <link rel="canonical" href="https://artisyou.ru/research/human-ai-partnership/">
 <script src="/assets/art-is-you/header.js?v=research-8"></script>
@@ -150,9 +152,9 @@ h1{font:400 clamp(36px,4.4vw,60px)/1 'Source Sans 3',sans-serif;letter-spacing:-
 </nav>
 </header>
 <section id="day-layout" class="layout" aria-label="Понятия и смысловые связи">
-<aside class="sidebar"><h2>Понятия из ответов</h2><div id="concepts" role="group" aria-label="Выбрать понятие"></div></aside>
+<div id="concepts" hidden></div>
 <div class="graph-main">
-<div class="graph-head"><h2 id="day-heading">Самостоятельность мышления</h2><div id="day-count" class="meta">12 понятий / 19 связей</div></div><div class="graph-controls"><button type="button" id="all-links" aria-pressed="false">Все связи</button></div>
+<div class="graph-head"><h2 id="day-heading">Самостоятельность мышления</h2><div id="day-count" class="meta">12 понятий / 19 связей</div></div><div class="graph-controls"><select id="idea-picker" aria-label="Выбрать идею"><option value="">Выбрать идею</option></select><button type="button" id="all-links" aria-pressed="false">Все связи</button></div>
 <div id="overview-themes" hidden role="group" aria-label="Темы трёх дней"><span class="theme-label">Темы трёх дней</span><button data-theme="0" type="button" aria-pressed="false">Цели</button><button data-theme="1" type="button" aria-pressed="false">Развитие</button><button data-theme="2" type="button" aria-pressed="false">Автономия</button><button data-theme="3" type="button" aria-pressed="false">Границы</button><button data-theme="4" type="button" aria-pressed="false">Право отказаться</button></div><div id="overview-insight" class="meta" hidden></div><div class="reader-guide" aria-labelledby="reader-guide-title"><h3 id="reader-guide-title">Как читать граф</h3><div class="reader-keys"><span><strong>Точки</strong> — идеи, возникшие в ходе диалога.</span><span><strong>Подписи</strong> — краткие названия этих идей.</span><span><strong>Линии</strong> — связи между идеями.</span><span><strong>Синие линии</strong> — связи между днями или с выбранной идеей.</span></div><p>Выберите день или тему исследования. Нажмите на точку, чтобы прочитать вопрос системы, ответ человека и исследовательскую интерпретацию.</p></div><div id="graph" role="img" aria-label="Единый круговой граф трёх дней с фильтрами"></div>
 <div class="legend" id="daily-legend">
 <span><i style="background:#2c2927"></i>ЧЕЛОВЕК</span>
@@ -257,9 +259,10 @@ function draw(){
  links:makeLinks(),emphasis:{focus:'adjacency',lineStyle:{color:BLUE,opacity:1,width:2},itemStyle:{borderColor:BLUE,borderWidth:2},label:{show:true,color:INK,fontSize:14,fontWeight:700}},blur:{itemStyle:{opacity:.12},lineStyle:{opacity:.08}},lineStyle:{curveness:.28}}]});
 }
 function rebuildConcepts(){
- concepts.replaceChildren();
+ concepts.replaceChildren();const picker=document.querySelector("#idea-picker");picker.replaceChildren(new Option("Выбрать идею", ""));let optgroup=null;
  nodes.forEach((n,i)=>{
  if(dayFilter&&n.day!==dayFilter)return;
+ if(i%12===0){optgroup=document.createElement("optgroup");optgroup.label="День "+n.day;picker.append(optgroup)}if(optgroup)optgroup.append(new Option(n.name,String(i)));
  if(currentDay===5&&!dayFilter&&i%12===0){const heading=document.createElement("div");heading.className="overview-group";heading.textContent="ДЕНЬ "+n.day;concepts.append(heading);}
  const b=document.createElement('button');b.type='button';b.dataset.index=i;b.setAttribute('aria-pressed','false');
  const dot=document.createElement('span');dot.className='dot day-dot-'+(n.day||currentDay);dot.style.background=currentDay===5?dayColors[n.day-1]:fill[n.group];
@@ -279,7 +282,7 @@ function setLayer(layer){
 function selectConcept(i){if(currentDay===5){allLinks=false;overviewTheme=-1;themeButtons();document.querySelector("#all-links").setAttribute("aria-pressed","false")}showQuote(i)}
 function showQuote(i,preserveLayer=false){
  if(i<0||i>=nodes.length)return;
- selected=i;const n=nodes[i];
+ selected=i;const n=nodes[i];document.querySelector("#idea-picker").value=String(i);
  if((!popup.open&&!preserveLayer)||!n.quote&&activeLayer==='dialogue')activeLayer=n.quote?'dialogue':'research';
  document.querySelector('#popup-description').textContent=n.desc;
  document.querySelector('#popup-terms').textContent=n.terms;
@@ -311,6 +314,7 @@ function setDay(day){
 document.querySelectorAll('[data-jump-day]').forEach(b=>b.addEventListener('click',()=>{setDay(Number(b.dataset.jumpDay));showQuote(nodes.findIndex(n=>n.id===b.dataset.jumpNode));document.querySelector('.daynav').scrollIntoView({block:'start',behavior:reduceMotion.matches?'instant':'smooth'})}));
 document.querySelectorAll('.daynav button').forEach(b=>b.addEventListener('click',()=>setDay(Number(b.dataset.day))));
 document.querySelectorAll('.popup-tabs button').forEach(b=>b.addEventListener('click',()=>setLayer(b.dataset.layer)));
+document.querySelector('#idea-picker').addEventListener('change',e=>{if(e.target.value!=='')selectConcept(Number(e.target.value))});
 document.querySelector('#overview-themes').addEventListener('click',e=>{const b=e.target.closest('button[data-theme]');if(!b)return;const t=Number(b.dataset.theme);if(dayFilter)setDay(5);overviewTheme=t;allLinks=false;themeButtons();document.querySelector('#all-links').setAttribute('aria-pressed','false');const id=themes[overviewTheme].ids[0];showQuote(nodes.findIndex(n=>n.id===id))});
 document.querySelector('#all-links').addEventListener('click',()=>{if(currentDay===5){overviewTheme=-1;themeButtons()}allLinks=!allLinks;document.querySelector('#all-links').setAttribute('aria-pressed',String(allLinks));if(selected!==null){const related=connectedIds();[...concepts.querySelectorAll("button")].forEach(b=>{const j=Number(b.dataset.index);b.classList.toggle('related',!allLinks&&j!==selected&&related.has(nodes[j].id))})}draw()});
 document.querySelector('#close-popup').addEventListener('click',()=>popup.close());
