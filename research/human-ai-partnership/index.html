@@ -128,13 +128,42 @@ h1{font:400 clamp(36px,4.4vw,60px)/1 'Source Sans 3',sans-serif;letter-spacing:-
 <link rel="canonical" href="https://artisyou.ru/research/human-ai-partnership/">
 <script src="/assets/art-is-you/header.js?v=research-8"></script>
 
-<script type="application/ld+json">{
+<script type="application/ld+json">
+{
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Диалог с машиной",
-  "url": "https://artisyou.ru/research/human-ai-partnership/",
-  "description": "Интерактивные исследовательские карты Human–Technology Research: интеллектуальное партнёрство и самостоятельность мышления."
-}</script>
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Диалог с машиной",
+      "url": "https://artisyou.ru/research/human-ai-partnership/",
+      "description": "Интерактивные исследовательские карты Human–Technology Research: интеллектуальное партнёрство и самостоятельность мышления.",
+      "@id": "https://artisyou.ru/research/human-ai-partnership/#webpage",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://artisyou.ru/#website",
+        "name": "ART.IS.YOU",
+        "url": "https://artisyou.ru/",
+        "author": {
+          "@type": "Person",
+          "@id": "https://artisyou.ru/about/#person",
+          "name": "Юлия Чернышева",
+          "url": "https://artisyou.ru/about/"
+        }
+      },
+      "contributor": {
+        "@type": "Role",
+        "roleName": "Участник исследования, автор ответов в диалоге",
+        "contributor": {
+          "@type": "Person",
+          "@id": "https://artisyou.ru/about/#person",
+          "name": "Юлия Чернышева",
+          "url": "https://artisyou.ru/about/"
+        }
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <art-is-you-header></art-is-you-header>
