@@ -139,11 +139,11 @@ h1{font:400 clamp(36px,4.4vw,60px)/1 'Source Sans 3',sans-serif;letter-spacing:-
 <div class="kicker">ART.IS.YOU / HUMAN–TECHNOLOGY RESEARCH</div>
 <h1>Диалог с машиной</h1>
 <p class="research-lead">Где проходит граница между интеллектуальным партнёрством с ИИ и потерей самостоятельности мышления? Система задаёт вопросы, человек отвечает. Граф фиксирует связи между его идеями.</p>
-<nav class="daynav" aria-label="Дни исследования">
+<nav class="daynav" aria-label="Фильтры единого графа">
+<button type="button" data-day="5" aria-pressed="true"><small>ВСЕ ДНИ</small>Единый граф</button>
 <button type="button" data-day="1" aria-pressed="false"><small><i class="day-shape day-shape-1"></i>ДЕНЬ 1</small>Интеллектуальное партнёрство</button>
 <button type="button" data-day="2" aria-pressed="false"><small><i class="day-shape day-shape-2"></i>ДЕНЬ 2</small>Самостоятельность мышления</button>
-<button type="button" data-day="3" aria-pressed="true"><small><i class="day-shape day-shape-3"></i>ДЕНЬ 3</small>Самоопределение и развитие</button>
-<button type="button" data-day="5" aria-pressed="false"><small>ОБЩИЙ ГРАФ</small>Три дня · один круг</button>
+<button type="button" data-day="3" aria-pressed="false"><small><i class="day-shape day-shape-3"></i>ДЕНЬ 3</small>Самоопределение и развитие</button>
 <button type="button" data-day="4" aria-pressed="false"><small>СИНТЕЗ</small>Неочевидные связи</button>
 </nav>
 </header>
@@ -151,7 +151,7 @@ h1{font:400 clamp(36px,4.4vw,60px)/1 'Source Sans 3',sans-serif;letter-spacing:-
 <aside class="sidebar"><h2>Понятия</h2><div id="concepts" role="group" aria-label="Выбрать понятие"></div></aside>
 <div class="graph-main">
 <div class="graph-head"><h2 id="day-heading">Самостоятельность мышления</h2><div id="day-count" class="meta">12 понятий / 19 связей</div></div><div class="graph-controls"><button type="button" id="all-links" aria-pressed="false">Все связи</button></div>
-<div id="overview-themes" hidden role="group" aria-label="Сквозные темы"><button data-theme="0" type="button" aria-pressed="false">Цели</button><button data-theme="1" type="button" aria-pressed="false">Развитие</button><button data-theme="2" type="button" aria-pressed="false">Автономия</button><button data-theme="3" type="button" aria-pressed="false">Границы</button><button data-theme="4" type="button" aria-pressed="false">Право отказаться</button></div><div id="overview-insight" class="meta" hidden></div><div id="graph" role="img" aria-label="Круговой граф выбранного дня"></div>
+<div id="overview-themes" hidden role="group" aria-label="Сквозные темы"><button data-theme="0" type="button" aria-pressed="false">Цели</button><button data-theme="1" type="button" aria-pressed="false">Развитие</button><button data-theme="2" type="button" aria-pressed="false">Автономия</button><button data-theme="3" type="button" aria-pressed="false">Границы</button><button data-theme="4" type="button" aria-pressed="false">Право отказаться</button></div><div id="overview-insight" class="meta" hidden></div><div id="graph" role="img" aria-label="Единый круговой граф трёх дней с фильтрами"></div>
 <div class="legend" id="daily-legend">
 <span><i style="background:#2c2927"></i>ЧЕЛОВЕК</span>
 <span><i style="background:#695e58"></i>AI / СИСТЕМА</span>
@@ -229,14 +229,14 @@ const themes=[
 const daySymbol=['circle','diamond','roundRect'],dayColors=[INK,MUTED,BLUE];
 const featured=new Set(themes.flatMap(t=>t.ids));
 const overviewNodes=[day1Nodes,day2Nodes,day3Nodes].flatMap((day,i)=>{const marks=themes.map(t=>t.ids[i]),rest=day.filter(n=>!marks.includes(n.id));let j=0,k=0;return Array.from({length:12},(_,p)=>[0,2,4,7,9].includes(p)?((id)=>day.find(n=>n.id===id))(marks[j++]):rest[k++]).map(n=>({...n,day:i+1}));});
-const overviewLinks=[...day1Edges,...day2Edges,...day3Edges];const overviewCross=themes.flatMap((t,i)=>t.ids.slice(1).map((id,j)=>({source:t.ids[j],target:id,theme:i})));let overviewTheme=-1;
-function themeButtons(){document.querySelectorAll('#overview-themes button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.theme)===overviewTheme)));document.querySelector('#overview-insight').textContent=overviewTheme>=0?themes[overviewTheme].text:'Пять сквозных гипотез · 10 связей между днями';}
-function overviewRelated(){const id=nodes[selected]?.id,ids=new Set();if(overviewTheme>=0)themes[overviewTheme].ids.forEach(x=>ids.add(x));else if(!allLinks&&id){ids.add(id);[...overviewLinks,...overviewCross.map(l=>[l.source,l.target])].forEach(([a,b])=>{if(a===id||b===id){ids.add(a);ids.add(b)}});const t=themes.find(t=>t.ids.includes(id));if(t)t.ids.forEach(x=>ids.add(x));}return ids}
-function drawOverview(){const small=compact.matches,focused=overviewTheme>=0||!allLinks&&selected!==null,near=overviewRelated(),id=nodes[selected]?.id;
- const cross=overviewCross.map(l=>{const on=overviewTheme>=0?l.theme===overviewTheme:!focused||near.has(l.source)&&near.has(l.target);return {source:l.source,target:l.target,lineStyle:{width:on?1.9:1,color:BLUE,opacity:on?.97:.10,curveness:.12}}});
- const within=overviewLinks.map(([source,target])=>{const on=focused&&overviewTheme<0&&(source===id||target===id);return {source,target,lineStyle:{width:on?1.8:1,color:on?BLUE:RULE,opacity:on?.95:focused?.12:.65,curveness:.28}}});
+const overviewLinks=[...day1Edges,...day2Edges,...day3Edges];const overviewCross=themes.flatMap((t,i)=>t.ids.slice(1).map((id,j)=>({source:t.ids[j],target:id,theme:i})));let overviewTheme=-1,dayFilter=0;
+function themeButtons(){document.querySelectorAll('#overview-themes button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.theme)===overviewTheme)));document.querySelector('#overview-insight').textContent=overviewTheme>=0?themes[overviewTheme].text:dayFilter?'День '+dayFilter+' · остальные дни остаются на карте':'Пять сквозных гипотез · 10 связей между днями';}
+function overviewRelated(){const id=nodes[selected]?.id,ids=new Set();if(dayFilter)nodes.filter(n=>n.day===dayFilter).forEach(n=>ids.add(n.id));if(overviewTheme>=0)themes[overviewTheme].ids.forEach(x=>ids.add(x));else if(!allLinks&&id){ids.add(id);[...overviewLinks,...overviewCross.map(l=>[l.source,l.target])].forEach(([a,b])=>{if(a===id||b===id){ids.add(a);ids.add(b)}});const t=themes.find(t=>t.ids.includes(id));if(t)t.ids.forEach(x=>ids.add(x));}return ids}
+function drawOverview(){const small=compact.matches,focused=dayFilter>0||overviewTheme>=0||!allLinks&&selected!==null,near=overviewRelated(),id=nodes[selected]?.id;
+ const cross=overviewCross.map(l=>{const on=overviewTheme>=0?l.theme===overviewTheme:dayFilter>0?nodes.find(n=>n.id===l.source).day===dayFilter||nodes.find(n=>n.id===l.target).day===dayFilter:!focused||near.has(l.source)&&near.has(l.target);return {source:l.source,target:l.target,lineStyle:{width:on?1.9:1,color:BLUE,opacity:on?.97:.10,curveness:.12}}});
+ const within=overviewLinks.map(([source,target])=>{const on=focused&&overviewTheme<0&&!allLinks&&(source===id||target===id);const inDay=dayFilter>0&&nodes.find(n=>n.id===source).day===dayFilter;return {source,target,lineStyle:{width:on?1.8:inDay?1.3:1,color:on?BLUE:RULE,opacity:on?.95:inDay?.95:focused?.12:.65,curveness:.28}}});
  chart.setOption({animationDuration:reduceMotion.matches?0:280,animationDurationUpdate:reduceMotion.matches?0:220,tooltip:{show:true,confine:true,formatter:p=>p.dataType==='node'?p.name:''},series:[{type:'graph',layout:'circular',circular:{rotateLabel:false},left:small?35:100,right:small?35:100,top:small?38:65,bottom:small?38:65,roam:false,
- data:nodes.map((n,i)=>({id:n.id,name:n.name,symbol:daySymbol[n.day-1],symbolSize:featured.has(n.id)?18:12,itemStyle:{color:focused&&near.has(n.id)?BLUE:dayColors[n.day-1],opacity:focused&&!near.has(n.id)?.18:1,borderColor:PAPER,borderWidth:n.id===id?2:0},label:{show:small?featured.has(n.id)&&focused&&near.has(n.id):focused?near.has(n.id):featured.has(n.id),position:i<9||i>27?'right':'left',distance:7,color:INK,fontFamily:'Source Sans 3',fontSize:small?10:12,lineHeight:13,fontWeight:500,formatter:()=>n.name.split(' ').join('\n')}})),labelLayout:{hideOverlap:true},links:[...within,...cross],emphasis:{focus:'adjacency',lineStyle:{color:BLUE,opacity:1,width:2},label:{show:true,color:INK}},blur:{itemStyle:{opacity:.12},lineStyle:{opacity:.08}}}]});
+ data:nodes.map((n,i)=>({id:n.id,name:n.name,symbol:daySymbol[n.day-1],symbolSize:featured.has(n.id)?18:12,itemStyle:{color:overviewTheme>=0&&near.has(n.id)||!allLinks&&n.id===id?BLUE:dayColors[n.day-1],opacity:focused&&!near.has(n.id)?.18:1,borderColor:PAPER,borderWidth:n.id===id?2:0},label:{show:small?featured.has(n.id)&&focused&&near.has(n.id):focused?near.has(n.id):featured.has(n.id),position:i<9||i>27?'right':'left',distance:7,color:INK,fontFamily:'Source Sans 3',fontSize:small?10:12,lineHeight:13,fontWeight:500,formatter:()=>n.name.split(' ').join('\n')}})),labelLayout:{hideOverlap:true},links:[...within,...cross],emphasis:{focus:'adjacency',lineStyle:{color:BLUE,opacity:1,width:2},label:{show:true,color:INK}},blur:{itemStyle:{opacity:.12},lineStyle:{opacity:.08}}}]});
 }
 
 function connectedIds(){if(currentDay===5)return overviewRelated();const id=nodes[selected]?.id,ids=new Set(id?[id]:[]);if(id)edgePairs.forEach(([a,b])=>{if(a===id)ids.add(b);if(b===id)ids.add(a)});return ids}
@@ -257,10 +257,11 @@ function draw(){
 function rebuildConcepts(){
  concepts.replaceChildren();
  nodes.forEach((n,i)=>{
- if(currentDay===5&&i%12===0){const heading=document.createElement("div");heading.className="overview-group";heading.textContent="ДЕНЬ "+n.day;concepts.append(heading);}
- const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');
+ if(dayFilter&&n.day!==dayFilter)return;
+ if(currentDay===5&&!dayFilter&&i%12===0){const heading=document.createElement("div");heading.className="overview-group";heading.textContent="ДЕНЬ "+n.day;concepts.append(heading);}
+ const b=document.createElement('button');b.type='button';b.dataset.index=i;b.setAttribute('aria-pressed','false');
  const dot=document.createElement('span');dot.className='dot day-dot-'+(n.day||currentDay);dot.style.background=currentDay===5?dayColors[n.day-1]:fill[n.group];
- const label=document.createElement('span');label.className='label'; label.textContent=(compact.matches?String(i+1)+'. ':'')+n.name;
+ const label=document.createElement('span');label.className='label'; label.textContent=(compact.matches?String(dayFilter?i%12+1:i+1)+'. ':'')+n.name;
  const chev=document.createElement('span');chev.className='chev';chev.textContent='↗';chev.setAttribute('aria-hidden','true');
  b.append(dot,label,chev);b.addEventListener('click',()=>selectConcept(i));concepts.append(b);
  });
@@ -281,14 +282,14 @@ function showQuote(i,preserveLayer=false){
  document.querySelector('#popup-description').textContent=n.desc;
  document.querySelector('#popup-terms').textContent=n.terms;
  setLayer(activeLayer);
- const related=connectedIds();[...concepts.querySelectorAll("button")].forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===i));b.classList.toggle('related',!allLinks&&j!==i&&related.has(nodes[j].id))});
+ const related=connectedIds();[...concepts.querySelectorAll("button")].forEach(b=>{const j=Number(b.dataset.index);b.setAttribute('aria-pressed',String(j===i));b.classList.toggle('related',!allLinks&&j!==i&&related.has(nodes[j].id))});
  document.querySelector('#popup-title').textContent=n.name;
  const q=document.querySelector('#popup-quote'),source=document.querySelector('#popup-source'),status=document.querySelector('#popup-status');
  q.hidden=!n.quote;source.hidden=!n.quote;status.hidden=!!n.quote;document.querySelector('#popup-question-block').hidden=!systemQuestions[n.id];document.querySelector('#popup-question').textContent=systemQuestions[n.id]||'';
  q.textContent=n.quote?'«'+n.quote+'»':'';
  source.textContent=n.quote?((n.day||currentDay)===3?'Юлия Чернышева · День 3 · редакция устной речи':(n.day||currentDay)===1?'Юлия Чернышева · День 1 · редакция устной речи':'Юлия Чернышева · День 2 · ответ '+quoteQuestion[n.id]+' · редакция устной речи'):'';
- document.querySelector('#popup-index').textContent=(i+1)+' / '+nodes.length;
- document.querySelector('#prev-quote').disabled=i===0;document.querySelector('#next-quote').disabled=i===nodes.length-1;
+ const inDay=dayFilter&&n.day===dayFilter;document.querySelector('#popup-index').textContent=inDay?(i%12+1)+' / 12':(i+1)+' / '+nodes.length;
+ document.querySelector('#prev-quote').disabled=inDay?i%12===0:i===0;document.querySelector('#next-quote').disabled=inDay?i%12===11:i===nodes.length-1;
  if(!popup.open){if(wide.matches)popup.setAttribute('open','');else popup.showModal()}
  draw();animateLayer();
 }
@@ -296,30 +297,30 @@ function setDay(day){
  if(popup.open)popup.close();
  document.querySelectorAll('.daynav button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.day)===day)));
  document.querySelector('#day-layout').hidden=day===4;document.querySelector('#dynamics').hidden=day!==4;
- document.querySelector('#day-layout').dataset.mode=day===5?'overview':'day';document.querySelector('#overview-themes').hidden=day!==5;document.querySelector('#overview-insight').hidden=day!==5;document.querySelector('#overview-legend').hidden=day!==5;document.querySelector('#daily-legend').hidden=day===5;
- if(day===4){currentDay=4;return}
- currentDay=day;selected=null;overviewTheme=-1;allLinks=day===5;
- if(day===5){nodes=overviewNodes;edgePairs=[...overviewLinks,...overviewCross.map(l=>[l.source,l.target])];document.querySelector('#all-links').setAttribute('aria-pressed','true');document.querySelector('#day-heading').textContent='Три дня · один круг';document.querySelector('#day-count').textContent='36 понятий / 62 связи';themeButtons();rebuildConcepts();chart.clear();chart.resize();if(wide.matches)showQuote(0);else draw();return}document.querySelector('#all-links').setAttribute('aria-pressed','false');
- nodes=[day1Nodes,day2Nodes,day3Nodes][day-1];edgePairs=[day1Edges,day2Edges,day3Edges][day-1];
- document.querySelector('#day-heading').textContent=['Интеллектуальное партнёрство','Самостоятельность мышления','Самоопределение и развитие'][day-1];
- document.querySelector('#day-count').textContent=nodes.length+' понятий / '+edgePairs.length+' связей';
- rebuildConcepts();chart.clear();chart.resize();if(wide.matches)showQuote(0);else draw();
+ if(day===4){currentDay=4;return;}
+ const wasOverview=currentDay===5;currentDay=5;dayFilter=day===5?0:day;overviewTheme=-1;allLinks=true;selected=null;
+ document.querySelector('#day-layout').dataset.mode='overview';document.querySelector('#overview-themes').hidden=false;document.querySelector('#overview-insight').hidden=false;document.querySelector('#overview-legend').hidden=false;document.querySelector('#daily-legend').hidden=true;
+ nodes=overviewNodes;edgePairs=[...overviewLinks,...overviewCross.map(l=>[l.source,l.target])];
+ document.querySelector('#all-links').setAttribute('aria-pressed','true');
+ document.querySelector('#day-heading').textContent=dayFilter?['Интеллектуальное партнёрство','Самостоятельность мышления','Самоопределение и развитие'][dayFilter-1]:'Единый граф · три дня';
+ document.querySelector('#day-count').textContent=dayFilter?'12 понятий / '+[day1Edges,day2Edges,day3Edges][dayFilter-1].length+' связей внутри дня':'36 понятий / 62 связи';
+ themeButtons();rebuildConcepts();if(!wasOverview)chart.resize();if(wide.matches)showQuote(dayFilter?(dayFilter-1)*12:0);else draw();
 }
 document.querySelectorAll('[data-jump-day]').forEach(b=>b.addEventListener('click',()=>{setDay(Number(b.dataset.jumpDay));showQuote(nodes.findIndex(n=>n.id===b.dataset.jumpNode));document.querySelector('.daynav').scrollIntoView({block:'start',behavior:reduceMotion.matches?'instant':'smooth'})}));
 document.querySelectorAll('.daynav button').forEach(b=>b.addEventListener('click',()=>setDay(Number(b.dataset.day))));
 document.querySelectorAll('.popup-tabs button').forEach(b=>b.addEventListener('click',()=>setLayer(b.dataset.layer)));
-document.querySelector('#overview-themes').addEventListener('click',e=>{const b=e.target.closest('button[data-theme]');if(!b)return;overviewTheme=Number(b.dataset.theme);allLinks=false;themeButtons();document.querySelector('#all-links').setAttribute('aria-pressed','false');const id=themes[overviewTheme].ids[0];showQuote(nodes.findIndex(n=>n.id===id))});
-document.querySelector('#all-links').addEventListener('click',()=>{if(currentDay===5){overviewTheme=-1;themeButtons()}allLinks=!allLinks;document.querySelector('#all-links').setAttribute('aria-pressed',String(allLinks));if(selected!==null){const related=connectedIds();[...concepts.querySelectorAll("button")].forEach((b,j)=>b.classList.toggle('related',!allLinks&&j!==selected&&related.has(nodes[j].id)))}draw()});
+document.querySelector('#overview-themes').addEventListener('click',e=>{const b=e.target.closest('button[data-theme]');if(!b)return;const t=Number(b.dataset.theme);if(dayFilter)setDay(5);overviewTheme=t;allLinks=false;themeButtons();document.querySelector('#all-links').setAttribute('aria-pressed','false');const id=themes[overviewTheme].ids[0];showQuote(nodes.findIndex(n=>n.id===id))});
+document.querySelector('#all-links').addEventListener('click',()=>{if(currentDay===5){overviewTheme=-1;themeButtons()}allLinks=!allLinks;document.querySelector('#all-links').setAttribute('aria-pressed',String(allLinks));if(selected!==null){const related=connectedIds();[...concepts.querySelectorAll("button")].forEach(b=>{const j=Number(b.dataset.index);b.classList.toggle('related',!allLinks&&j!==selected&&related.has(nodes[j].id))})}draw()});
 document.querySelector('#close-popup').addEventListener('click',()=>popup.close());
 document.querySelector('#prev-quote').addEventListener('click',()=>showQuote(selected-1));
 document.querySelector('#next-quote').addEventListener('click',()=>showQuote(selected+1));
 popup.addEventListener('click',e=>{if(!wide.matches&&e.target===popup){const r=popup.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)popup.close()}});
-popup.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();showQuote(selected-1)}else if(e.key==='ArrowRight'){e.preventDefault();showQuote(selected+1)}});
+popup.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();if(!document.querySelector('#prev-quote').disabled)showQuote(selected-1)}else if(e.key==='ArrowRight'){e.preventDefault();if(!document.querySelector('#next-quote').disabled)showQuote(selected+1)}});
 chart.on('click',p=>{if(p.dataType==='node')selectConcept(nodes.findIndex(n=>n.id===p.data.id))});
 compact.addEventListener('change',()=>{if(currentDay===4)return;chart.resize();rebuildConcepts();draw()});
-wide.addEventListener('change',()=>{if(currentDay===4)return;if(popup.open)popup.close();chart.resize();if(wide.matches)showQuote(selected??0,true);else draw()});
+wide.addEventListener('change',()=>{if(currentDay===4)return;if(popup.open)popup.close();chart.resize();if(wide.matches)showQuote(selected??(dayFilter?(dayFilter-1)*12:0),true);else draw()});
 addEventListener('resize',()=>chart.resize());
-setDay(3);
+setDay(5);
 </script>
 </body>
 </html>
