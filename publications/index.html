@@ -245,4 +245,61 @@ body.publications-index-page .publications-heart-visual img{display:block;width:
 </main>
 <footer class="ay-site-footer"><div class="ay-site-footer__bar"><span>ART.IS.YOU / INDEPENDENT PLATFORM</span><span>ART / AI / MEMORY / AUTHORSHIP</span></div><div class="ay-site-footer__grid"></div><div class="ay-site-footer__bottom"></div></footer><script src="/assets/art-is-you/footer.js?v=unified-20260820"></script>
 <link rel="stylesheet" href="/assets/art-is-you/page-intro-system.css?v=3">
-<link href="/assets/art-is-you/global-typography-lock.css?v=3" rel="stylesheet" type="text/css"/><link href="/assets/art-is-you/global-spacing-lock.css?v=3" rel="stylesheet" type="text/css"/><link href="/assets/art-is-you/cross-page-shell-fix.css?v=1" rel="stylesheet" type="text/css"/><link href="/assets/art-is-you/publications-master-cycle.css?v=1" rel="stylesheet" type="text/css"/><link rel="stylesheet" href="/assets/art-is-you/five-degree-typography.css?v=1"><link rel="stylesheet" href="/assets/art-is-you/wave-b-editorial-desktop.css?v=step2"/><script defer src="/assets/art-is-you/publications-corrective.js"></script></body></html>
+<link href="/assets/art-is-you/global-typography-lock.css?v=3" rel="stylesheet" type="text/css"/><link href="/assets/art-is-you/global-spacing-lock.css?v=3" rel="stylesheet" type="text/css"/><link href="/assets/art-is-you/cross-page-shell-fix.css?v=1" rel="stylesheet" type="text/css"/><link href="/assets/art-is-you/publications-master-cycle.css?v=1" rel="stylesheet" type="text/css"/><link rel="stylesheet" href="/assets/art-is-you/five-degree-typography.css?v=1"><link rel="stylesheet" href="/assets/art-is-you/wave-b-editorial-desktop.css?v=step2"/><script defer src="/assets/art-is-you/publications-corrective.js"></script><style>
+@layer articleSizes {
+@media(min-width:1024px){
+body.publications-index-page #publication-feed{
+ display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:0 clamp(24px,2.4vw,48px)!important;
+}
+@media(min-width:1440px){body.publications-index-page #publication-feed{grid-template-columns:repeat(8,minmax(0,1fr))!important}}
+#publication-feed .wb-blog-record{
+ grid-column:span 2!important;grid-row:auto!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:28px 0 36px!important;border-top:1px solid currentColor!important;border-bottom:none!important;gap:14px!important;box-sizing:border-box;overflow-wrap:anywhere
+}
+#publication-feed .wb-blog-record:nth-child(-n+3){grid-column:span 3!important;padding:36px 0 48px!important}
+@media(min-width:1440px){#publication-feed .wb-blog-record:nth-child(-n+3){grid-column:span 4!important}}
+#publication-feed .wb-blog-record:first-child{grid-column:1/-1!important}
+#publication-feed .wb-blog-record > *{max-width:100%!important;margin:0!important}
+#publication-feed .wb-blog-record .wb-title{font-size:clamp(23px,1.8vw,32px)!important;line-height:1.13!important;text-wrap:balance}
+#publication-feed .wb-blog-record:nth-child(-n+3) .wb-title{font-size:clamp(32px,2.65vw,52px)!important}
+#publication-feed .wb-blog-record:first-child .wb-title{font-size:clamp(48px,4.7vw,88px)!important;max-width:24ch!important;line-height:1.04!important}
+#publication-feed .wb-blog-record .wb-theme{display:block!important;font-size:12px!important;line-height:1.4!important;margin-bottom:18px!important}
+#publication-feed .wb-blog-record .wb-text{font-size:16px!important;line-height:1.45!important;max-width:64ch!important}
+#publication-feed .wb-blog-record:nth-child(-n+3) .wb-text{font-size:18px!important}
+#publication-feed .wb-blog-record:first-child .wb-text{font-size:22px!important}
+#publication-feed .wb-actions{flex-wrap:wrap!important;gap:12px!important}
+#publication-feed img{max-width:100%!important;height:auto!important}
+}
+@media(max-width:1023px){
+#publication-list{display:block!important}
+#publication-list .publications-row{display:block!important;width:100%!important;margin:0!important;padding:26px 0!important;border-top:1px solid currentColor!important;box-sizing:border-box}
+#publication-list .publications-row h2{font-size:24px!important;line-height:1.12!important;overflow-wrap:anywhere}
+#publication-list .publications-row:nth-child(-n+3) h2{font-size:29px!important}
+#publication-list .publications-row:first-child h2{font-size:clamp(32px,8.7vw,52px)!important}
+#publication-list .publications-row__source{margin-top:16px!important}
+}
+#publication-list .publications-row__meta{border:0!important}
+#publication-list .publications-row::before,#publication-list .publications-row::after,#publication-list .publications-row__meta::after,#publication-list .publications-row__meta::before{display:none!important}
+#publication-list .publications-row__outlet{display:inline-block!important;font-size:13px!important;padding:8px 0!important}
+}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+ const feed=document.querySelector('.wb-blog-grid'), list=document.querySelector('.publications-field');
+ const rows=new Map([...list.querySelectorAll('[data-publication]')].map(row=>[row.dataset.publication,row]));
+ const items=[...feed.querySelectorAll('[data-wb-id]')].sort((a,b)=>b.dataset.publicationDate.localeCompare(a.dataset.publicationDate));
+ if(!items.length||items.length!==rows.size||items.some(item=>!rows.has(item.dataset.wbId.slice(4))))return;
+ feed.id='publication-feed';
+ list.id='publication-list';
+ const ordered=items.map((item,index)=>{
+  const key=item.dataset.wbId.slice(4), row=rows.get(key);
+  row.id='p'+key;
+  const label=String(index+1).padStart(2,'0')+' / '+items.length;
+  row.querySelector('.publications-row__number').textContent=label;
+  const theme=item.querySelector('.wb-theme');
+  if(theme)theme.textContent=label+' · '+row.querySelector('.publications-row__category').textContent.trim();
+  feed.append(item);
+  return row;
+ });
+ list.replaceChildren(...ordered);
+},{once:true});
+</script></body></html>
