@@ -156,13 +156,32 @@ html:root:fullscreen body art-is-you-header,html:root:fullscreen body art-is-you
   #quantum-app .eyebrow{letter-spacing:0}
 }
 </style>
-<script type="application/ld+json">{
+<script type="application/ld+json">
+{
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Квантовая запутанность",
-  "url": "https://artisyou.ru/research/quantum-technologies/",
-  "description": "Как связаны научные школы, исследователи, квантовые технологии и компании в России? Интерактивная карта со ссылками на источники."
-}</script>
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "Квантовая запутанность",
+      "url": "https://artisyou.ru/research/quantum-technologies/",
+      "description": "Как связаны научные школы, исследователи, квантовые технологии и компании в России? Интерактивная карта со ссылками на источники.",
+      "@id": "https://artisyou.ru/research/quantum-technologies/#webpage",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://artisyou.ru/#website",
+        "name": "ART.IS.YOU",
+        "url": "https://artisyou.ru/",
+        "author": {
+          "@type": "Person",
+          "@id": "https://artisyou.ru/about/#person",
+          "name": "Юлия Чернышева",
+          "url": "https://artisyou.ru/about/"
+        }
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <art-is-you-header></art-is-you-header>

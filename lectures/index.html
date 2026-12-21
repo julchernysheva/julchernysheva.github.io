@@ -18,7 +18,70 @@
 .catalog article p+p{max-width:34em;text-wrap:pretty;color:var(--muted);padding-right:clamp(18px,4vw,70px)}
 @media(max-width:900px){.catalog article p+p{padding-right:0}}
 </style>
-</head>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://artisyou.ru/lectures/#webpage",
+      "url": "https://artisyou.ru/lectures/",
+      "name": "Лекции Юлии Чернышевой — ART.IS.YOU",
+      "description": "«Русский код», «Русское умное», «Русское будущее», «Русское бессмертное» и «Русское живое». Лекции Юлии Чернышевой о культуре и технологиях. Презентации. Интерактивные таймлайны доступны по запросу.",
+      "inLanguage": "ru",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://artisyou.ru/#website",
+        "name": "ART.IS.YOU",
+        "url": "https://artisyou.ru/",
+        "author": {
+          "@type": "Person",
+          "@id": "https://artisyou.ru/about/#person",
+          "name": "Юлия Чернышева",
+          "url": "https://artisyou.ru/about/"
+        }
+      },
+      "mainEntity": {
+        "@id": "https://artisyou.ru/lectures/#course"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://artisyou.ru/about/#person",
+        "name": "Юлия Чернышева",
+        "url": "https://artisyou.ru/about/"
+      }
+    },
+    {
+      "@type": "CreativeWorkSeries",
+      "@id": "https://artisyou.ru/lectures/#course",
+      "name": "Лекции Юлии Чернышевой",
+      "url": "https://artisyou.ru/lectures/",
+      "author": {
+        "@type": "Person",
+        "@id": "https://artisyou.ru/about/#person",
+        "name": "Юлия Чернышева",
+        "url": "https://artisyou.ru/about/"
+      },
+      "hasPart": [
+        {
+          "@id": "https://artisyou.ru/lectures/russkiy-kod/#work"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://artisyou.ru/lectures/baba_yaga.html"
+        },
+        {
+          "@type": "WebPage",
+          "url": "https://artisyou.ru/lectures/russkoe-iskussnoe/forecasts/"
+        }
+      ],
+      "isPartOf": {
+        "@id": "https://artisyou.ru/#website"
+      }
+    }
+  ]
+}
+</script></head>
 <body class="ay-system-page catalog">
 <art-is-you-header></art-is-you-header>
 <main class="lecture-shell ay-page-shell"><h1>Лекции</h1>

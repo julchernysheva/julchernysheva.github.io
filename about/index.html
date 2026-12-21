@@ -13,39 +13,62 @@
   <meta property="og:image" content="https://artisyou.ru/assets/art-is-you/about/julia-portrait-bogobot.webp">
   <link rel="canonical" href="https://artisyou.ru/about/">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://artisyou.ru/about/#profile",
+      "url": "https://artisyou.ru/about/",
+      "name": "Юлия Чернышева",
+      "description": "Юлия Чернышева — креативный R&D-директор. Исследует, как технологии меняют человека и общество вокруг него — и какие культурные сдвиги из этого следуют.",
+      "inLanguage": "ru",
+      "isPartOf": {
+        "@id": "https://artisyou.ru/#website"
+      },
+      "mainEntity": {
         "@type": "Person",
         "@id": "https://artisyou.ru/about/#person",
         "name": "Юлия Чернышева",
+        "url": "https://artisyou.ru/about/",
         "alternateName": "Julia Chernysheva",
         "jobTitle": "Креативный R&D-директор",
-        "url": "https://artisyou.ru/about/",
-        "worksFor": {"@id": "https://artisyou.ru/about/#snob"},
+        "worksFor": {
+          "@id": "https://artisyou.ru/about/#snob"
+        },
         "sameAs": [
           "https://snob.ru/profile/412337/blog/",
           "https://www.sostav.ru/blogs/293065",
           "https://www.behance.net/julchernisheva/"
-        ]
-      },
-      {
-        "@type": "Organization",
-        "@id": "https://artisyou.ru/about/#snob",
-        "name": "Сноб",
-        "url": "https://snob.ru/"
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://artisyou.ru/#website",
-        "name": "ART.IS.YOU",
-        "url": "https://artisyou.ru/",
-        "author": {"@id": "https://artisyou.ru/about/#person"}
+        ],
+        "description": "Юлия Чернышева — креативный R&D-директор. Исследует, как технологии меняют человека и общество вокруг него — и какие культурные сдвиги из этого следуют.",
+        "image": "https://artisyou.ru/assets/art-is-you/about/julia-portrait-bogobot.webp",
+        "mainEntityOfPage": {
+          "@id": "https://artisyou.ru/about/#profile"
+        }
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://artisyou.ru/about/#snob",
+      "name": "Сноб",
+      "url": "https://snob.ru/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://artisyou.ru/#website",
+      "name": "ART.IS.YOU",
+      "url": "https://artisyou.ru/",
+      "author": {
+        "@type": "Person",
+        "@id": "https://artisyou.ru/about/#person",
+        "name": "Юлия Чернышева",
+        "url": "https://artisyou.ru/about/"
+      }
+    }
+  ]
+}
+</script>
   <link rel="icon" href="/assets/static.tildacdn.com/favicon.ico" sizes="32x32" type="image/x-icon">
   
   <link rel="stylesheet" href="/assets/art-is-you/design-tokens.css">

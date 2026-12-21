@@ -9,22 +9,38 @@
   
   <meta name="author" content="Юлия Чернышева">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    "@id": "https://artisyou.ru/research/russian-intellect/#research",
-    "name": "Русский интеллект",
-    "alternateName": "|RU| Интеллект",
-    "url": "https://artisyou.ru/research/russian-intellect/",
-    "inLanguage": "ru",
-    "author": {
-      "@type": "Person",
-      "@id": "https://artisyou.ru/about/#person",
-      "name": "Юлия Чернышева",
-      "url": "https://artisyou.ru/about/"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CreativeWork",
+      "@id": "https://artisyou.ru/research/russian-intellect/#research",
+      "name": "Русский интеллект",
+      "alternateName": "|RU| Интеллект",
+      "url": "https://artisyou.ru/research/russian-intellect/",
+      "inLanguage": "ru",
+      "author": {
+        "@type": "Person",
+        "@id": "https://artisyou.ru/about/#person",
+        "name": "Юлия Чернышева",
+        "url": "https://artisyou.ru/about/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://artisyou.ru/#website",
+        "name": "ART.IS.YOU",
+        "url": "https://artisyou.ru/",
+        "author": {
+          "@type": "Person",
+          "@id": "https://artisyou.ru/about/#person",
+          "name": "Юлия Чернышева",
+          "url": "https://artisyou.ru/about/"
+        }
+      }
     }
-  }
-  </script>
+  ]
+}
+</script>
   <link rel="canonical" href="https://artisyou.ru/research/russian-intellect/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Art.Is.You">
