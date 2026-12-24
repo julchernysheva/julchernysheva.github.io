@@ -283,6 +283,13 @@ body.publications-index-page #publication-feed{
  window.addEventListener('resize',place);
  document.addEventListener('DOMContentLoaded',place);
  window.addEventListener('load',place);
+ // The shared opening script treats textless SVG paths as empty containers.
+ const restoreArtwork=()=>{
+  menu.querySelectorAll('svg [data-opening-empty]').forEach(shape=>shape.removeAttribute('data-opening-empty'));
+ };
+ const artworkObserver=new MutationObserver(restoreArtwork);
+ artworkObserver.observe(menu,{subtree:true,attributes:true,attributeFilter:['data-opening-empty']});
+ restoreArtwork();
  const observer=new MutationObserver(()=>{if(!menu.isConnected||menu.hidden)place()});
  observer.observe(document.body,{childList:true,subtree:true});
 })();
