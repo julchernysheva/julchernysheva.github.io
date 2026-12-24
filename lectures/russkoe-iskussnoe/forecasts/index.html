@@ -156,6 +156,46 @@
 .forecast #fc-detail .pop-compare>div+div{padding-left:8px}
 .forecast #fc-detail .pop-compare dt{line-height:1.35}
 .forecast .fc-grid button,.forecast .fc-chart select{min-width:0}
+/* Keep the hypothesis independent of the three-column lecture catalogue. */
+.lecture-shell.forecast article#fc-detail{
+ display:block;grid-template-columns:none;box-sizing:border-box;
+ border-top:0;min-height:0;padding:0 0 0 clamp(20px,3vw,54px);
+}
+.forecast #fc-detail>small{display:block;padding:0 0 4px}
+.forecast #fc-detail p{max-width:65ch;text-wrap:pretty}
+.forecast #fc-detail .fc-img{width:min(100%,clamp(230px,21vw,344px));margin:6px auto 15px}
+.forecast #fc-detail a{padding:3px 0;margin:6px 0}
+.forecast #fc-detail>button{display:block;max-width:100%;padding:8px 0;border:0;background:transparent;color:var(--fc-accent);font:400 14px/1.45 var(--fc-system);cursor:pointer;text-align:left}
+.forecast #fc-detail>button:hover{text-decoration:underline}
+.forecast #fc-detail .fc-switch{border-top:1px solid var(--fc-rule);margin:10px 0 0}
+.forecast .fc-view{box-sizing:border-box}
+.forecast .fc-chart{display:block;box-sizing:border-box;margin:0}
+.forecast .fc-chart .radar-pick{width:100%}
+.forecast #hypothesis-panel{grid-template-columns:repeat(3,minmax(0,1fr))}
+.forecast #cp-panel{box-sizing:border-box;margin:0}
+.forecast #cp-frame.on #extra-diagram{align-self:center}
+.forecast #graph-panel:focus-visible{outline-offset:0}
+@media(max-width:820px){
+ .lecture-shell.forecast article#fc-detail{padding:18px 0 0;border-top:1px solid var(--fc-rule);border-left:none}
+ .forecast #fc-detail .fc-img{width:min(88%,290px)}
+ .forecast .fc-chart{padding:0}
+}
+@media(max-width:620px){
+ .forecast #hypothesis-panel button{min-width:0;padding:5px 3px;white-space:normal;overflow-wrap:anywhere}
+}
+.forecast .forecast-nav{top:66px;background:var(--fc-paper)}
+.forecast :is(#bibliography,#forecast-notes,#forecast-extension,#hypothesis-panel,#fc-show,.fc-group,#graph-panel,#technology-matrix,#sector-matrix){scroll-margin-top:155px}
+@media(max-width:960px){.forecast .forecast-nav{top:64px}}
+@media(max-width:620px){
+ .forecast .forecast-sections button{padding:5px 3px;white-space:normal;min-width:0}
+ .forecast .forecast-sections button small{display:none}
+ .forecast .forecast-sections button strong{font:400 12px/1.25 var(--fc-system);overflow-wrap:anywhere}
+ .forecast :is(#fc-detail,#graph-panel,#fc-show,.fc-group,#technology-matrix,#sector-matrix,#bibliography,#forecast-notes,#forecast-extension,#hypothesis-panel){scroll-margin-top:128px}
+}
+.forecast #graph-panel .fc-chart #lieflat-radar{box-sizing:border-box}
+.forecast .forecast-inspect:has(#selection:empty){display:none}
+.forecast #fc-detail>h3:focus:not(:focus-visible){outline:none}
+.forecast #fc-detail>.fc-switch button{white-space:normal}
 </style><style>#hypothesis-panel{scroll-margin-top:155px}
 #cp-frame.on{display:grid;grid-template-columns:55% 43%;gap:2%;align-items:center}
 #cp-frame.on #extra-diagram{min-width:0;width:100%;overflow:visible;max-height:none}
@@ -204,7 +244,7 @@
 </nav>
 </div>
 <section id="graph-panel" class="forecast-board" role="tabpanel" aria-labelledby="tab-radar" tabindex="0">
-<header class="forecast-graph-head"><h2 id="graph-title">Нити</h2><p id="graph-caption">Найдите гипотезу слева. Линия ведёт к её категории в докладе и к теме лекции.</p></header>
+<header class="forecast-graph-head"><h2 id="graph-title">Технологический радар</h2><p id="graph-caption">Три кнопки подсвечивают категории доклада. Каждый номер открывает карточку.</p></header>
 <div id="b1-key" role="group" aria-label="Подсветить одну из трёх категорий">
 <button type="button" data-category="0" aria-pressed="false"><span>А</span> Кандидаты на прорыв</button>
 <button type="button" data-category="1" aria-pressed="false"><span>Б</span> На грани науки и фантастики</button>
@@ -215,7 +255,6 @@
 <a href="#fc-show">Технологии будущего ↓</a></div><div class="fc-view"><div class="fc-chart"><p id="b1-hint" aria-live="polite">Показаны все 45 гипотез.</p><div id="lieflat-radar" aria-label="Круг B1: 45 гипотез, три категории. Карточки также можно найти по названию."></div>
 <div class="radar-pick"><label for="radar-pick">Открыть карточку по названию</label><select id="radar-pick"><option value="">Выберите гипотезу</option></select></div>
 </div><article id="fc-detail" aria-label="Карточка гипотезы"></article></div>
-<details class="radar-comparison under-chart"><summary>Сравнить с радаром из трёх колец</summary><div id="diagram" class="forecast-canvas" tabindex="0" aria-label="Прокручиваемая область графа. Список гипотез доступен ниже."></div></details>
 <div class="forecast-inspect"><div id="selection" aria-live="polite"></div><button id="clear" type="button" hidden>Снять выделение</button></div>
 <noscript><p>Чтобы увидеть графы, включите JavaScript. <a href="https://www.gazprombank.ru/download/8094425#page=87">Открыть список гипотез в докладе</a>.</p></noscript>
 <section id="fc-show"><h2>Технологии будущего</h2><nav class="fc-jumps" aria-label="Категории иллюстраций"><a href="#fc-group-0">А　Кандидаты на прорыв</a><a href="#fc-group-1">Б　На грани науки и фантастики</a><a href="#fc-group-2">В　Хардкорная фантастика</a></nav><section class="fc-group" id="fc-group-0"><h3>А　Кандидаты на прорыв</h3><div class="fc-grid" id="fc-grid-0"></div><a class="fc-back" href="#graph-panel">К радару ↑</a></section><section class="fc-group" id="fc-group-1"><h3>Б　На грани науки и фантастики</h3><div class="fc-grid" id="fc-grid-1"></div><a class="fc-back" href="#graph-panel">К радару ↑</a></section><section class="fc-group" id="fc-group-2"><h3>В　Хардкорная фантастика</h3><div class="fc-grid" id="fc-grid-2"></div><a class="fc-back" href="#graph-panel">К радару ↑</a></section></section></section>
@@ -643,7 +682,7 @@ const GROUPS=['Материя','Жизнь','Тело','Интеллект','Г�
 const LEVELS=['Кандидаты на внезапный прорыв','На грани науки и фантастики','Хардкорная фантастика'];
 const COLORS=['#f0a5a8','#d3cbbb','#b4c6cf'];
 const SOURCE='https://www.gazprombank.ru/download/8094425';
-const canvas=document.querySelector('#diagram'), selection=document.querySelector('#selection');
+const selection=document.querySelector('#selection');
 const sections=[...document.querySelectorAll('[data-section]')];
 const modes=[...document.querySelectorAll('[data-mode]')], clear=document.querySelector('#clear');
 const rows=document.querySelector('#rows'), filter=document.querySelector('#filter'), count=document.querySelector('#count');
@@ -654,7 +693,7 @@ const info={
  threads:['Гипотезы по категориям','Слева гипотеза, в центре её категория в докладе, справа тема лекции. Нажмите на гипотезу, чтобы открыть карточку.'],
  network:['Гипотезы по темам','Семь групп, по одной на каждую тему лекции. Нажмите на номер, чтобы открыть карточку.']
 };
-let mode='radar', chosen=null, svg;
+let chosen=null, svg;
 function s(parent,tag,attributes={},words=''){
  const e=document.createElementNS(NS,tag);
  Object.entries(attributes).forEach(([k,v])=>e.setAttribute(k,v));
@@ -741,29 +780,6 @@ function network(){
   points.forEach(([a,b],j)=>label(a,b,String(bunch[j].id),{kind:'row',id:bunch[j].id},{shape:true,anchor:'middle',color:COLORS[bunch[j].level],radius:13}));
  });
 }
-function radar(){
- const cx=350,cy=350,color=['#544245','#474044','#3b3d45'];
- [320,245,165].forEach((radius,i)=>s(svg,'circle',{cx,cy,r:radius,fill:color[2-i],stroke:'#b8b1a8','stroke-width':1.2,'aria-hidden':'true'}));
- for(let k=0;k<3;k++){
-  const bunch=DATA.filter(r=>r.level===k), radius=[123,205,284][k];
-  bunch.forEach((r,i)=>{
-   const [x,y]=polar(cx,cy,radius,i+(k%2)/2,bunch.length);
-   label(x,y,String(r.id),{kind:'row',id:r.id},{shape:true,anchor:'middle',color:COLORS[k],radius:19});
-  });
- }
- s(svg,'text',{x:cx,y:cy-8,'text-anchor':'middle',class:'key'},'ГОРИЗОНТ');
- s(svg,'text',{x:cx,y:cy+21,'text-anchor':'middle',class:'key'},'2040');
-}
-function render(next){
- mode=next;
- const [h,d]=info[mode];document.querySelector('#graph-title').textContent=h;document.querySelector('#graph-caption').textContent=d;
- modes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
- canvas.replaceChildren();canvas.scrollTo(0,0);
- canvas.classList.toggle('is-radar',mode==='radar');
- svg=s(canvas,'svg',{viewBox:mode==='radar'?'0 0 700 700':'0 0 1160 '+(mode==='threads'?1047:704),role:'group','aria-label':h});
- if(mode==='radar')radar();else if(mode==='threads')threads();else if(mode==='circle')circle();else network();
- paint(chosen);
-}
 function list(){
  const q=filter.value.trim().toLocaleLowerCase('ru').replaceAll('ё','е');
  const visible=DATA.filter(r=>r.title.toLocaleLowerCase('ru').replaceAll('ё','е').includes(q));
@@ -848,8 +864,8 @@ function renderExtra(next){
 }
 modes.forEach(b=>b.addEventListener('click',()=>renderExtra(b.dataset.mode)));
 extension.addEventListener('toggle',()=>{if(extension.open&&!extra.firstChild)renderExtra(extraMode)});
-clear.addEventListener('click',()=>{select(null);document.querySelector('.forecast-sections a').focus()});
-canvas.addEventListener('keydown',e=>{if(e.key==='Escape')select(null)});
+clear.addEventListener('click',()=>{select(null);document.getElementById('tab-radar').focus()});
+extra.addEventListener('keydown',e=>{if(e.key==='Escape')select(null)});
 filter.addEventListener('input',list);
 const readiness = [["5–6", "7–8"], ["3–4", "6–8"], ["4–5", "7–8"], ["4–5", "6–7"], ["4–5", "7–8"], ["5–6", "7–8"], ["4–5", "6–8"], ["4–5", "6–8"], ["3–4", "6–7"], ["2–3", "5–7"], ["3–4", "6–7"], ["3–4", "6–7"], ["3–4", "5–7"], ["4–5", "6–7"], ["3–4", "6–7"], ["2–3", "5–6"], ["2–3", "5–6"], ["3–4", "5–7"], ["3–4", "5–7"], ["3–4", "6–7"], ["3–4", "6–7"], ["3–4", "6–7"], ["2–3", "5–7"], ["3", "5–6"], ["3–4", "5–6"], ["3", "5–6"], ["3–4", "5–7"], ["2–3", "5–6"], ["2–3", "4–6"], ["2–3", "4–6"], ["1–2", "4–5"], ["3–4", "5–6"], ["2", "4–6"], ["2–3", "5–6"], ["2–3", "4–5"], ["1–2", "4–5"], ["2–3", "4–5"], ["1–2", "3–5"], ["1", "2–4"], ["2–3", "4–5"], ["1–2", "3–4"], ["2", "3–4"], ["1", "2–3"], ["2–3", "3–4"], ["1", "2–3"]];
 const modal=document.querySelector('#forecast-cards'), pageNav=document.querySelector('#cards-pages'), cardContent=document.querySelector('#cards-content');
@@ -1112,7 +1128,7 @@ for(let n=88;n<=94;n++){
 }
 document.querySelector('#open-cards').addEventListener('click',()=>openCards(88));
 window.openForecastCard=openCard;
-render('radar');list();
+document.getElementById('graph-title').textContent=info.radar[0];document.getElementById('graph-caption').textContent=info.radar[1];list();
 const radarPick=document.querySelector('#radar-pick');
 DATA.forEach(r=>{const o=h(radarPick,'option',String(r.id).padStart(2,'0')+' · '+r.title);o.value=r.id;});
 const fcAlt=["Надпись на модели. СЕРДЦЕ СВИНЬИ ДЛЯ ПЕРЕСАДКИ ЧЕЛОВЕКУ", "Надпись на модели. АРХИВ В ДНК", "Надпись на модели. РОЙ ПОЖАРНЫХ ДРОНОВ", "Надпись на модели. МИКРОБИОМ КИШЕЧНИКА", "Надпись на модели. КВАНТОВАЯ СВЯЗЬ", "Надпись на модели. ТОКАМАК", "Надпись на модели. САМОЗАЛЕЧИВАЮЩИЙСЯ БЕТОН", "Надпись на модели. ОБРАТНОЕ СТАРЕНИЕ", "Надпись на модели. ОБЪЁМНАЯ СВЯЗЬ", "Надпись на модели. КОМПЬЮТЕР НА НЕЙРОНАХ", "Надпись на модели. ГОЛОСОВОЙ ПОМОЩНИК", "Надпись на модели. ПЕЧАТЬ ЛЕКАРСТВ", "Надпись на модели. ЧАСТИЦЫ В СТРАТОСФЕРЕ", "Надпись на модели. МОЗГ УЧИТСЯ ХОДИТЬ", "Надпись на модели. ПЕРЕДАЧА ПУЛЬСА", "Надпись на модели. САМОСБОРКА МОЛЕКУЛ", "Надпись на модели. ИНТУИЦИЯ МАШИНЫ", "Надпись на модели. СЦЕНАРИЙ СНА", "Надпись на модели. БАКТЕРИОФАГИ", "Надпись на модели. УГЛЕРОД В МИНЕРАЛАХ", "Надпись на модели. МОЗГ И ОБЛАКО", "Надпись на модели. ЗАРЯДКА В ДВИЖЕНИИ", "Надпись на модели. РУДНИК НА АСТЕРОИДЕ", "Надпись на модели. РЕДАКТОР ВОСПОМИНАНИЙ", "Надпись на модели. СВЕТ ОГИБАЕТ ОБЪЕКТ", "Надпись на модели. ЖИВОЙ СВЕТ", "Надпись на модели. ИИ СОЗДАЁТ ИИ", "Надпись на модели. ТЕПЛОВОЕ ЧУВСТВО", "Надпись на модели. ЛЕС ПОД КУПОЛОМ", "Надпись на модели. АРОМАТ И ВКУС ВЫПЕЧКИ", "Надпись на модели. ПРОГРАММИРУЕМАЯ МАТЕРИЯ", "Надпись на модели. КОСМИЧЕСКИЙ ЛИФТ", "Надпись на модели. СЕТЬ МОЗГ–МОЗГ", "Надпись на модели. РЕГЕНЕРАЦИЯ РУКИ", "Надпись на модели. НОВЫЙ КЛИМАТ В КАПСУЛЕ", "Надпись на модели. НЕЙРОННАЯ КРИПТОГРАФИЯ", "Надпись на модели. КОРАБЛЬ ПОКОЛЕНИЙ", "Надпись на модели. КВАНТОВЫЙ МЕТАМАТЕРИАЛ", "Надпись на модели. КВАНТОВОЕ СОЗНАНИЕ ИИ", "Надпись на модели. ЦИФРОВАЯ ЖИЗНЬ ПОСЛЕ СМЕРТИ", "Надпись на модели. ПОГОДНАЯ БАТАРЕЯ", "Надпись на модели. ДВИГАТЕЛЬ НА АНТИВЕЩЕСТВЕ", "Надпись на модели. МАГНИТНЫЙ МОНОПОЛЬ", "Надпись на модели. ТЕЛЕПОРТАЦИЯ МАТЕРИИ", "Надпись на модели. УПРАВЛЕНИЕ ГРАВИТАЦИЕЙ"];
