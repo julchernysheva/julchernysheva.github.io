@@ -112,7 +112,51 @@
 #bibliography label+br{display:none}
 #bibliography #ref-count:empty{display:none}
 @media(max-width:520px){.forecast #graph-panel .radar-comparison>summary,.forecast #bibliography>summary,.forecast #forecast-notes>summary,.forecast #forecast-extension>summary{font-size:16px;gap:7px;min-height:50px}.forecast #bibliography>summary span{font-size:11px}}
-</style><style>.gost{overflow-wrap:anywhere;white-space:normal;word-break:normal;font:inherit}.gost a{overflow-wrap:anywhere;word-break:normal;text-decoration:underline;text-underline-offset:.14em}.gost-list li{margin:0 0 14px}.gost-list{padding-left:1.55em}#info .gost a{margin-right:0}#info{box-sizing:border-box;max-height:86dvh;overflow:auto}#bibliography .gost{font:400 16px/1.48 var(--fc-editorial)}#bibliography li:has(.gost){max-width:78ch;border-bottom:1px solid #ccc9c2;padding:12px 0}#bibliography .gost a,.fm .gost a{display:inline;font:inherit;white-space:normal;overflow-wrap:anywhere}#bibliography li:has(.gost) small{margin-top:5px}</style></head>
+</style><style>.gost{overflow-wrap:anywhere;white-space:normal;word-break:normal;font:inherit}.gost a{overflow-wrap:anywhere;word-break:normal;text-decoration:underline;text-underline-offset:.14em}.gost-list li{margin:0 0 14px}.gost-list{padding-left:1.55em}#info .gost a{margin-right:0}#info{box-sizing:border-box;max-height:86dvh;overflow:auto}#bibliography .gost{font:400 16px/1.48 var(--fc-editorial)}#bibliography li:has(.gost){max-width:78ch;border-bottom:1px solid #ccc9c2;padding:12px 0}#bibliography .gost a,.fm .gost a{display:inline;font:inherit;white-space:normal;overflow-wrap:anywhere}#bibliography li:has(.gost) small{margin-top:5px}</style><style>
+.forecast #graph-panel{display:block;scroll-margin-top:145px}
+.forecast #graph-panel[hidden]{display:none!important}
+.forecast #graph-panel #b1-key{max-width:none}
+.forecast .fc-jumps,.forecast .fc-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}
+.forecast #graph-panel .fc-jumps a,.forecast #graph-panel .fc-switch button,.forecast #fc-detail a,.forecast .fc-back{color:var(--fc-accent);font:400 14px/1.4 var(--fc-system);text-decoration:underline;text-underline-offset:3px}
+.forecast #graph-panel .fc-jumps #open-cards{margin:0;order:0}
+.forecast .fc-view{display:grid;grid-template-columns:52% 48%;align-items:start;margin:24px 0}
+.forecast .fc-chart{position:sticky;top:145px;min-width:0;padding-right:3vw}
+.forecast #graph-panel .fc-chart #lieflat-radar{max-width:min(100%,560px)}
+.forecast .fc-chart .radar-pick{display:grid;grid-template-columns:minmax(0,1fr)}
+.forecast .fc-chart select{width:100%;max-width:100%}
+.forecast #fc-detail{min-width:0;padding-left:3vw;border-left:1px solid var(--fc-rule);overflow-wrap:anywhere;scroll-margin-top:150px}
+.forecast #fc-detail small,.forecast .fc-sub{font:400 13px/1.4 var(--fc-system);color:var(--fc-muted)}
+.forecast #fc-detail h3,.forecast #fc-show h2{color:var(--fc-ink);font:400 clamp(28px,3vw,44px)/1.08 var(--fc-editorial);letter-spacing:-.03em;margin:12px 0}
+.forecast #fc-detail h4{font:600 16px/1.35 var(--fc-editorial);margin:14px 0 3px}
+.forecast #fc-detail p{font:400 17px/1.38 var(--fc-editorial);margin:0 0 8px}
+.forecast #fc-detail .pop-category,.forecast #fc-detail .pop-ready p{font-size:14px;color:var(--fc-muted)}
+.forecast .fc-img{display:block;width:100%;height:auto;mix-blend-mode:multiply;aspect-ratio:10/9}
+.forecast #fc-detail .fc-img{width:min(100%,320px);margin:0 auto}
+.forecast #fc-detail .pop-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.forecast #fc-detail .pop-compare div{display:block;border-top:1px solid var(--fc-rule);padding:6px 0}
+.forecast #fc-detail dt{font-size:14px}
+.forecast #fc-detail dd{margin:0;font:400 26px/1.3 var(--fc-editorial)}
+.forecast #fc-detail a{display:block;margin:10px 0}
+.forecast .fc-switch button,.forecast .fc-grid button{appearance:none;cursor:pointer;background:none;border:0;text-align:left;padding:8px 0;min-height:44px}
+.forecast #fc-show,.forecast .fc-group{scroll-margin-top:145px;border-top:1px solid var(--fc-rule);padding:20px 0}
+.forecast .fc-group h3{margin:10px 0 20px;font:400 clamp(22px,2.1vw,30px)/1.2 var(--fc-editorial)}
+.forecast .fc-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:38px 3%;align-items:end}
+.forecast .fc-grid button{grid-column:span 2;color:var(--fc-ink);font:400 19px/1.3 var(--fc-editorial);white-space:normal;overflow-wrap:anywhere}
+.forecast .fc-grid button:nth-child(5n+4){grid-column:span 3}
+.forecast .fc-grid button:nth-child(5n){grid-column:5/7;align-self:center}
+.forecast .fc-grid img{margin-bottom:14px}
+.forecast .fc-grid b{font:400 15px var(--fc-system);color:var(--fc-accent);margin-right:12px}
+.forecast .fc-grid button:hover,.forecast .fc-grid button[aria-current=true]{text-decoration:underline;text-underline-offset:4px}
+.forecast #graph-panel :focus-visible{outline:2px solid var(--fc-accent);outline-offset:3px}
+@media(max-height:820px){.forecast .fc-chart{position:static}}
+@media(max-width:820px){.forecast .fc-view{display:block}.forecast .fc-chart{position:static;padding:0}.forecast #fc-detail{border:0;border-top:1px solid var(--fc-rule);padding:20px 0;margin-top:18px}.forecast .fc-grid{display:block}.forecast .fc-grid button{display:block;width:100%;margin-bottom:26px}.forecast .fc-grid img{max-width:420px;margin:0 auto 10px}}
+.forecast #forecast-cards .fc-img{max-width:320px;margin:12px auto}
+.forecast .fc-jumps,.forecast #fc-detail,.forecast .fc-grid button{overflow-wrap:anywhere}
+.forecast #fc-detail .pop-ready{padding:10px 12px}
+.forecast #fc-detail .pop-compare>div+div{padding-left:8px}
+.forecast #fc-detail .pop-compare dt{line-height:1.35}
+.forecast .fc-grid button,.forecast .fc-chart select{min-width:0}
+</style></head>
 <body class="ay-system-page forecast-page">
 <art-is-you-header></art-is-you-header>
 <main class="lecture-shell ay-page-shell forecast">
@@ -135,15 +179,15 @@
 <button type="button" data-category="1" aria-pressed="false"><span>Б</span> На грани науки и фантастики</button>
 <button type="button" data-category="2" aria-pressed="false"><span>В</span> Хардкорная фантастика</button>
 </div>
-<button id="open-cards" type="button" class="forecast-open-cards" aria-haspopup="dialog">Все карточки по страницам 88–94</button>
+<div class="fc-jumps"><button id="open-cards" type="button" class="forecast-open-cards" aria-haspopup="dialog">Все карточки по страницам 88–94</button>
 
-<p class="forecast-mobile-note">Проведите по графу вбок, чтобы увидеть его целиком.</p>
+<a href="#fc-show">Технологии будущего ↓</a></div><div class="fc-view"><div class="fc-chart"><p id="b1-hint" aria-live="polite">Показаны все 45 гипотез.</p><div id="lieflat-radar" aria-label="Круг B1: 45 гипотез, три категории. Карточки также можно найти по названию."></div>
 <div class="radar-pick"><label for="radar-pick">Открыть карточку по названию</label><select id="radar-pick"><option value="">Выберите гипотезу</option></select></div>
-<p id="b1-hint" aria-live="polite">Показаны все 45 гипотез.</p><div id="lieflat-radar" aria-label="Круг B1: 45 гипотез, три категории. Карточки также можно найти по названию."></div>
+</div><article id="fc-detail" aria-label="Карточка гипотезы"></article></div>
 <details class="radar-comparison under-chart"><summary>Сравнить с радаром из трёх колец</summary><div id="diagram" class="forecast-canvas" tabindex="0" aria-label="Прокручиваемая область графа. Список гипотез доступен ниже."></div></details>
 <div class="forecast-inspect"><div id="selection" aria-live="polite"></div><button id="clear" type="button" hidden>Снять выделение</button></div>
 <noscript><p>Чтобы увидеть графы, включите JavaScript. <a href="https://www.gazprombank.ru/download/8094425#page=87">Открыть список гипотез в докладе</a>.</p></noscript>
-</section>
+<section id="fc-show"><h2>Технологии будущего</h2><nav class="fc-jumps" aria-label="Категории иллюстраций"><a href="#fc-group-0">А　Кандидаты на прорыв</a><a href="#fc-group-1">Б　На грани науки и фантастики</a><a href="#fc-group-2">В　Хардкорная фантастика</a></nav><section class="fc-group" id="fc-group-0"><h3>А　Кандидаты на прорыв</h3><div class="fc-grid" id="fc-grid-0"></div><a class="fc-back" href="#graph-panel">К радару ↑</a></section><section class="fc-group" id="fc-group-1"><h3>Б　На грани науки и фантастики</h3><div class="fc-grid" id="fc-grid-1"></div><a class="fc-back" href="#graph-panel">К радару ↑</a></section><section class="fc-group" id="fc-group-2"><h3>В　Хардкорная фантастика</h3><div class="fc-grid" id="fc-grid-2"></div><a class="fc-back" href="#graph-panel">К радару ↑</a></section></section></section>
 <section id="influence" class="influence" aria-labelledby="influence-title">
 <p class="influence-kicker">МАТРИЦА ВЗАИМОВЛИЯНИЯ / ДОКЛАД ГАЗПРОМБАНКА, 2040</p>
 <h2 id="influence-title">Матрицы влияния</h2>
@@ -865,7 +909,7 @@ const scenarios=[
   "Трос должен выдержать собственный вес на всей длине и вес кабины."
  ],
  [
-  "Хирурги во время операции напрямую передают друг другу ощущения через связь между мозгами.",
+  "Во время операции один хирург чувствует то же, что и другой. Для этого устройство передаёт сигналы из мозга одного хирурга в мозг другого.",
   "В опытах удаётся передать простые сигналы. Обмен сложными ощущениями остаётся гипотезой."
  ],
  [
@@ -918,14 +962,7 @@ const scenarios=[
  ]
 ];
 const readingLinks={"21": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC7824107/", "Обзор пятидесяти лет исследований интерфейсов «мозг — компьютер»"], "31": ["https://www.programmable-matter.com/teams/cmu", "Университет Карнеги — Меллона · Проект Claytronics"], "32": ["https://www.isec.org/history", "ISEC · История космического лифта"], "33": ["https://pmc.ncbi.nlm.nih.gov/articles/PMC7824107/", "Обзор пятидесяти лет исследований интерфейсов «мозг — компьютер»"], "34": ["https://mdibl.org/building-a-regeneration-factory-new-discoveries-in-limb-regrowth/", "MDI Biological Laboratory · Регенерация конечностей"], "36": ["https://arxiv.org/pdf/0711.2411.pdf", "Neural Synchronization and Cryptography"], "37": ["https://www.centauri-dreams.org/2025/03/28/can-an-interstellar-generation-ship-maintain-a-population-on-a-250-year-trip-to-a-habitable-exoplanet/", "Centauri Dreams · Жизнь экипажа во время 250-летнего перелёта"], "38": ["https://www.technologyreview.com/2013/09/30/176285/worlds-first-quantum-metamaterial-unveiled/", "MIT Technology Review · Квантовый метаматериал"], "40": ["https://libeldoc.bsuir.by/bitstream/123456789/61012/1/Liashkevich_Digital.pdf", "Digital Immortality: Mind Uploading"], "42": ["https://bigthink.com/hard-science/breakthrough-scientists-trap-antimatter-atoms-and-blast-them-with-lasers/", "Big Think · Эксперименты с антивеществом"], "43": ["https://www.infn.it/en/ricerca-dei-monopoli-magnetici-l-esperimento-moedal-pubblica-i-primi-risultati-2/", "INFN · Поиск магнитных монополей в эксперименте MoEDAL"], "44": ["https://galileo-unbound.blog/2022/11/26/a-short-history-of-quantum-entanglement/", "Galileo Unbound · История квантовой запутанности"]};
-function openCard(id){
- const r=DATA[id-1];
- pageNav.hidden=true;
- dialogIntro.hidden=true;
- heading.textContent='РАДАР / ГИПОТЕЗА '+String(id).padStart(2,'0')+' / СТР. '+r.page;
- cardContent.replaceChildren();
- const card=h(cardContent,'div');card.className='hypothesis-popup';card.dataset.hypothesisCard=id;
- h(card,'h3',r.title);
+function fcContent(card,r,id){
  const category=h(card,'p','Категория в докладе: '+LEVELS[r.level]);category.className='pop-category';
  for(const [label,body] of [['Сценарий из доклада',scenarios[id-1][0]],['Что мешает',scenarios[id-1][1]]]){
    h(card,'h4',label);h(card,'p',body);
@@ -947,6 +984,17 @@ function openCard(id){
   const archive=h(card,'button','Другие гипотезы со стр. '+r.page);archive.type='button';
   archive.addEventListener('click',()=>openCards(r.page,r.id));
  }
+}
+function openCard(id){
+ const r=DATA[id-1];
+ pageNav.hidden=true;
+ dialogIntro.hidden=true;
+ heading.textContent='РАДАР / ГИПОТЕЗА '+String(id).padStart(2,'0')+' / СТР. '+r.page;
+ cardContent.replaceChildren();
+ const card=h(cardContent,'div');card.className='hypothesis-popup';card.dataset.hypothesisCard=id;
+ h(card,'h3',r.title);
+ const popupImage=fcImage(id);popupImage.alt=fcAlt[id-1];card.append(popupImage);
+ fcContent(card,r,id);
  showDialog();
 }
 
@@ -984,7 +1032,52 @@ window.openForecastCard=openCard;
 render('radar');list();
 const radarPick=document.querySelector('#radar-pick');
 DATA.forEach(r=>{const o=h(radarPick,'option',String(r.id).padStart(2,'0')+' · '+r.title);o.value=r.id;});
-radarPick.addEventListener('change',()=>{if(radarPick.value){openCard(+radarPick.value);radarPick.value='';}});
+const fcAlt=["Надпись на модели. СЕРДЦЕ СВИНЬИ ДЛЯ ПЕРЕСАДКИ ЧЕЛОВЕКУ", "Надпись на модели. АРХИВ В ДНК", "Надпись на модели. РОЙ ПОЖАРНЫХ ДРОНОВ", "Надпись на модели. МИКРОБИОМ КИШЕЧНИКА", "Надпись на модели. КВАНТОВАЯ СВЯЗЬ", "Надпись на модели. ТОКАМАК", "Надпись на модели. САМОЗАЛЕЧИВАЮЩИЙСЯ БЕТОН", "Надпись на модели. ОБРАТНОЕ СТАРЕНИЕ", "Надпись на модели. ОБЪЁМНАЯ СВЯЗЬ", "Надпись на модели. КОМПЬЮТЕР НА НЕЙРОНАХ", "Надпись на модели. ГОЛОСОВОЙ ПОМОЩНИК", "Надпись на модели. ПЕЧАТЬ ЛЕКАРСТВ", "Надпись на модели. ЧАСТИЦЫ В СТРАТОСФЕРЕ", "Надпись на модели. МОЗГ УЧИТСЯ ХОДИТЬ", "Надпись на модели. ПЕРЕДАЧА ПУЛЬСА", "Надпись на модели. САМОСБОРКА МОЛЕКУЛ", "Надпись на модели. ИНТУИЦИЯ МАШИНЫ", "Надпись на модели. СЦЕНАРИЙ СНА", "Надпись на модели. БАКТЕРИОФАГИ", "Надпись на модели. УГЛЕРОД В МИНЕРАЛАХ", "Надпись на модели. МОЗГ И ОБЛАКО", "Надпись на модели. ЗАРЯДКА В ДВИЖЕНИИ", "Надпись на модели. РУДНИК НА АСТЕРОИДЕ", "Надпись на модели. РЕДАКТОР ВОСПОМИНАНИЙ", "Надпись на модели. СВЕТ ОГИБАЕТ ОБЪЕКТ", "Надпись на модели. ЖИВОЙ СВЕТ", "Надпись на модели. ИИ СОЗДАЁТ ИИ", "Надпись на модели. ТЕПЛОВОЕ ЧУВСТВО", "Надпись на модели. ЛЕС ПОД КУПОЛОМ", "Надпись на модели. АРОМАТ И ВКУС ВЫПЕЧКИ", "Надпись на модели. ПРОГРАММИРУЕМАЯ МАТЕРИЯ", "Надпись на модели. КОСМИЧЕСКИЙ ЛИФТ", "Надпись на модели. СЕТЬ МОЗГ–МОЗГ", "Надпись на модели. РЕГЕНЕРАЦИЯ РУКИ", "Надпись на модели. НОВЫЙ КЛИМАТ В КАПСУЛЕ", "Надпись на модели. НЕЙРОННАЯ КРИПТОГРАФИЯ", "Надпись на модели. КОРАБЛЬ ПОКОЛЕНИЙ", "Надпись на модели. КВАНТОВЫЙ МЕТАМАТЕРИАЛ", "Надпись на модели. КВАНТОВОЕ СОЗНАНИЕ ИИ", "Надпись на модели. ЦИФРОВАЯ ЖИЗНЬ ПОСЛЕ СМЕРТИ", "Надпись на модели. ПОГОДНАЯ БАТАРЕЯ", "Надпись на модели. ДВИГАТЕЛЬ НА АНТИВЕЩЕСТВЕ", "Надпись на модели. МАГНИТНЫЙ МОНОПОЛЬ", "Надпись на модели. ТЕЛЕПОРТАЦИЯ МАТЕРИИ", "Надпись на модели. УПРАВЛЕНИЕ ГРАВИТАЦИЕЙ"];
+const fcDetail=document.getElementById('fc-detail');
+const fcPick=document.getElementById('radar-pick');
+const fcButtons=[];
+let fcCurrent=40,fcReturn=null;
+function fcImage(id){
+ const image=document.createElement('img');
+ image.className='fc-img';image.alt='';image.width=1400;image.height=1260;
+ image.loading='lazy';image.src='illustrations/'+String(id).padStart(2,'0')+'.svg';
+ return image;
+}
+function fcChoose(id,move=true){
+ const r=DATA[id-1];if(!r)return;
+ if(move)window.fcMatchCategory?.(r.level);
+ fcCurrent=id;fcPick.value=String(id);
+ fcButtons.forEach((b,i)=>b.setAttribute('aria-current',String(i===id-1)));
+ fcDetail.replaceChildren();
+ h(fcDetail,'small','ГИПОТЕЗА '+String(id).padStart(2,'0')+' / СТР. '+r.page+' / '+'АБВ'[r.level]);
+ const name=h(fcDetail,'h3',r.title);name.tabIndex=-1;
+ const art=fcImage(id);art.loading='eager';art.alt=fcAlt[id-1];fcDetail.append(art);
+ fcContent(fcDetail,r,id);
+ const nav=h(fcDetail,'div');nav.className='fc-switch';
+ for(const [delta,label] of [[-1,'← Назад'],[1,'Далее →']]){
+  const btn=h(nav,'button',label);btn.type='button';
+  btn.onclick=()=>fcChoose((id-1+delta+DATA.length)%DATA.length+1);
+ }
+ if(fcReturn){
+  const back=h(nav,'button','К иллюстрации ↓');back.type='button';
+  back.onclick=()=>{fcReturn.focus({preventScroll:true});fcReturn.scrollIntoView({block:'center'})};
+ }
+ if(move){
+  name.focus({preventScroll:true});
+  fcDetail.scrollIntoView({block:'start'});
+ }
+}
+for(const r of DATA){
+ const grid=document.getElementById('fc-grid-'+r.level);
+ const btn=h(grid,'button');btn.type='button';btn.setAttribute('aria-controls','fc-detail');
+ btn.append(fcImage(r.id));h(btn,'b',String(r.id).padStart(2,'0'));btn.append(r.title);
+ btn.onclick=()=>{fcReturn=btn;fcChoose(r.id)};
+ fcButtons.push(btn);
+}
+window.openForecastCard=id=>{fcReturn=null;fcChoose(id)};
+fcPick.addEventListener('change',()=>{if(fcPick.value)window.openForecastCard(+fcPick.value)});
+fcChoose(40,false);
+
 
 </script>
 <script>
@@ -1347,7 +1440,9 @@ chart.on('click',{dataType:'node'},event=>{
 });
 chart.on('mouseover',{dataType:'node'},event=>note(event.data.fullTitle));
 chart.on('globalout',()=>note(selected===null?'Показаны все 45 гипотез.':groups[selected]+' · 15 гипотез.'));
-new ResizeObserver(()=>{if(panel.clientWidth)paint()}).observe(panel);paint();
+new ResizeObserver(()=>{if(panel.clientWidth)paint()}).observe(panel);
+window.fcMatchCategory=level=>{if(selected!==null&&selected!==level)toggle(level)};
+toggle(2);
 })();
 
 </script>
