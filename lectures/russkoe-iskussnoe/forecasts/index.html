@@ -156,7 +156,38 @@
 .forecast #fc-detail .pop-compare>div+div{padding-left:8px}
 .forecast #fc-detail .pop-compare dt{line-height:1.35}
 .forecast .fc-grid button,.forecast .fc-chart select{min-width:0}
-</style></head>
+</style><style>#hypothesis-panel{scroll-margin-top:155px}
+#cp-frame.on{display:grid;grid-template-columns:55% 43%;gap:2%;align-items:center}
+#cp-frame.on #extra-diagram{min-width:0;width:100%;overflow:visible;max-height:none}
+#cp-frame.on #extra-diagram svg{min-width:0;width:100%;display:block;height:auto}
+#cp-frame #cp-panel{display:none}
+#cp-frame.on #cp-panel{display:block;min-width:0;padding:16px 3%}
+#cp-frame button{font:inherit;text-align:left;background:none;border:0;cursor:pointer;color:inherit;padding:0;white-space:normal}
+#cp-frame button:focus-visible,#cp-frame button:hover{outline:2px solid #064cff;outline-offset:3px}
+#cp-frame #cp-main{width:100%;display:block}
+#cp-main span,#cp-caption{font:14px/1.35 var(--fc-system);color:#064cff}
+#cp-main strong{font:400 clamp(23px,2.4vw,36px)/1.07 var(--fc-editorial);letter-spacing:-.03em;display:block;margin:10px 0}
+#cp-main img{max-width:320px;margin:auto}
+#cp-caption{display:block;border-top:1px solid var(--fc-rule);padding-top:12px;color:var(--fc-muted)}
+#cp-list{display:flex;gap:12px;overflow-x:auto;padding:6px 4px 12px}
+#cp-list button{flex:0 0 23%;min-width:72px;font:13px var(--fc-system);text-align:center}
+#cp-list button[aria-pressed=true]{color:#064cff;border-bottom:2px solid}
+#cp-frame.on #extra-diagram svg .interactive text{font-size:15px}
+#cp-frame.on #extra-diagram svg .interactive{cursor:pointer}
+#cp-frame.on #extra-diagram svg .interactive.now circle{fill:#064cff}
+#cp-frame.on #extra-diagram svg .interactive.now text{fill:white}
+@media(max-width:820px){#cp-frame.on{display:block}#cp-frame.on #cp-panel{padding:10px 0}#cp-frame #cp-main{display:grid;grid-template-columns:55% 45%;align-items:center}#cp-main img{grid-column:2;grid-row:1/3}#cp-main span{align-self:end}#cp-main strong{align-self:start;font-size:21px;overflow-wrap:anywhere}#cp-frame.on #extra-diagram svg .interactive text{font-size:19px}#cp-frame.on #extra-diagram svg .interactive text.key{font-size:15px}#cp-caption{margin-top:8px}}
+#cp-frame.on #extra-diagram svg .interactive:not(.hot){opacity:.82}
+#cp-frame.on #extra-diagram svg .interactive text{opacity:1}
+#cp-frame.on #extra-diagram svg .interactive text.key{font-size:14px}
+#cp-frame.on #extra-diagram svg .interactive.now circle{stroke:#064cff}
+#cp-frame.on #extra-diagram svg .interactive.now text{fill:white}
+#cp-list{position:relative;scrollbar-width:thin}
+#cp-list button{flex:0 0 calc((100% - 36px)/4);min-width:0}
+#cp-main img{max-width:min(100%,320px)}
+#cp-main{min-width:0}
+@media(max-width:820px){#cp-frame.on #cp-main{display:grid}#cp-main span{font-size:12px}#cp-frame.on #cp-main strong{font-size:18px}#cp-frame.on #extra-diagram svg .interactive:not(.hot){opacity:1}}
+#cp-frame.on #extra-diagram{box-sizing:border-box;border:1px solid var(--fc-rule)}</style></head>
 <body class="ay-system-page forecast-page">
 <art-is-you-header></art-is-you-header>
 <main class="lecture-shell ay-page-shell forecast">
@@ -264,7 +295,7 @@
 </nav>
 <div class="forecast-board extra-board">
 <header class="forecast-graph-head"><h2 id="extra-title">Гипотезы по категориям</h2><p id="extra-caption"></p></header>
-<div id="extra-diagram" class="forecast-canvas" tabindex="0" aria-label="Дополнительный график гипотез"></div>
+<div id="cp-frame"><div id="extra-diagram" class="forecast-canvas" tabindex="0" aria-label="Дополнительный график гипотез"></div><aside id="cp-panel"><button type="button" id="cp-main" aria-haspopup="dialog"></button><span id="cp-caption"></span><div id="cp-list"></div></aside></div>
 </div>
 
 
@@ -619,7 +650,7 @@ const rows=document.querySelector('#rows'), filter=document.querySelector('#filt
 const NS='http://www.w3.org/2000/svg';
 const info={
  radar:['Технологический радар','Три кнопки подсвечивают категории доклада. Каждый номер открывает карточку.'],
- circle:['Круг гипотез','В центре семь тем. По кругу 45 гипотез. Нажмите на номер, чтобы открыть карточку.'],
+ circle:['Круг гипотез','В центре семь тем. По кругу 45 гипотез. Выберите тему или номер, затем нажмите на иллюстрацию, чтобы открыть карточку.'],
  threads:['Гипотезы по категориям','Слева гипотеза, в центре её категория в докладе, справа тема лекции. Нажмите на гипотезу, чтобы открыть карточку.'],
  network:['Гипотезы по темам','Семь групп, по одной на каждую тему лекции. Нажмите на номер, чтобы открыть карточку.']
 };
@@ -749,6 +780,56 @@ function list(){
 }
 const extra=document.querySelector('#extra-diagram');
 const extension=document.querySelector('#forecast-extension');
+const cpFrame=document.getElementById('cp-frame'), cpMain=document.getElementById('cp-main'),cpList=document.getElementById('cp-list');
+let cpGroup=-1,cpId=33;
+function cpPreview(id,all=false,scroll=true){
+ const row=DATA[id-1];cpId=id;
+ const marked=new Set(DATA.filter(item=>all?item.group===row.group:item.id===id).map(item=>item.id));
+ extra.querySelector('svg').classList.add('focused');
+ extra.querySelectorAll('[data-ids]').forEach(n=>n.classList.toggle('hot',n.dataset.ids.split(' ').some(i=>marked.has(+i))));
+ extra.querySelectorAll('[data-hypothesis]').forEach(n=>n.classList.toggle('now',+n.dataset.hypothesis===id));
+ cpMain.replaceChildren();
+ h(cpMain,'span',String(id).padStart(2,'0')+' / '+GROUPS[row.group]+'　↗');
+ h(cpMain,'strong',row.title);
+ const image=fcImage(id);image.loading='eager';cpMain.append(image);
+ cpMain.onclick=()=>openCard(id);
+ if(cpGroup!==row.group){
+  cpGroup=row.group;cpList.replaceChildren();
+  const related=DATA.filter(v=>v.group===row.group);
+  document.getElementById('cp-caption').textContent=GROUPS[row.group]+'　/　'+related.length+' '+(related.length===1?'гипотеза':related.length>=2&&related.length<=4?'гипотезы':'гипотез');
+  for(const item of related){
+   const b=h(cpList,'button');b.type='button';b.dataset.item=item.id;b.title=item.title;b.setAttribute('aria-label',item.id+' · '+item.title);
+   b.append(fcImage(item.id),String(item.id).padStart(2,'0'));
+   b.onclick=()=>cpPreview(item.id,false,false);
+  }
+ }
+ for(const b of cpList.children){
+  const active=+b.dataset.item===id;b.setAttribute('aria-pressed',String(active));
+  if(active&&scroll)cpList.scrollLeft=Math.max(0,b.offsetLeft-4-(b.clientWidth+12));
+ }
+}
+function cpConnect(){
+ const chart=extra.querySelector('svg');chart.setAttribute('viewBox','245 17 670 670');
+ const nodes=chart.querySelectorAll('.interactive');
+ for(const node of nodes){
+  node.querySelector('title')?.remove();
+  const id=+(node.dataset.hypothesis||node.dataset.ids.split(' ')[0]);
+  const topic=!node.dataset.hypothesis;
+  const show=()=>cpPreview(id,topic);
+  node.addEventListener('mouseenter',show);node.addEventListener('focus',show);
+  node.addEventListener('mouseleave',()=>cpPreview(cpId,topic&&cpId===id));
+  if(!topic){
+   node.querySelector('circle').setAttribute('r','17');
+   node.removeAttribute('aria-haspopup');
+  }
+  node.addEventListener('click',ev=>{ev.stopImmediatePropagation();show()},true);
+  node.addEventListener('keydown',ev=>{
+   if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();ev.stopImmediatePropagation();show();if(!topic&&ev.key==='Enter')openCard(id)}
+  },true);
+ }
+ cpPreview(cpId);
+}
+
 let extraMode='threads';
 function renderExtra(next){
  extraMode=next;
@@ -762,6 +843,8 @@ function renderExtra(next){
  if(next==='threads')threads();else if(next==='circle')circle();else network();
  svg=primary;
  paint(chosen);
+ cpFrame.classList.toggle('on',next==='circle');
+ if(next==='circle')cpConnect();
 }
 modes.forEach(b=>b.addEventListener('click',()=>renderExtra(b.dataset.mode)));
 extension.addEventListener('toggle',()=>{if(extension.open&&!extra.firstChild)renderExtra(extraMode)});
@@ -1077,6 +1160,14 @@ for(const r of DATA){
 window.openForecastCard=id=>{fcReturn=null;fcChoose(id)};
 fcPick.addEventListener('change',()=>{if(fcPick.value)window.openForecastCard(+fcPick.value)});
 fcChoose(40,false);
+function revealHypothesisCircle(){
+ if(location.hash!=='#hypothesis-panel')return;
+ extension.open=true;
+ renderExtra('circle');
+ requestAnimationFrame(()=>document.getElementById('hypothesis-panel').scrollIntoView());
+}
+window.addEventListener('hashchange',revealHypothesisCircle);
+window.addEventListener('load',revealHypothesisCircle);
 
 
 </script>
