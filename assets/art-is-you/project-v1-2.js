@@ -154,7 +154,7 @@
   const root = document.querySelector('[data-v12-root]');
   const view = views[document.body.dataset.v12Project];
   if (!root || !view) return;
-  root.innerHTML = view();
+  if (!root.querySelector(':scope > .v12-shell')) root.innerHTML = view();
   if (document.body.dataset.v12Project === 'programmer') {
     root.querySelector('.v12-nav')?.replaceWith(document.createElement('art-is-you-header'));
   }

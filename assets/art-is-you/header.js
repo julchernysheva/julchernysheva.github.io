@@ -82,6 +82,8 @@
 
   class ArtIsYouHeader extends HTMLElement {
     connectedCallback() {
+      const fallback = this.previousElementSibling;
+      if (fallback?.matches('nav[data-ay-static]')) fallback.remove();
       const projectCurrent = isSectionCurrent(projectPaths) || isCurrentProjectRuntime;
       const researchCurrent = isCurrent('/research/') || isSectionCurrent(researchDetailPaths);
       const publicationsCurrent = isSectionCurrent(publicationPaths);
