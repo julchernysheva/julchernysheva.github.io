@@ -36,6 +36,15 @@
     ])
   ]);
   window.ART_IS_YOU_RESEARCH_NAVIGATION = researchNavigation;
+  const filters = [
+    ['', 'Все исследования', 'INDEX'],
+    ['studies', 'Исследования и эксперименты', 'STUDIES & EXPERIMENTS'],
+    ['models', 'Схемы и модели', 'SCHEMES & MODELS'],
+    ['radar', 'Радар изменений', 'CHANGE RADAR']
+  ].map(([key, menuLabel, type], n) => ({
+    key, menuLabel, type, index: '0' + n, href: '/research/' + (key ? '#' + key : '')
+  }));
+  window.ART_IS_YOU_FILTERS = filters;
   const researchDetailPaths = researchNavigation.slice(1).map((item) => item.href);
   const publicationPaths = ['/publications/', '/research/essays/', '/research/interview/'];
   const aboutPaths = ['/about/'];
@@ -91,7 +100,7 @@
 
       const link = (href, label) => `<a href="${href}"${isCurrent(href) ? ' aria-current="page"' : ''}>${label}</a>`;
       const familyLink = (href, label, prefix) => `<a href="${href}"${isCurrent(href) ? ' aria-current="page"' : (currentPath.startsWith(prefix) ? ' aria-current="location"' : '')}>${label}</a>`;
-      const researchLink = (item) => `<li><a class="ay-research-menu__link" href="${item.href}"${isCurrent(item.href) ? ' aria-current="page"' : ''}><span class="ay-research-menu__number">${item.index}</span><span class="ay-research-menu__copy"><span class="ay-research-menu__label">${item.menuLabel}</span><span class="ay-research-menu__type">${item.type}</span></span></a></li>`;
+      const researchLink = (item) => `<li><a class="ay-research-menu__link" href="${item.href}"${isCurrent('/research/') && item.key === location.hash.slice(1) ? ' aria-current="page"' : ''}><span class="ay-research-menu__number">${item.index}</span><span class="ay-research-menu__copy"><span class="ay-research-menu__label">${item.menuLabel}</span><span class="ay-research-menu__type">${item.type}</span></span></a></li>`;
 
       this.innerHTML = `<header class="ay-desktop-header ay-desktop-header--flat ay-menu-header${researchCurrent ? ' is-research-context' : ''}"${currentProjectContract ? ' data-project-navigation="current"' : ''}>
         <div class="ay-desktop-header__identity">
@@ -108,7 +117,7 @@
                 <button class="ay-menu-trigger ay-menu-caret" type="button" aria-expanded="false" aria-label="Открыть разделы исследований"><span class="ay-desktop-header__arrow" aria-hidden="true"></span></button>
               </div>
               <ul class="ay-desktop-header__submenu ay-menu-panel ay-menu-panel--research">
-                ${researchNavigation.map(researchLink).join('')}
+                ${filters.map(researchLink).join('')}
               </ul>
             </li>
             <li class="ay-desktop-header__item ay-menu-group${projectCurrent ? ' is-current' : ''}">
@@ -273,6 +282,9 @@
         mobileToggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
       };
       const closeAll = () => { closeGroups(); setMobileOpen(false); };
+      header.querySelector('.ay-menu-panel--research').addEventListener('click', event => {
+        if (event.target.closest('a')) closeAll();
+      });
       groups.forEach((group, index) => {
         const trigger = triggerFor(group), panel = group.querySelector('.ay-menu-panel');
         panel.id = `ay-current-menu-${index}`;

@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const items=[
+const graphItems=[
 {key:'ri',id:'01',title:'|RU| Интеллект',category:'INTELLECTUAL HISTORY',question:'Как идеи, люди и институты складываются в историю вычислительной культуры?',process:'Люди → школы → методы → технологии.',result:'История технологий складывается из траекторий передачи знания между поколениями и институциями, а не из изолированных эпох.',route:'/research/russian-intellect/',image:'/assets/art-is-you/research/russian-intellect-current-neutral.png',alt:'Актуальная нейтральная карта исследования «Русский интеллект»',evidence:'selected-route'},
 {key:'reverse',id:'02',title:'Обратный промпт',category:'MACHINE READING',question:'Что сохраняется и теряется, когда произведение переводится из изображения в текст и обратно?',process:'Оригинал → экфрасис → промпт → две системы → сопоставление.',result:'Корпус показывает диапазон машинных операций — от прерывания до нормализации, редукции и перекодировки.',route:'/research/reverse-prompt/',image:'/assets/art-is-you/research/reverse-prompt/reverse-prompt-experiment-schema-snob.png',alt:'Схема эксперимента «Обратный промпт»'},
 {key:'field',id:'03',title:'Полевые исследования',category:'FIELD METHODS',question:'Как наблюдение территории превращается в проектное решение?',process:'Территория → наблюдение → метод → материал.',result:'Территория меняет проект через наблюдение, архив, поведение, материал и моделирование, переводя условия места в художественную форму.',route:'/research/lab/',image:'/assets/static.tildacdn.com/Arch_2019_artre003.jpeg',alt:'Arch_2019: наблюдение, найденный объект и проектная трансформация'},
@@ -42,6 +42,42 @@ const items=[
   "alt": "Карта понятий и связей первого занятия"
 }
 ];
+const groups={
+  studies:['dialogue-with-machine','reverse','living','prearchive','field'],
+  models:['ri','quantum','dataset','artakt'],
+  radar:['changes','living-radar']
+};
+const catalog=new Map(graphItems.map(i=>[i.key,i]));
+catalog.set('ri',{...catalog.get('ri'),title:'Русский интеллект'});
+catalog.set('dataset',{
+  title:'Русский датасет воскрешения',category:'DATASET',route:'/research/russian-resurrection-dataset/',
+  image:'./dataset.svg',alt:'Семь датасетов от биологического до интегрального',
+  question:'Из каких данных можно заново собрать человека?',
+  process:'Сопоставление исторических идей, научных экспериментов и современных технологий.',
+  label:'ТИПЫ ДАННЫХ',result:'Останки, кровь, работа мозга, сохранённое тело, знания, биография и цифровые следы.'
+});
+catalog.set('changes',{
+  title:'Квантовые технологии',category:'CHANGE RADAR',route:'/lectures/russkoe-zaputannoe/radar/',
+  image:'./radar.svg',alt:'Неподвижный прибор и прибор, который подстраивается под человека',
+  question:'Что изменят квантовые технологии?',method:'ИСТОЧНИКИ',
+  process:'12 источников по пяти направлениям. Российские проекты и международные примеры рассмотрены отдельно.',
+  label:'ГИПОТЕЗЫ НА 2031–2036 ГОДЫ',result:'Прибор подстроится под человека. Лаборатории будут делить один компьютер.',cta:'Открыть радар'
+});
+catalog.set('living-radar',{
+  title:'Русское живое',category:'CHANGE RADAR',route:'/lectures/russkoe-zhivoe/radar/',
+  image:'./living-radar.svg',alt:'Одно дерево при повторных наблюдениях',
+  question:'Кто решает, что считать нормой?',method:'ИСТОЧНИКИ',
+  process:'12 источников по шести направлениям. Сведения о российских проектах и международных примерах рассматриваются отдельно.',
+  label:'ГИПОТЕЗЫ НА 2031–2036 ГОДЫ',result:'У каждого дерева и животного появится история наблюдений. Пользу технологии начнут измерять свободным вниманием.',cta:'Открыть радар'
+});
+let items=[];
+const filters=document.querySelector('.rp-filters');
+for(const {href,menuLabel} of window.ART_IS_YOU_FILTERS){
+  const a=document.createElement('a');
+  a.href=href;
+  a.textContent=menuLabel;
+  filters.append(a);
+}
 const selector=document.querySelector('.rp-selector'),active=document.querySelector('.rp-active');let selected=0,interacted=false,expanded=true;
 const media=i=>`<figure class="rp-media"><div class="index-preview__media"><img src="${i.image}" alt="${i.alt}" loading="eager" decoding="async"></div><figcaption>${i.evidence==='selected-route'?'КАРТА / АКТУАЛЬНАЯ ВЕРСИЯ / ЛЮДИ → ТЕХНОЛОГИИ → КОМПАНИИ':i.category+' / EVIDENCE PREVIEW'}</figcaption></figure>`;
 const mobileIndex=matchMedia('(max-width:768px)');
@@ -75,10 +111,13 @@ function render(index,user=true){
   interacted=interacted||user;
   if(index===selected&&active.children.length){placePreview();return;}
   selected=index;const i=items[index];
-  active.innerHTML=`<header class="index-preview__header"><span class="index-preview__number">${i.id}</span><div class="index-preview__identity"><h2>${i.title}</h2><p class="index-preview__meta">${i.category} · ${i.id} / ${String(items.length).padStart(2,'0')}</p></div></header>${media(i)}<p class="rp-selected-question">${i.question}</p><div class="rp-proof"><p><span class="rp-proof__label">МЕТОД</span><span>${i.process}</span></p><p><span class="rp-proof__label">РЕЗУЛЬТАТ</span><span>${i.result}</span></p></div><a class="rp-cta" href="${i.route}">Открыть исследование →</a>`;
+  active.innerHTML=`<header class="index-preview__header"><span class="index-preview__number">${i.id}</span><div class="index-preview__identity"><h2>${i.title}</h2><p class="index-preview__meta">${i.category} · ${i.id} / ${String(items.length).padStart(2,'0')}</p></div></header>${media(i)}<p class="rp-selected-question">${i.question}</p><div class="rp-proof"><p><span class="rp-proof__label">${i.method||'МЕТОД'}</span><span>${i.process}</span></p><p><span class="rp-proof__label">${i.label||'РЕЗУЛЬТАТ'}</span><span>${i.result}</span></p></div><a class="rp-cta" href="${i.route}">${i.cta||'Открыть исследование'} →</a>`;
   placePreview();
 }
 const togglePreview=n=>{expanded=n===selected?!expanded:true;render(n);};
+function fillRows(){
+selector.replaceChildren();
+active.replaceChildren();
 items.forEach((i,n)=>{
   const row=document.createElement('article');row.className='rp-row';row.id=i.key;
   row.innerHTML=`<a class="rp-row-button" href="${i.route}" aria-controls="rp-active"><span class="rp-number">${i.id}</span><span><strong class="rp-row-title">${i.title}</strong><small class="rp-category">${i.category}</small></span></a>`;
@@ -89,7 +128,8 @@ items.forEach((i,n)=>{
   link.addEventListener('keydown',event=>{if(mobileIndex.matches&&event.key===' '){event.preventDefault();togglePreview(n)}});
   selector.append(row);
 });
-selector.addEventListener('keydown',e=>{if(!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?items.length-1:(selected+(e.key==='ArrowDown'?1:items.length-1))%items.length;expanded=true;render(next);selector.children[next].querySelector('.rp-row-button').focus()});render(0,false);
+}
+selector.addEventListener('keydown',e=>{if(!e.target.matches('.rp-row-button'))return;if(!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?items.length-1:(selected+(e.key==='ArrowDown'?1:items.length-1))%items.length;expanded=true;render(next);selector.children[next].querySelector('.rp-row-button').focus()});
 mobileIndex.addEventListener('change',placePreview);
 // Adapted from Lieflat Charts G6, templates/glance-gallery.html (4b4e75b).
 // https://github.com/larashero3-dotcom/lieflat-charts — https://polyformproject.org/licenses/noncommercial/1.0.0/
@@ -105,7 +145,7 @@ const edges = [
 const list = document.querySelector('#rg-list');
 const detail = document.querySelector('#rg-links');
 const map = document.querySelector('#rg-map');
-const byKey = new Map(items.map(item=>[item.key,item]));
+const byKey = new Map(graphItems.map(item=>[item.key,item]));
 let graph;
 function choose(key){
   const shown = edges.filter(([a,b])=>!key||a===key||b===key);
@@ -129,7 +169,7 @@ function choose(key){
     series:[{
       type:'graph',layout:'circular',circular:{rotateLabel:false},
       left:32,right:32,top:32,bottom:32,
-      data:items.map(i=>({
+      data:graphItems.map(i=>({
         id:i.key,name:i.title,symbolSize:40,
         itemStyle:{color:i.key===key?color('blue'):color('text'),opacity:related.has(i.key)?1:.25},
         label:{show:true,formatter:i.id,position:'inside',color:color('bg'),fontFamily:'PT Mono',fontSize:14}
@@ -143,7 +183,7 @@ function choose(key){
     }]
   });
 }
-items.forEach(i=>{
+graphItems.forEach(i=>{
   const button=document.createElement('button');
   button.type='button';
   button.value=i.key;
@@ -160,14 +200,30 @@ window.addEventListener('DOMContentLoaded',()=>{
   new ResizeObserver(()=>graph.resize()).observe(map);
   choose(null);
 });
+
 function openFragment(){
-  const index=items.findIndex(i=>'#'+i.key===location.hash);
-  if(index<0)return;
+  const hash=location.hash.slice(1);
+  const group=Object.hasOwn(groups,hash)?hash:'';
+  const keys=groups[group]||Object.values(groups).flat();
+  items=keys.map((key,n)=>({...catalog.get(key),key,id:String(n+1).padStart(2,'0')}));
+  document.getElementById('territories-title').textContent='Материалов — '+items.length;
+  for(const a of document.querySelectorAll('.rp-filters a, .ay-menu-panel--research a')){
+    if(a.hash===(group?'#'+group:''))a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  }
   expanded=true;
-  render(index);
-  selector.children[index].scrollIntoView();
+  fillRows();
+  const index=keys.indexOf(hash);
+  render(Math.max(0,index),false);
+  if(index>=0)selector.children[index].scrollIntoView();
 }
+filters.addEventListener('click',event=>{
+  const link=event.target.closest('a');
+  if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+  event.preventDefault();
+  if(link.href!==location.href)history.pushState(null,'',link.href);
+  openFragment();
+});
 window.addEventListener('hashchange',openFragment);
 openFragment();
-customElements.whenDefined('art-is-you-header').then(()=>setTimeout(()=>{document.querySelectorAll('art-is-you-header a').forEach(a=>{if(new URL(a.href,location.href).pathname==='/research/'){a.classList.add('is-current');a.setAttribute('aria-current','location')}})},0));
 })();
