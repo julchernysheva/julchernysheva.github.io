@@ -317,6 +317,11 @@ body.publications-index-page #publication-feed{
 #publication-list .publications-row__outlet{display:inline-block!important;font-size:13px!important;padding:8px 0!important}
 }
 </style>
+
+<style>
+.ay-essay-index__grid--text .ay-research-read-link{display:inline-flex;align-items:center;gap:8px;margin-top:24px;color:var(--ui-accent,#064cff);font:500 12px/1.4 'PT Mono',monospace;text-transform:uppercase;letter-spacing:.04em}
+.ay-essay-index__grid--text a:hover .ay-research-read-link{text-decoration:underline;text-underline-offset:4px}
+</style>
 </head>
 <body class="ay-system-page v17-canon p6-1-canon p7-1-type p7-6-5-plexus p7-6-5b-less-ui p7-6-8a-restored p7-6-9-system-lock publications-index-page">
 <nav data-ay-static aria-label="Навигация по сайту"><a href="/">ART.IS.YOU</a> · <a href="/research/">Исследования</a> · <a href="/projects/">Проекты</a> · <a href="/lectures/">Лекции</a> · <a href="/publications/">Публикации</a> · <a href="/about/">Юлия Чернышева</a> · <a href="/research/essays/error-as-territory-of-freedom/">Ошибка как территория свободы</a> · <a href="/research/essays/reverse-prompt-translation/">Обратный промпт: что меняет перевод изображения в текст</a> · <a href="/research/essays/ai-error-and-choice/">Ошибка ИИ и человеческое решение</a></nav><art-is-you-header></art-is-you-header>
@@ -422,13 +427,14 @@ body.publications-index-page #publication-feed{
 </section>
 
 <section class="ay-essay-index" aria-labelledby="ay-research-projects-title">
-  <p class="ay-essay-index__eyebrow">ART.IS.YOU / ИССЛЕДОВАНИЯ</p>
-  <h2 id="ay-research-projects-title">Исследовательские проекты</h2>
+  <p class="ay-essay-index__eyebrow">ART.IS.YOU / ИССЛЕДОВАНИЕ</p>
+  <h2 id="ay-research-projects-title">Русский датасет воскрешения</h2>
   <div class="ay-essay-index__grid ay-essay-index__grid--text">
-    <a href="/publications/russian-resurrection-dataset/">
-      <small>ИССЛЕДОВАНИЕ / 26.12.2026</small>
-      <strong>Русский датасет воскрешения</strong>
-      <span>Семь способов сохранить данные о человеке: от биологического материала и работы мозга до биографии, генома и цифровой модели.</span>
+    <a href="/publications/russian-resurrection-dataset/" aria-label="Читать исследование «Русский датасет воскрешения»">
+      <small>ИССЛЕДОВАНИЕ / ЮЛИЯ ЧЕРНЫШЕВА</small>
+      <strong>От посмертной маски до цифровой личности</strong>
+      <span>Семь датасетов. Исторические свидетельства, научные исследования и карта связей между ними.</span>
+      <span class="ay-research-read-link">Читать исследование <span aria-hidden="true">↗</span></span>
     </a>
   </div>
 </section>
