@@ -45,7 +45,7 @@ const graphItems=[
 const groups={
   studies:['dialogue-with-machine','reverse','living','prearchive','field'],
   models:['ri','quantum','dataset','artakt'],
-  radar:['changes','living-radar']
+  radar:['changes','living-radar','future-radar']
 };
 const catalog=new Map(graphItems.map(i=>[i.key,i]));
 catalog.set('ri',{...catalog.get('ri'),title:'Русский интеллект'});
@@ -69,6 +69,13 @@ catalog.set('living-radar',{
   question:'Как приборы помогают наблюдать за живым и сколько внимания требуют от нас?',method:'ИСТОЧНИКИ',
   process:'12 источников по шести направлениям. Сведения о российских проектах и международных примерах рассматриваются отдельно.',
   label:'ГИПОТЕЗЫ НА 2031–2036 ГОДЫ',result:'По повторным снимкам можно будет проследить судьбу отдельного дерева или животного. О том, насколько удобно пользоваться протезом, можно будет судить по тому, как часто человек смотрит на руку.',cta:'Открыть радар'
+});
+catalog.set('future-radar',{
+  title:'Русское будущее',category:'CHANGE RADAR',route:'/lectures/forecasts/',
+  image:'/lectures/methods/anatomy/01-xenotransplantation.svg',alt:'Сердце свиньи для пересадки человеку. Прогноз № 01',
+  question:'Как изменится наша жизнь, если это станет возможным?',method:'ИСТОЧНИКИ',
+  process:'45 технологических гипотез из доклада Газпромбанка. Горизонт прогноза — 2040 год.',
+  result:'Как изменится жизнь людей, если для пересадки можно будет использовать органы животных? Кто получит возможность жить дольше?',cta:'Открыть радар'
 });
 const sheetKeys=Object.values(groups).flat();
 const seven=[
