@@ -73,7 +73,7 @@ catalog.set('living-radar',{
 catalog.set('future-radar',{
   title:'Русское будущее',category:'CHANGE RADAR',route:'/lectures/forecasts/',
   image:'/lectures/methods/anatomy/01-xenotransplantation.svg',alt:'Сердце свиньи для пересадки человеку. Прогноз № 01',
-  question:'Как изменится наша жизнь, если это станет возможным?',method:'ИСТОЧНИКИ',
+  question:'Что станет возможным?',method:'ИСТОЧНИКИ',
   process:'45 технологических гипотез из доклада Газпромбанка. Горизонт прогноза — 2040 год.',
   result:'Как изменится жизнь людей, если для пересадки можно будет использовать органы животных? Кто получит возможность жить дольше?',cta:'Открыть радар'
 });
