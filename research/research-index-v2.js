@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const graphItems=[
 {key:'ri',id:'01',title:'|RU| Интеллект',category:'INTELLECTUAL HISTORY',question:'Как идеи, люди и институты складываются в историю вычислительной культуры?',process:'Люди → школы → методы → технологии.',result:'История технологий складывается из траекторий передачи знания между поколениями и институциями, а не из изолированных эпох.',route:'/research/russian-intellect/',image:'/assets/art-is-you/research/russian-intellect-current-neutral.png',alt:'Актуальная нейтральная карта исследования «Русский интеллект»',evidence:'selected-route'},
-{key:'reverse',id:'02',title:'Обратный промпт',category:'MACHINE READING',question:'Что сохраняется и теряется, когда произведение переводится из изображения в текст и обратно?',process:'Оригинал → экфрасис → промпт → две системы → сопоставление.',result:'Корпус показывает диапазон машинных операций — от прерывания до нормализации, редукции и перекодировки.',route:'/research/reverse-prompt/',image:'/assets/art-is-you/research/reverse-prompt/reverse-prompt-experiment-schema-snob.png',alt:'Схема эксперимента «Обратный промпт»'},
+{key:'reverse',id:'02',title:'Обратный промпт',category:'MACHINE READING',question:'Что сохраняется и теряется, когда произведение переводится из изображения в текст и обратно?',process:'Оригинал → экфрасис → промпт → две системы → сопоставление.',result:'Корпус показывает диапазон машинных операций — от прерывания до нормализации, редукции и перекодировки.',route:'/research/reverse-prompt/',alt:'Кейс 04 · Слева направо — работа Полины Шелест, реконструкции Алисы AI и Kandinsky'},
 {key:'field',id:'03',title:'Полевые исследования',category:'FIELD METHODS',question:'Как наблюдение территории превращается в проектное решение?',process:'Территория → наблюдение → метод → материал.',result:'Территория меняет проект через наблюдение, архив, поведение, материал и моделирование, переводя условия места в художественную форму.',route:'/research/lab/',image:'/assets/static.tildacdn.com/Arch_2019_artre003.jpeg',alt:'Arch_2019: наблюдение, найденный объект и проектная трансформация'},
 {key:'prearchive',id:'04',title:'Преархив',category:'MEMORY & EVIDENCE',question:'Почему сконструированное прошлое начинает выглядеть как документ?',process:'Кейс → режим документа → механизм доверия → сопоставление.',result:'Документ может создавать прошлое, авторов, институции и материальные следы для вымышленного мира.',route:'/protoarchive/',image:'/assets/art-is-you/research/prearchive-vertical-temp.png',alt:'Документ и типология исследования «Преархив»'},
 {key:'living',id:'05',title:'Живое как медиум',category:'LIVING SYSTEMS',question:'Что меняется в произведении, когда живое становится героем?',process:'Объект → модель → материал → действующая система.',result:'Сопоставление показывает изменение художественной операции с живым — от описания и моделирования к включению в материал и условия работы.',route:'/research/russian-bioart-history/',image:'./assets/living-microbial-agar-snob-2026.jpg',alt:'Микробиальное искусство на агаре: иллюстрация к авторской статье о биоарте'},
@@ -34,12 +34,12 @@ const graphItems=[
   "id": "08",
   "title": "Диалог с машиной",
   "category": "HUMAN–TECHNOLOGY RESEARCH",
-  "question": "Что происходит с человеком, когда искусственный интеллект становится его постоянным интеллектуальным партнёром?",
-  "process": "Смысловая схема первого занятия: от делегирования интеллектуальной работы — к распределённому мышлению и гипотезе об интеллектуальной эстафете.",
-  "result": "Карта понятий и связей · RESEARCH MAP / PROPOSED. Доверие, автономия, распределённое мышление, авторство и интеллектуальное наследие.",
+  "question": "Где проходит граница между интеллектуальным партнёрством с ИИ и потерей самостоятельности мышления?",
+  "process": "Диалог исследует влияние ИИ на мышление, решения и развитие человека.",
+  "result": "Граф показывает, как меняется понимание этих вопросов в ходе диалога.",
   "route": "/research/human-ai-partnership/",
-  "image": "/research/human-ai-partnership/map.png",
-  "alt": "Карта понятий и связей первого занятия"
+  "image": "/research/dialogue-overview.svg",
+  "alt": "Единый граф за шесть дней · 65 понятий · 114 связей"
 }
 ];
 const groups={
@@ -70,67 +70,106 @@ catalog.set('living-radar',{
   process:'12 источников по шести направлениям. Сведения о российских проектах и международных примерах рассматриваются отдельно.',
   label:'ГИПОТЕЗЫ НА 2031–2036 ГОДЫ',result:'У каждого дерева и животного появится история наблюдений. Пользу технологии начнут измерять свободным вниманием.',cta:'Открыть радар'
 });
-let items=[];
-const filters=document.querySelector('.rp-filters');
-for(const {href,menuLabel} of window.ART_IS_YOU_FILTERS){
-  const a=document.createElement('a');
-  a.href=href;
-  a.textContent=menuLabel;
-  filters.append(a);
+const sheetKeys=Object.values(groups).flat();
+const seven=[
+ ['Биологический','Кровь'],
+ ['Нейрофизиологический','Мозг'],
+ ['Криогенный','Тело'],
+ ['Интеллектуальный','Знания'],
+ ['Биографический','Цифровые следы'],
+ ['Генетический','ДНК'],
+ ['Интегральный','Совокупность данных']
+];
+catalog.get('dataset').alt='Семь датасетов и предмет сравнения';
+catalog.get('dataset').result='Сравнение охватывает кровь, работу мозга, тело, знания, цифровые следы, ДНК и объединение данных о человеке.';
+
+function punchFrame(i){
+ const cuts=[65,83,101+18*(1+i%3)];
+ return '<svg class="stock" aria-hidden="true" viewBox="0 0 960 640">'+cuts.map(x=>'<rect x="'+x+'" y="29" width="8" height="19" fill="#aaa79d"/>').join('')+'</svg>';
 }
-const selector=document.querySelector('.rp-selector'),active=document.querySelector('.rp-active');let selected=0,interacted=false,expanded=true;
-const media=i=>`<figure class="rp-media"><div class="index-preview__media"><img src="${i.image}" alt="${i.alt}" loading="eager" decoding="async"></div><figcaption>${i.evidence==='selected-route'?'КАРТА / АКТУАЛЬНАЯ ВЕРСИЯ / ЛЮДИ → ТЕХНОЛОГИИ → КОМПАНИИ':i.category+' / EVIDENCE PREVIEW'}</figcaption></figure>`;
-const mobileIndex=matchMedia('(max-width:768px)');
-const workspace=active.parentElement;
-['ВЫБРАТЬ ИССЛЕДОВАНИЕ','ПРЕДПРОСМОТР'].reverse().forEach(text=>{
-  const label=document.createElement('div');label.className='index-navigation__label';label.textContent=text;workspace.prepend(label);
+function sheet(k){
+ const i=sheetKeys.indexOf(k),item=catalog.get(k);
+ const matrix=()=>'<span class="matrix">'+seven.map(([n,v],j)=>`<span class="mrow"><i>0${j+1}</i><span>${n}</span><span>${v}</span></span>`).join('')+'</span>';
+ const base='/assets/art-is-you/research/reverse-prompt/';
+ const triptych=()=>'<span class="triptych">'+['case04-original.png','drive-originals/case04-alisa.jpeg','drive-originals/case04-kandinsky.jpeg'].map((src,n)=>`<img src="${base+src}" alt="${['Полина Шелест','Алиса AI','Kandinsky'][n]}">`).join('')+'</span>';
+ const media=k==='dataset'?matrix():k==='reverse'?triptych():`<img class="original" src="${item.image}" alt="${item.alt}">`;
+ return `<span class="leaf">${punchFrame(i)}<span class="sheetbody">${media}</span></span>`;
+}
+const cats=document.querySelector('#cats'),titles=document.querySelector('#titles'),plate=document.querySelector('#plate'),mobile=matchMedia('(max-width:768px)');
+
+let current,rows;
+function show(n,toggle=false){
+ const row=rows[n],item=catalog.get(row.dataset.key);
+ if(current===n&&plate.hasChildNodes()&&!toggle)return;
+ const close=mobile.matches&&toggle&&current===n&&!plate.hidden;
+ current=n;
+ rows.forEach((b,j)=>{
+ b.classList.toggle('picked',j===n&&!close);
+ b.setAttribute('aria-pressed',String(j===n&&!close));
+ if(mobile.matches)b.setAttribute('aria-expanded',String(j===n&&!close));else b.removeAttribute('aria-expanded')
+ });
+ plate.hidden=close;
+ if(close)return;
+ if(mobile.matches)row.after(plate);else titles.after(plate);
+ const category=groups.studies.includes(row.dataset.key)?'Эксперименты':groups.models.includes(row.dataset.key)?'Карты':'Радар';
+ plate.className='projects-evolve__field';
+ plate.innerHTML=`<header class="index-preview__header"><span class="index-preview__number">${String(n+1).padStart(2,'0')}</span><div class="index-preview__identity"><p>${category}</p><h2>${item.title}</h2></div></header>
+ <figure class="projects-evolve__evidence landscape"><button class="sheetbutton" aria-label="Увеличить изображение">${sheet(row.dataset.key)}</button><figcaption>${item.alt}</figcaption></figure>
+ <p class="question">${item.question}</p>
+ <details class="proof"><summary>${item.cta?'Источники и гипотезы':item.label?'Метод и типы данных':'Метод и результат'}</summary><p>${item.process}</p><p>${item.result}</p></details>
+ <a class="projects-evolve__cta" href="${item.route}">${item.cta||'Открыть исследование'} →</a>`;
+ if(mobile.matches)plate.querySelector('.index-preview__header').remove();
+ plate.querySelector('.sheetbutton').onclick=()=>{const d=document.querySelector('#zoom');d.querySelector('#enlarged').innerHTML=sheet(row.dataset.key);d.showModal();d.querySelector('button').onclick=()=>d.close()};
+}
+function align(el){
+ const top=cats.getBoundingClientRect().bottom;
+ if(el.getBoundingClientRect().top<top||el.getBoundingClientRect().bottom>innerHeight-24)el.scrollIntoView({block:'start'});
+}
+const bar=document.querySelector('.ay-menu-header');
+function measure(){document.documentElement.style.setProperty('--bar',bar.offsetHeight+'px')}
+measure();new ResizeObserver(measure).observe(bar);
+function draw(){
+ const focus=cats.contains(document.activeElement);
+ const hash=location.hash.slice(1),key=Object.hasOwn(groups,hash)?hash:'',keys=groups[key]||Object.values(groups).flat();
+ document.querySelector('#territories-title').textContent='Материалов — '+keys.length;
+ cats.innerHTML=window.ART_IS_YOU_FILTERS.map(f=>`<a href="${f.href}" ${key===f.key?'aria-current="page"':''}>${f.menuLabel} <small>${groups[f.key]?.length||catalog.size}</small></a>`).join('');
+ document.querySelectorAll('.ay-menu-panel--research a').forEach(a=>{if(a.hash===(key?'#'+key:''))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ titles.classList.toggle("filtered",Boolean(key));titles.innerHTML=keys.map((k,i)=>`<button type="button" class="entry" data-key="${k}" aria-controls="plate"><small>${String(i+1).padStart(2,'0')}</small><div><span>${catalog.get(k).title}</span>${key?'':'<em>'+(groups.studies.includes(k)?'Эксперименты':groups.models.includes(k)?'Карты':'Радар')+'</em>'}</div></button>`).join('');
+ rows=[...titles.children];current=-1;
+ rows.forEach((a,i)=>{
+ a.onmouseenter=()=>{if(!mobile.matches)show(i)};
+ a.onfocus=()=>{if(!mobile.matches)show(i)};
+ a.onclick=()=>{show(i,true);align(a)};
+ a.onkeydown=e=>{
+ if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();const next=(i+(e.key==='ArrowDown'?1:-1)+rows.length)%rows.length;show(next);rows[next].focus({preventScroll:true});align(rows[next])}}
+ });
+ show(Math.max(0,keys.indexOf(hash)));
+ if(focus)cats.querySelector('[aria-current]').focus({preventScroll:true});
+}
+cats.onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+ e.preventDefault();const links=[...cats.children],i=links.indexOf(e.target);
+ links[e.key==='Home'?0:e.key==='End'?3:(i+(e.key==='ArrowLeft'?3:1))%4].focus();
+};
+function navigate(){
+ draw();
+ if(location.hash==='#research-graph'){
+   const graph=document.getElementById('research-graph');
+   graph.open=true;graph.scrollIntoView();
+ }else if(catalog.has(location.hash.slice(1)))rows[current].scrollIntoView();
+ else cats.scrollIntoView();
+}
+cats.addEventListener('click',e=>{
+ const a=e.target.closest('a');
+ if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+ e.preventDefault();
+ if(a.href!==location.href)history.pushState(null,'',a.href);
+ navigate();
 });
-function placePreview(){
-  const mobile=mobileIndex.matches;
-  active.hidden=mobile&&!expanded;
-  selector.setAttribute('role','group');
-  active.setAttribute('role','region');
-  [...selector.children].filter(e=>e.classList.contains('rp-row')).forEach((row,n)=>{
-    const button=row.querySelector('.rp-row-button'),on=n===selected&&(!mobile||expanded);
-    button.id=`research-selector-${n}`;
-    button.setAttribute('role',mobile?'button':'link');
-    button.removeAttribute('aria-selected');
-    if(mobile)button.setAttribute('aria-expanded',String(on));else button.removeAttribute('aria-expanded');
-    button.tabIndex=0;
-    row.classList.remove('is-selected');
-    row.classList.toggle('is-preview',on);
-    row.classList.toggle('is-open',mobile&&on);
-    let action=button.querySelector('.rp-row-action');
-    if(!action){action=document.createElement('span');action.className='rp-row-action';action.setAttribute('aria-hidden','true');button.append(action);}
-    action.textContent=mobile?(on?'−':'+'):'→';
-  });
-  active.setAttribute('aria-labelledby',`research-selector-${selected}`);
-  if(mobile)selector.children[selected].append(active);else workspace.append(active);
-}
-function render(index,user=true){
-  interacted=interacted||user;
-  if(index===selected&&active.children.length){placePreview();return;}
-  selected=index;const i=items[index];
-  active.innerHTML=`<header class="index-preview__header"><span class="index-preview__number">${i.id}</span><div class="index-preview__identity"><h2>${i.title}</h2><p class="index-preview__meta">${i.category} · ${i.id} / ${String(items.length).padStart(2,'0')}</p></div></header>${media(i)}<p class="rp-selected-question">${i.question}</p><div class="rp-proof"><p><span class="rp-proof__label">${i.method||'МЕТОД'}</span><span>${i.process}</span></p><p><span class="rp-proof__label">${i.label||'РЕЗУЛЬТАТ'}</span><span>${i.result}</span></p></div><a class="rp-cta" href="${i.route}">${i.cta||'Открыть исследование'} →</a>`;
-  placePreview();
-}
-const togglePreview=n=>{expanded=n===selected?!expanded:true;render(n);};
-function fillRows(){
-selector.replaceChildren();
-active.replaceChildren();
-items.forEach((i,n)=>{
-  const row=document.createElement('article');row.className='rp-row';row.id=i.key;
-  row.innerHTML=`<a class="rp-row-button" href="${i.route}" aria-controls="rp-active"><span class="rp-number">${i.id}</span><span><strong class="rp-row-title">${i.title}</strong><small class="rp-category">${i.category}</small></span></a>`;
-  const link=row.querySelector('a');
-  row.addEventListener('mouseenter',()=>{if(!mobileIndex.matches)render(n)});
-  link.addEventListener('focus',()=>{if(!mobileIndex.matches)render(n)});
-  link.addEventListener('click',event=>{if(mobileIndex.matches){event.preventDefault();togglePreview(n)}});
-  link.addEventListener('keydown',event=>{if(mobileIndex.matches&&event.key===' '){event.preventDefault();togglePreview(n)}});
-  selector.append(row);
-});
-}
-selector.addEventListener('keydown',e=>{if(!e.target.matches('.rp-row-button'))return;if(!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?items.length-1:(selected+(e.key==='ArrowDown'?1:items.length-1))%items.length;expanded=true;render(next);selector.children[next].querySelector('.rp-row-button').focus()});
-mobileIndex.addEventListener('change',placePreview);
+draw();
+addEventListener('hashchange',navigate);
+if(location.hash)addEventListener('load',navigate,{once:true});
+mobile.addEventListener('change',draw);
 // Adapted from Lieflat Charts G6, templates/glance-gallery.html (4b4e75b).
 // https://github.com/larashero3-dotcom/lieflat-charts — https://polyformproject.org/licenses/noncommercial/1.0.0/
 const edges = [
@@ -142,88 +181,43 @@ const edges = [
   ['reverse','dialogue-with-machine','Машинная обработка текста'],
   ['reverse','artakt','Описание искусства словами']
 ];
-const list = document.querySelector('#rg-list');
-const detail = document.querySelector('#rg-links');
-const map = document.querySelector('#rg-map');
-const byKey = new Map(graphItems.map(item=>[item.key,item]));
-let graph;
-function choose(key){
-  const shown = edges.filter(([a,b])=>!key||a===key||b===key);
-  const related = new Set(shown.flatMap(([a,b])=>[a,b]));
-  for(const button of list.children){
-    button.setAttribute('aria-pressed',String(button.value===key));
-  }
-  detail.replaceChildren();
-  for(const [a,b,label] of shown){
-    const row=document.createElement('p');
-    const left=byKey.get(a),right=byKey.get(b);
-    row.innerHTML=`<a href="${left.route}" title="${left.title}">${key?left.title:left.id}</a> ↔ <a href="${right.route}" title="${right.title}">${key?right.title:right.id}</a> · ${label}`;
-    detail.append(row);
-  }
-  if(!graph)return;
-  const style=getComputedStyle(map);
-  const color=name=>style.getPropertyValue('--rp-'+name).trim();
-  graph.setOption({
-    animationDuration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:450,
-    animationEasing:'quarticOut',
-    series:[{
-      type:'graph',layout:'circular',circular:{rotateLabel:false},
-      left:32,right:32,top:32,bottom:32,
-      data:graphItems.map(i=>({
-        id:i.key,name:i.title,symbolSize:40,
-        itemStyle:{color:i.key===key?color('blue'):color('text'),opacity:related.has(i.key)?1:.25},
-        label:{show:true,formatter:i.id,position:'inside',color:color('bg'),fontFamily:'PT Mono',fontSize:14}
-      })),
-      links:edges.map(([source,target,label])=>({
-        source,target,name:label,
-        lineStyle:{width:1.6,color:key?color('blue'):color('text'),
-          opacity:!key||key===source||key===target ? .7 : .09,curveness:.28}
-      })),
-      emphasis:{focus:'adjacency',lineStyle:{color:color('blue'),opacity:1}}
-    }]
-  });
+const atlas=document.querySelector('#research-graph'),rel=document.querySelector('#relations'),info=document.querySelector('#selection'),scheme=document.querySelector('#scheme'),pairs=document.querySelector('#pairs');
+const pos={quantum:[1,1],ri:[3,1],'dialogue-with-machine':[5,1],artakt:[1,3],reverse:[5,3],living:[1,5],field:[3,5],prearchive:[5,5]};
+const name=k=>catalog.get(k).title,link=k=>`<a href="${catalog.get(k).route}">${name(k)} ↗</a>`;
+let selected=null,asList=false;
+function selectNode(key){
+ selected=key;
+ const attached=edges.filter(([a,b])=>[a,b].includes(key));
+ const nearby=new Set(attached.flatMap(e=>e.slice(0,2)));
+ rel.querySelectorAll('button').forEach(b=>{
+ b.setAttribute('aria-pressed',String(key===b.value));
+ b.classList.toggle('dim',!!key&&!nearby.has(b.value))
+ });
+ rel.querySelectorAll('.wire').forEach((el,i)=>{
+ el.classList.toggle('dim',!!key&&!attached.includes(edges[i]));
+ el.classList.toggle('lit',!!key&&attached.includes(edges[i]))
+ });
+ info.innerHTML=key?`<div class="pickedname">${link(key)}<button>Все связи ×</button></div>`+attached.map(([a,b,label])=>`<div class="connection"><span>${label}</span>${link(a===key?b:a)}</div>`).join(''):'';
+ if(key)info.querySelector('button').onclick=()=>{selectNode(null);rel.querySelector('button[value="'+key+'"]').focus({preventScroll:true})};
 }
-graphItems.forEach(i=>{
-  const button=document.createElement('button');
-  button.type='button';
-  button.value=i.key;
-  button.textContent=i.id+'  '+i.title;
-  button.onclick=()=>choose(i.key);
-  list.append(button);
-});
-document.querySelector('.rp-atlas-reset').onclick=()=>choose(null);
-choose(null);
-window.addEventListener('DOMContentLoaded',()=>{
-  if(!window.echarts){map.hidden=true;return;}
-  graph=echarts.init(map,null,{renderer:'svg'});
-  graph.on('click','series.graph',p=>{if(p.dataType==='node')choose(p.data.id)});
-  new ResizeObserver(()=>graph.resize()).observe(map);
-  choose(null);
-});
+function drawMap(){
+ const simple=asList||mobile.matches;
+ rel.className=simple?'pairlist':'network';
+ scheme.setAttribute('aria-pressed',String(!simple));pairs.setAttribute('aria-pressed',String(simple));
+ atlas.querySelector('.mapbar p').textContent=simple?'В середине каждой пары указано, что связывает исследования.':'Выберите исследование, чтобы выделить его прямые связи.';
+ info.replaceChildren();
+ if(simple){
+ rel.innerHTML=edges.map(([a,b,text])=>`<div class="pair">${link(a)}<span>${text}</span>${link(b)}</div>`).join('');
+ return;
+ }
+ rel.innerHTML=Object.entries(pos).map(([k,[x,y]])=>`<button value="${k}" style="grid-area:${y}/${x}">${name(k)}</button>`).join('')+edges.map(([a,b,text])=>{
+ const [x,y]=pos[a],[u,v]=pos[b],vert=x===u;
+ return `<div class="wire ${vert?'vertical':''}" style="grid-area:${vert?Math.min(y,v)+1:y}/${vert?x:Math.min(x,u)+1}/${vert?Math.max(y,v):y+1}/${vert?x+1:Math.max(x,u)}"><span>${text}</span></div>`
+ }).join('');
+ rel.querySelectorAll('button').forEach(b=>b.onclick=()=>selectNode(selected===b.value?null:b.value));
+ selectNode(selected);
+}
+scheme.onclick=()=>{asList=false;drawMap()};pairs.onclick=()=>{asList=true;drawMap()};
+mobile.addEventListener('change',drawMap);drawMap();
 
-function openFragment(){
-  const hash=location.hash.slice(1);
-  const group=Object.hasOwn(groups,hash)?hash:'';
-  const keys=groups[group]||Object.values(groups).flat();
-  items=keys.map((key,n)=>({...catalog.get(key),key,id:String(n+1).padStart(2,'0')}));
-  document.getElementById('territories-title').textContent='Материалов — '+items.length;
-  for(const a of document.querySelectorAll('.rp-filters a, .ay-menu-panel--research a')){
-    if(a.hash===(group?'#'+group:''))a.setAttribute('aria-current','page');
-    else a.removeAttribute('aria-current');
-  }
-  expanded=true;
-  fillRows();
-  const index=keys.indexOf(hash);
-  render(Math.max(0,index),false);
-  if(index>=0)selector.children[index].scrollIntoView();
-}
-filters.addEventListener('click',event=>{
-  const link=event.target.closest('a');
-  if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
-  event.preventDefault();
-  if(link.href!==location.href)history.pushState(null,'',link.href);
-  openFragment();
-});
-window.addEventListener('hashchange',openFragment);
-openFragment();
 })();

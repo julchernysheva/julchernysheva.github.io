@@ -37,12 +37,12 @@
   ]);
   window.ART_IS_YOU_RESEARCH_NAVIGATION = researchNavigation;
   const filters = [
-    ['', 'Все исследования', 'INDEX'],
-    ['studies', 'Исследования и эксперименты', 'STUDIES & EXPERIMENTS'],
-    ['models', 'Схемы и модели', 'SCHEMES & MODELS'],
-    ['radar', 'Радар изменений', 'CHANGE RADAR']
-  ].map(([key, menuLabel, type], n) => ({
-    key, menuLabel, type, index: '0' + n, href: '/research/' + (key ? '#' + key : '')
+    ['studies', 'Эксперименты'],
+    ['models', 'Карты'],
+    ['radar', 'Радар'],
+    ['', 'Все']
+  ].map(([key, menuLabel]) => ({
+    key, menuLabel, href: '/research/' + (key ? '#' + key : '')
   }));
   window.ART_IS_YOU_FILTERS = filters;
   const researchDetailPaths = researchNavigation.slice(1).map((item) => item.href);
@@ -100,7 +100,7 @@
 
       const link = (href, label) => `<a href="${href}"${isCurrent(href) ? ' aria-current="page"' : ''}>${label}</a>`;
       const familyLink = (href, label, prefix) => `<a href="${href}"${isCurrent(href) ? ' aria-current="page"' : (currentPath.startsWith(prefix) ? ' aria-current="location"' : '')}>${label}</a>`;
-      const researchLink = (item) => `<li><a class="ay-research-menu__link" href="${item.href}"${isCurrent('/research/') && item.key === location.hash.slice(1) ? ' aria-current="page"' : ''}><span class="ay-research-menu__number">${item.index}</span><span class="ay-research-menu__copy"><span class="ay-research-menu__label">${item.menuLabel}</span><span class="ay-research-menu__type">${item.type}</span></span></a></li>`;
+      const researchLink = (item) => `<li><a class="ay-research-menu__link" href="${item.href}"${isCurrent('/research/') && item.key === location.hash.slice(1) ? ' aria-current="page"' : ''}>${item.menuLabel}</a></li>`;
 
       this.innerHTML = `<header class="ay-desktop-header ay-desktop-header--flat ay-menu-header${researchCurrent ? ' is-research-context' : ''}"${currentProjectContract ? ' data-project-navigation="current"' : ''}>
         <div class="ay-desktop-header__identity">
@@ -180,7 +180,7 @@
         .ay-menu-header .ay-menu-panel--publications{width:max-content;min-width:0;max-width:calc(100vw - 40px)}
         .ay-menu-header :is(.ay-menu-panel--research,.ay-menu-panel--publications)>li>a{box-sizing:border-box;line-height:18px}
         .ay-menu-header .ay-desktop-header__submenu a[aria-current="location"]{color:var(--ay-accent)!important;background:rgba(208,205,199,.24)}
-        .ay-menu-header .ay-menu-panel--research{width:282px;--ay-research-current:#4f7e55}
+        .ay-menu-header .ay-menu-panel--research{width:193px;--ay-research-current:#4f7e55}
         .ay-menu-header .ay-menu-panel--research .ay-research-menu__link{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:10px;min-height:50px;padding:8px 14px!important;border-bottom:1px solid rgba(208,205,199,.72);color:var(--ay-text)!important;background:transparent;line-height:1.15;transition:color 160ms ease,background-color 160ms ease,border-color 220ms ease}
         .ay-menu-header .ay-menu-panel--research li:last-child .ay-research-menu__link{border-bottom:0}
         .ay-menu-header .ay-research-menu__number{align-self:start;padding-top:2px;color:currentColor;font:500 10px/12px "Source Sans 3",sans-serif;letter-spacing:.06em;opacity:.32}
@@ -257,6 +257,16 @@
           html:root body art-is-you-header .ay-menu-header .ay-desktop-header__toplink{height:auto!important;min-height:0!important;margin:0!important;padding:0!important}
           html:root body art-is-you-header .ay-menu-header .ay-menu-toprow>.ay-desktop-header__toplink{display:inline-flex!important;align-items:center!important}
           html:root body art-is-you-header .ay-menu-header .ay-desktop-header__item>a{height:auto!important;min-height:0!important;margin:0!important;padding:0!important;display:inline-flex!important;align-items:center!important}
+        }
+        .ay-menu-header .ay-menu-panel--research a.ay-research-menu__link {
+          display:flex;align-items:center;min-height:40px;padding:7px 16px!important;
+          font:400 13px/16px 'Source Sans 3',sans-serif!important;
+          letter-spacing:normal;text-transform:none;
+        }
+        @media(max-width:960px){
+          .ay-menu-header .ay-menu-panel--research a.ay-research-menu__link {
+            min-height:44px;font:400 16px/20px 'Source Sans 3',sans-serif!important;
+          }
         }
       </style>`;
 

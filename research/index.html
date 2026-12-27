@@ -121,13 +121,14 @@
   <link rel="stylesheet" href="/assets/art-is-you/design-tokens.css">
   <link rel="stylesheet" href="/assets/art-is-you/desktop-baseline.css">
   <link rel="stylesheet" href="/assets/art-is-you/footer.css">
-  <link rel="stylesheet" href="./research-index-v2.css?v=11">
+  <link rel="stylesheet" href="./research-index-v2.css?v=ma1">
   <link rel="stylesheet" href="/assets/art-is-you/indexes-corrective.css">
-  <script src="/assets/art-is-you/header.js?v=research-11"></script>
+  <script src="/assets/art-is-you/header.js?v=research-ma1"></script>
 <link rel="stylesheet" href="/assets/art-is-you/index-evidence-composition.css?v=20261010-1"><link rel="stylesheet" href="./archive-hero.css"><link rel="stylesheet" href="/assets/art-is-you/research-process.css">
 
+<link rel="stylesheet" href="./catalog.css?v=ma1">
 </head>
-<body>
+<body class="research-catalog">
   <nav data-ay-static aria-label="Навигация по сайту"><a href="/">ART.IS.YOU</a> · <a href="/research/">Исследования</a> · <a href="/projects/">Проекты</a> · <a href="/lectures/">Лекции</a> · <a href="/publications/">Публикации</a> · <a href="/about/">Юлия Чернышева</a> · <a href="/research/lab/">Полевые исследования</a> · <a href="/research/quantum-technologies/">Квантовая запутанность</a> · <a href="/research/human-ai-partnership/">Человек и интеллектуальный партнёр</a></nav><art-is-you-header></art-is-you-header>
   <main id="research-prototype">
     <section class="rp-hero" aria-labelledby="rp-title">
@@ -136,34 +137,21 @@
         <h1 id="rp-title">Исследования</h1>
         <p>Новое редко возникает с нуля. Меня интересует, как старые идеи продолжают жить внутри современных технологий и что происходит с ними в культуре эпохи AI.</p>
       </div>
-    <aside class="ay-research-process" aria-label="Статус исследования"><div class="ay-research-process__copy"><p class="ay-research-process__title">Исследование продолжается</p><p class="ay-research-process__note">Материалы и выводы уточняются.</p></div><div class="ay-research-process__visual"><span class="ay-research-process__graphic" role="presentation"></span><label class="ay-research-process__pause" title="Пауза / продолжить"><input class="ay-research-process__toggle" type="checkbox" aria-label="Приостановить движение шкалы"></label></div></aside></section>
+    </section>
 
     <section class="rp-territories" aria-labelledby="territories-title">
       <h2 class="rp-section-title" id="territories-title">Материалы</h2>
-      <nav class="rp-filters" aria-label="Категории исследований"></nav>
-      <div class="rp-workspace">
-        <div class="rp-selector" role="tablist" aria-label="Выбор исследования"></div>
-        <article class="rp-active" id="rp-active" role="tabpanel" aria-live="polite"></article>
-      </div>
-    </section>
-
-    <section class="rp-atlas" id="research-graph" aria-labelledby="atlas-title">
-      <header class="rp-atlas-header">
-        <div><p class="rp-eyebrow">RESEARCH GRAPH</p>
-          <h2 id="atlas-title">Карта связей между исследованиями</h2></div>
-        <button class="rp-atlas-reset" type="button">Сбросить выбор</button>
-      </header>
-      <p class="rp-atlas-lead">Общие понятия связывают территории, но не превращают соседство в причинность или иерархию.</p>
-      <div class="rg-grid">
-        <div id="rg-map" aria-hidden="true"></div>
-        <div><div id="rg-list" aria-label="Выбор узла" role="group"></div>
-          <div id="rg-links" aria-live="polite"></div></div>
-      </div>
-    </section>
-  </main>
+      <div id="folio"><nav id="cats" aria-label="Категории"></nav><div class="spread"><div class="index-navigation__label">ВЫБРАТЬ ИССЛЕДОВАНИЕ</div><div class="index-navigation__label">ПРЕДПРОСМОТР</div><div id="titles"></div><article id="plate"></article></div></div></section>
+<dialog id="zoom" aria-label="Увеличенное изображение"><button autofocus>Закрыть ×</button><div id="enlarged"></div></dialog><details id="research-graph">
+<summary><span>Карта связей</span><small>8 исследований · 7 связей</small></summary>
+<div class="rgbody">
+<div class="mapbar"><p>Выберите исследование, чтобы увидеть его прямые связи.</p><div><button id="scheme" aria-pressed="true">Схема</button><button id="pairs" aria-pressed="false">Список</button></div></div>
+<div id="relations"></div>
+<div id="selection" aria-live="polite"></div></div></details>
+<aside class="ay-research-process" aria-label="Статус исследования"><div class="ay-research-process__copy"><p class="ay-research-process__title">Исследование продолжается</p><p class="ay-research-process__note">Материалы и выводы уточняются.</p></div><div class="ay-research-process__visual"><span class="ay-research-process__graphic" role="presentation"></span><label class="ay-research-process__pause" title="Пауза / продолжить"><input class="ay-research-process__toggle" type="checkbox" aria-label="Приостановить движение шкалы"></label></div></aside></main>
   <footer class="ay-site-footer"></footer>
-  <script defer src="https://cdn.jsdelivr.net/npm/echarts@6/dist/echarts.min.js"></script>
-  <script src="./research-index-v2.js?v=11"></script>
+
+  <script src="./research-index-v2.js?v=ma1"></script>
   <script src="/assets/art-is-you/footer.js"></script>
 </body>
 </html>
