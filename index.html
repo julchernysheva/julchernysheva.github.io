@@ -74,7 +74,7 @@
 @media(max-width:768px){#journey#journey h2{font-size:32px;line-height:36px;letter-spacing:-.32px;overflow-wrap:break-word}}
 </style><style>.hero h1{text-wrap:balance}#journey section:first-child .intro{margin-top:20px}</style></head>
 <body class="ay-system-page home-h3b-preview"><nav data-ay-static aria-label="Навигация по сайту"><a href="/">ART.IS.YOU</a> · <a href="/research/">Исследования</a> · <a href="/projects/">Проекты</a> · <a href="/lectures/">Лекции</a> · <a href="/publications/">Публикации</a> · <a href="/about/">Юлия Чернышева</a></nav><art-is-you-header></art-is-you-header><main class="h3b-home" data-opening-path data-opening-frame>
-<header class="hero grid" data-opening-shell="home" data-opening-in-frame data-block="HERO / POSITIONING"><p class="system hero-label" data-opening-meta data-opening-context>ART.IS.YOU</p><div data-opening-row><h1 class="display" data-opening-title data-opening-title-column>Время измеряется<br>в ошибках</h1><p class="text hero-position" data-opening-lead-group data-opening-lead data-opening-lead-column>Авторская исследовательская платформа Юлии Чернышевой о культуре мечты, науке, технологиях и проектировании будущего.</p></div><figure class="hero-visual" data-home-error-source hidden><img src="/assets/art-is-you/home-h3c/media/05_RUPTURE_TIME_IS_MEASURED_IN_ERRORS.jpg" width="960" height="720" alt="Архивная табличка Art.Is.You с надписью «Время измеряется в ошибках»"></figure><figure class="hero-visual hero-memory"><iframe title="Память ошибки — интерактивный проигрыватель" src="/assets/art-is-you/home-memory/player.html?v=motion-20261104" width="840" height="644" scrolling="no"></iframe></figure></header>
+<header class="hero grid" data-opening-shell="home" data-opening-in-frame data-block="HERO / POSITIONING"><p class="system hero-label" data-opening-meta data-opening-context>ART.IS.YOU</p><div data-opening-row><h1 class="display" data-opening-title data-opening-title-column>Время измеряется<br>в ошибках</h1><p class="text hero-position" data-opening-lead-group data-opening-lead data-opening-lead-column>Авторская исследовательская платформа Юлии Чернышевой. Как человеческие мечты становятся технологиями и как эти технологии меняют самого человека?</p></div><figure class="hero-visual" data-home-error-source hidden><img src="/assets/art-is-you/home-h3c/media/05_RUPTURE_TIME_IS_MEASURED_IN_ERRORS.jpg" width="960" height="720" alt="Архивная табличка Art.Is.You с надписью «Время измеряется в ошибках»"></figure><figure class="hero-visual hero-memory"><iframe title="Память ошибки — интерактивный проигрыватель" src="/assets/art-is-you/home-memory/player.html?v=motion-20261104" width="840" height="644" scrolling="no"></iframe></figure></header>
 <div id="journey" data-opening-next>
 <section id="test"><div id="quizhost"></div><template id="quizcontent"><style>*{box-sizing:border-box}:host{margin:0 auto;padding:0 32px 36px;max-width:1600px;background:#efefea;color:#2c2927;font:16px/24px "Source Sans 3",Arial,sans-serif;--b:#064cff;--l:#b8b1a8}
 header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -210,8 +210,9 @@ const list=step===0?wishes:tech[choice[0]].map(x=>x[0]);
 panel.innerHTML=(step?'':'<h2 class="quizheading"><a href="#choices" data-start>Соберите свой сценарий будущего ↓</a></h2>')+heading+'<div class="pair">'+diagram(list)+'<div class="list">'+list.map((v,k)=>'<button data-opt="'+k+'" aria-pressed="'+(choice[step]===k)+'"><i>'+number(k)+'</i>'+v+'</button>').join('')+'</div></div>'+(step?'<div class="nav"><button data-back>← Назад</button></div>':'');
 light()
 }else{
+const methodURL='/about/#method';
 const [title,body,id,name]=worlds[tech[choice[0]][choice[1]][1]];
-panel.innerHTML='<div class="end"><small>03 / '+questions[2]+'</small><h2 tabindex="-1">'+title+'</h2><p>'+body+'</p><p style="margin-top:16px"><a target="_blank" rel="noopener" href="https://artisyou.ru/lectures/forecasts/#forecast-'+id+'">Прогноз № '+id+'. '+name+' ↗</a></p><div class="nav"><button data-back>← Назад</button><button data-reset>Сначала</button></div></div>';
+panel.innerHTML='<div class="end"><small>03 / '+questions[2]+'</small><h2 tabindex="-1">'+title+'</h2><p>'+body+'</p><p style="margin-top:16px"><a target="_blank" rel="noopener" href="https://artisyou.ru/lectures/forecasts/#forecast-'+id+'">Прогноз № '+id+'. '+name+' ↗</a></p><p style="margin-top:8px"><a href="'+methodURL+'">Как устроен метод исследования →</a></p><div class="nav"><button data-back>← Назад</button><button data-reset>Сначала</button></div></div>';
 }
 if(focus){panel.querySelector('[tabindex="-1"]').focus({preventScroll:true});host.scrollIntoView({block:'nearest',behavior:'instant'})}
 }
@@ -227,9 +228,9 @@ show()
 </section><section id="portfolio" aria-labelledby="selected-title">
 <h2 id="selected-title">Как я исследую будущее</h2>
 <div class="trip">
-<article><h3>Культура мечты</h3><a href="/lectures/russkiy-kod/">Русский код <span>↗</span></a><a href="/research/russian-resurrection-dataset/">Русский датасет воскрешения <span>↗</span></a></article>
-<article><h3>Наука и технологии</h3><a href="/research/russian-intellect/">|RU| Интеллект <span>↗</span></a><a href="/research/quantum-technologies/">Квантовая запутанность <span>↗</span></a></article>
-<article><h3>Проект будущего</h3><a href="/projects/godbot/">Богобот <span>↗</span></a><a href="/projects/post_human/">Post Human / Apocalypse <span>↗</span></a></article>
+<article><h3>Культура мечты</h3><a href="/lectures/russkiy-kod/"><strong>Русский код</strong><span>↗</span><em>Лекция о том, как меняется образ героя от богатыря до робота.</em></a><a href="/research/russian-resurrection-dataset/"><strong>Русский датасет воскрешения</strong><span>↗</span><em>Семь типов данных, по которым люди пытаются воссоздать человека.</em></a></article>
+<article><h3>Наука и технологии</h3><a href="/research/russian-intellect/"><strong>|RU| Интеллект</strong><span>↗</span><em>Карта научных школ и методов, которые лежат в основе современных технологий.</em></a><a href="/research/quantum-technologies/"><strong>Квантовая запутанность</strong><span>↗</span><em>Путь от физических принципов и лабораторий до квантовых устройств в России.</em></a></article>
+<article><h3>Проект будущего</h3><a href="/projects/godbot/"><strong>Богобот</strong><span>↗</span><em>Как чат-бот становится героем цифровой мифологии.</em></a><a href="/projects/post_human/"><strong>Post Human / Apocalypse</strong><span>↗</span><em>Мир после антропогенной катастрофы в видео и моделях проекта LocoOne.</em></a></article>
 </div>
 <nav class="catalogs" aria-label="Полные каталоги"><a href="/research/">Все исследования <span>↗</span></a><a href="/projects/">Все проекты <span>↗</span></a></nav>
 </section>
@@ -237,6 +238,13 @@ show()
 <style>
 #journey{width:100%;box-sizing:border-box;grid-column:1/-1;color:var(--ink);order:1}
 #journey *{box-sizing:border-box}
+#journey #portfolio .trip article{display:grid;grid-template-rows:subgrid;grid-row:span 3}
+#journey #portfolio .trip{row-gap:0}
+#journey #portfolio .trip a{display:grid;grid-template-columns:1fr auto;align-content:start;gap:4px 8px;padding:16px 0}
+#journey #portfolio .trip strong{font:inherit;color:var(--ui-accent)}
+#journey #portfolio .trip a:hover strong{text-decoration:underline;text-underline-offset:4px}
+#journey #portfolio .trip em{grid-column:1/-1;font:inherit;color:#2c2927}
+@media(max-width:800px){#journey #portfolio .trip article{display:block;grid-row:auto}#journey #portfolio .trip{row-gap:34px}}
 #journey #portfolio h2{margin:0}
 #journey #portfolio a{gap:12px;align-items:baseline}
 #journey #portfolio .catalogs{display:flex;flex-wrap:wrap;gap:0 32px;margin-top:24px}
