@@ -72,121 +72,176 @@
 #journey#journey #lab #loop svg text{font:400 13px/18px var(--font-mono),monospace}
 #journey#journey .intro{max-width:48em}
 @media(max-width:768px){#journey#journey h2{font-size:32px;line-height:36px;letter-spacing:-.32px;overflow-wrap:break-word}}
-</style></head>
+</style><style>.hero h1{text-wrap:balance}#journey section:first-child .intro{margin-top:20px}</style></head>
 <body class="ay-system-page home-h3b-preview"><nav data-ay-static aria-label="Навигация по сайту"><a href="/">ART.IS.YOU</a> · <a href="/research/">Исследования</a> · <a href="/projects/">Проекты</a> · <a href="/lectures/">Лекции</a> · <a href="/publications/">Публикации</a> · <a href="/about/">Юлия Чернышева</a></nav><art-is-you-header></art-is-you-header><main class="h3b-home" data-opening-path data-opening-frame>
 <header class="hero grid" data-opening-shell="home" data-opening-in-frame data-block="HERO / POSITIONING"><p class="system hero-label" data-opening-meta data-opening-context>ART.IS.YOU</p><div data-opening-row><h1 class="display" data-opening-title data-opening-title-column>Время измеряется<br>в ошибках</h1><p class="text hero-position" data-opening-lead-group data-opening-lead data-opening-lead-column>Авторская исследовательская платформа Юлии Чернышевой о культуре мечты, науке, технологиях и проектировании будущего.</p></div><figure class="hero-visual" data-home-error-source hidden><img src="/assets/art-is-you/home-h3c/media/05_RUPTURE_TIME_IS_MEASURED_IN_ERRORS.jpg" width="960" height="720" alt="Архивная табличка Art.Is.You с надписью «Время измеряется в ошибках»"></figure><figure class="hero-visual hero-memory"><iframe title="Память ошибки — интерактивный проигрыватель" src="/assets/art-is-you/home-memory/player.html?v=motion-20261104" width="840" height="644" scrolling="no"></iframe></figure></header>
 <div id="journey" data-opening-next>
-<section><small>02 / Главный вопрос</small><h2>Как человеку жить в мире, который он мечтал создать?</h2>
-<p class="intro">Человек представляет будущее задолго до того, как получает возможность его осуществить. Наука и технологии делают возможным то, что прежде существовало в воображении. Вместе с миром, который человек создаёт, меняется и он сам.</p></section>
-<section id="lab">
-<style>
-#lab{--blue:var(--ui-accent,#064cff);--line:var(--rule,#b8b1a8);--dark:var(--ink,#2c2927);--sans:var(--font-primary,'Source Sans 3'),sans-serif;--mono:var(--font-mono,'PT Mono'),monospace;color:var(--dark);font:16px/24px var(--sans);scroll-margin-top:80px}
-#lab *{box-sizing:border-box}
-#lab#lab p,#lab#lab a,#lab#lab button{font:16px/24px var(--sans);letter-spacing:-.16px;margin:0;color:inherit;text-decoration:none}
-#lab#lab small,#lab#lab .meta,#lab#lab button i{font:13px/18px var(--mono);letter-spacing:0;color:var(--muted,#695e58);display:block}
-#lab#lab h3,#lab#lab #ask{font:32px/36px var(--sans);letter-spacing:-.32px;text-transform:none;margin:10px 0 22px}
-#lab .topline,#lab .perspective{display:flex;align-items:center;justify-content:space-between;gap:12px}
-#lab .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin:34px 0}
-#lab#lab button,#lab#lab a{display:flex;align-items:center;gap:12px;padding:12px 0;min-height:48px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;background:none;cursor:pointer;justify-content:flex-start;white-space:normal}
-#lab#lab button:is([aria-pressed=true],:hover),#lab#lab a,#lab#lab button[aria-pressed=true] i{color:var(--blue)}
-#lab#lab button[aria-pressed=true]{border-color:var(--blue)}
-#lab#lab button[aria-pressed=true]:after{content:'→';margin-left:auto}
-#lab#lab #resetLab,#lab#lab .perspective button{width:auto;font:13px/18px var(--mono)}
-#lab .perspective{justify-content:flex-start;gap:22px}
-#lab#lab .perspective button:after{display:none}
-#lab#lab .art{position:relative;margin:0 auto 18px;width:100%;max-width:390px;aspect-ratio:340/188}
-#lab#lab svg{display:block;width:100%;height:auto;margin:0;fill:none;stroke:none;overflow:visible}
-#lab#lab .art button{width:44px;height:44px;min-height:0;position:absolute;transform:translate(-50%,-50%);justify-content:center;padding:0;border:0;font:13px var(--mono)}
-#lab#lab .art button:after{display:none}
-#lab .art b{display:grid;place-items:center;background:var(--surface,#efefea);border:1px solid currentColor;border-radius:50%;width:32px;height:32px;font-weight:400}
-#lab .art button[aria-pressed=true] b{background:var(--blue);color:white}
-#lab#lab #wishText,#lab#lab #scale,#lab#lab #possibility{margin:18px 0 0}
-#lab#lab #possibility{font-size:16px;line-height:24px}
-#lab .proof{border-top:1px solid var(--line);padding:24px 0;display:grid;grid-template-columns:1fr 2.08fr;gap:32px}
-#lab#lab .proof a{display:inline-flex;width:auto;margin-right:22px;font:13px var(--mono)}
-#lab#lab #category{margin-top:12px}
-#lab button:focus-visible,#lab a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-@media(max-width:900px){#lab .three,#lab .proof{grid-template-columns:1fr;gap:26px}#lab article+article{border-top:1px solid var(--line);padding-top:24px}}
-@media(prefers-reduced-motion:no-preference){#lab .activeLine{stroke-dasharray:1;animation:drawLab .45s ease-out}@keyframes drawLab{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
-#lab#lab #branch{font:13px/18px var(--mono);color:var(--blue)}#lab#lab .perspective{gap:12px;flex-wrap:wrap}#lab#lab .perspective button{font-size:13px}#lab#lab #loop svg text{font:13px/18px var(--mono);stroke:none}
-</style>
-<div class="topline"><small>03 / Авторский исследовательский метод</small><button id="resetLab">↺ Сначала</button></div>
-<h2>От мечты к будущему</h2><p class="intro">Выберите мечту и одну из трёх гипотез на радаре. Посмотрите, как она может изменить мир. Затем сформулируйте гипотезу и решите, как её проверить.</p><div class="three">
-<article><small>01 / Культура мечты</small><h3>Чего мы хотим?</h3><div id="fan" class="art"></div><div id="dreams"></div><button id="branch"></button><p id="wishText"></p></article>
-<article><small>02 / Наука и технологии</small><h3>Что мы можем?</h3><div id="radar" class="art"></div><div id="choices"></div><p id="scale" class="meta">От центра к краю — от возможного прорыва до научной фантастики. Расстояние не указывает срок или вероятность.</p></article>
-<article><small>03 / Проект будущего</small><h3>Как мы будем жить?</h3><div id="loop" class="art"></div><small>Мир · 9 точек, каждая открывает прогноз</small><div aria-live="polite"><p id="possibility"></p><p id="ask"></p><button id="respond">Применить метод ↓</button></div></article>
-</div>
+<section id="test"><div id="quizhost"></div><template id="quizcontent"><style>*{box-sizing:border-box}:host{margin:0 auto;padding:0 32px 36px;max-width:1600px;background:#efefea;color:#2c2927;font:16px/24px "Source Sans 3",Arial,sans-serif;--b:#064cff;--l:#b8b1a8}
+header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{padding:20px 0;border-bottom:1px solid var(--l)}footer{border-top:1px solid var(--l);border-bottom:none}
+small,button i,header,footer,.line,summary{font:13px/18px "PT Mono",monospace;font-style:normal}small,a,button:hover,summary{color:var(--b)}a{text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p{font-weight:400;margin:0}h1{font-size:64px;line-height:.98;letter-spacing:-.045em;margin:40px 0 18px}h2{font-size:32px;line-height:36px;letter-spacing:-.01em;margin:16px 0}p{max-width:50em}
+.quizgrid{display:grid;grid-template-columns:5fr 7fr;gap:6vw;padding:36px 0}button,textarea{font:inherit;color:inherit;background:transparent;border:0;text-align:left}button,summary{cursor:pointer}button{padding:12px 0;min-height:44px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+#map{position:relative;max-width:470px;margin:0 auto;aspect-ratio:1}svg{width:100%;display:block}#map button{position:absolute;transform:translate(-50%,-50%);padding:0 5px;text-align:center;min-width:44px;font:13px "PT Mono",monospace}#map button[aria-pressed=true]{color:var(--b);text-decoration:underline;text-underline-offset:5px}
+.list button{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:8px;width:100%;min-height:54px;border-bottom:1px solid var(--l)}.list button:after{content:'↗';color:var(--b)}.list button[aria-pressed=true]{color:var(--b);border-color:var(--b)}button i{color:#695e58}.list{margin:18px 0}
+#panel{border-top:1px solid var(--l);padding-top:18px;min-width:0}#panel .line button{color:var(--b)}.note{color:#695e58;margin:16px 0}details{margin:18px 0}summary{padding:8px 0}details p{margin:10px 0}
+#map .pin{cursor:pointer}.primary{background:var(--b);color:white;padding:13px 22px;margin-top:18px}.primary:hover{color:white;background:#143da3}textarea{width:100%;padding:12px;min-height:108px;border:1px solid var(--l);margin:8px 0 16px}#panel h2:focus{outline:none}#panel small{display:block;margin-top:18px}#panel .answer{border-bottom:1px solid var(--l);padding-bottom:10px}.bar{height:2px;background:var(--l);margin:12px 0 24px}.bar div{height:2px;background:var(--b)}
+@media(max-width:800px){:host{padding:0 18px 24px}h1{font-size:42px;margin-top:26px}.quizgrid{display:flex;flex-direction:column;gap:12px;padding:20px 0}#map{width:100%;max-width:350px;align-self:center}#map button{font-size:11px}:host(.active) #map{display:none}header,footer{font-size:11px}h2{font-size:28px;line-height:32px}:host(.active) #intro{display:none}:host(.active) h1{font-size:24px;margin:18px 0 0}}
+ :host{display:block;padding:0;margin:0;max-width:none;scroll-margin-top:82px}.quizgrid{align-items:start;gap:4vw;padding-bottom:0}#map{width:100%}#panel{min-width:0}#panel h2{scroll-margin-top:110px}#panel .line{line-height:18px}#panel .line small{max-width:75%}#panel .list button{font:16px/24px "Source Sans 3",sans-serif}svg [data-topic]{cursor:pointer}.quizheading{font:64px/62.72px "Source Sans 3",sans-serif;letter-spacing:-2.88px;margin:32px 0 18px}.tag{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font:13px/18px "PT Mono",monospace;color:#064cff}@media(max-width:800px){.quizheading{font-size:32px;line-height:36px;letter-spacing:-.32px;margin:22px 0 12px}#panel{width:100%}:host(.active) .quizheading{display:none}#map button{font-size:11px}.quizgrid{gap:12px}}#panel{scroll-margin-top:90px}.quizgrid{scroll-margin-top:78px}
+#map.scene,:host(.active) #map.scene{display:block;aspect-ratio:8/5}
+#map svg{height:100%;position:absolute}
+#map.scene button{width:48px;height:48px;padding:0;display:grid;place-items:center}
+.scene span{display:grid;place-items:center;border:1px solid;border-radius:50%;width:35px;height:35px;background:#efefea;font-size:15px}
+#map.scene button[aria-pressed=true]{text-decoration:none}
+.scene button:is(.lit,[aria-pressed=true]) span{color:white;background:#064cff;border-color:white}
+.lit{color:#064cff}path.lit{stroke:#064cff;stroke-width:2.5}circle.lit:not([fill=transparent]){fill:#064cff}
+#panel .list button[aria-pressed=true]:after{content:'✓'}
+@media(prefers-reduced-motion:no-preference){.scene path{animation:trace .45s ease-out} @keyframes trace{from{stroke-dasharray:0 600}to{stroke-dasharray:600 0}}}
+@media(max-width:800px){#map.scene{max-width:275px}#panel{padding-top:2px}#panel .line small{max-width:65%;margin:0}#map.rad button{font-size:12px}.note{margin:8px 0}}
 
-</section>
-<script>
-(()=>{
-const f=[{"id":8,"title":"Обратное старение (возрастная регрессия)","group":2,"level":0,"page":89,"note":"Авторы предложили правила сбора данных о биомаркерах старения в клинических испытаниях. Это рекомендации по измерению. Они не показывают, что какое-либо вмешательство продлевает здоровую жизнь человека."},{"id":40,"title":"Цифровое бессмертие","group":3,"level":2,"page":93,"note":"Авторы моделируют ситуации, в которых цифровой собеседник имитирует умершего человека, и разбирают вопросы согласия и прав близких. Эти сценарии не дают оснований говорить о сохранении сознания после смерти."},{"id":24,"title":"Искусственные воспоминания","group":3,"level":1,"page":91,"note":"Мыши чаще замирали в обстановке, где прежде не получали удара током. Так исследователи выявили ложную связь между местом и угрозой. Перенос автобиографического воспоминания между людьми в опыте не изучали."},{"id":32,"title":"Космические лифты (углеродные нанотрубки)","group":6,"level":2,"page":92,"note":"В инженерном исследовании из архива NASA обсуждаются требования к прочности ленты космического лифта. Для оценки осуществимости проекта нужны испытания длинной ленты с учётом дефектов и нагрузок. Свойств отдельной нанотрубки для этого недостаточно."},{"id":37,"title":"Генерационные корабли и анабиоз","group":6,"level":2,"page":93,"note":"ESA оценивало, как снижение обмена веществ у экипажа могло бы изменить проект корабля для полёта к Марсу. Это расчётный сценарий. Безопасность многолетнего анабиоза людей и жизнь нескольких поколений в полёте требуют разных исследований."},{"id":42,"title":"Антивещество как топливо","group":6,"level":2,"page":94,"note":"По оценке CERN, на создание и хранение антивещества уходит гораздо больше энергии, чем можно вернуть при аннигиляции. Для оценки топлива нужно отдельно учитывать затраты на производство и хранение."},{"id":11,"title":"Эмоциональный ИИ с эмпатией","group":3,"level":0,"page":89,"note":"Авторы обзора сопоставили две трактовки мимики. Движение лица может отражать эмоцию или сообщать о намерении. По точности распознавания мимики нельзя судить о способности ИИ к сопереживанию."},{"id":17,"title":"Искусственная интуиция","group":3,"level":1,"page":90,"note":"AlphaGo сочетала нейронные сети с поиском по дереву ходов и выиграла у Фань Хуэя пять партий из пяти. Результат измеряет силу игры в го. Интуицию как самостоятельную способность исследователи не измеряли."},{"id":27,"title":"ИИ-создатели ИИ","group":3,"level":1,"page":91,"note":"В AutoML-Zero программа искала алгоритмы обучения, комбинируя базовые математические операции. Исследователи задали набор операций и критерий успеха. Самостоятельный выбор цели разработки в эксперименте не проверяли."},{"id":7,"title":"Живые строительные материалы","group":4,"level":0,"page":88,"note":"Из исходного образца живого строительного материала исследователи получили несколько поколений новых образцов. Пригодность таких материалов для долговечной несущей конструкции требует испытаний под нагрузкой."},{"id":10,"title":"Биокомпьютеры на живых нейронах","group":3,"level":0,"page":89,"note":"Систему Brainoware с мозговым органоидом испытали на распознавании речи и прогнозировании поведения нелинейной системы. Два теста не устанавливают, насколько надёжно она справится с другими задачами."},{"id":29,"title":"Синтетические экосистемы (искусственные биомы)","group":5,"level":1,"page":91,"note":"Пилотную установку MELiSSA в Барселоне спроектировали для проверки замкнутого цикла жизнеобеспечения с участием животных. Длительная автономная жизнь людей в замкнутой среде требует отдельной проверки."}];
-const levels=['Кандидаты на внезапный прорыв','На грани науки и фантастики','Научная фантастика'];
-let life=0;
-const themes=['Жизнь','Полёт','Искусственный разум'];
-const wishes=['Что мы хотим сохранить после смерти — тело, голос или память?','Как покинуть Землю и преодолеть расстояние между звёздами?','Какие способности человека мы хотим передать машине?','Можно ли создать среду, которая сама поддерживает жизнь?'];
-const stories=[["Если удастся замедлить старение", "Как изменится разрыв в продолжительности жизни между странами, если лечение будет доступно лишь в нескольких из них?"], ["Если цифровой собеседник заговорит голосом умершего", "Какие правила защитят голос и образ умершего, если его цифровую копию создадут в другой стране?"], ["Если можно будет создавать воспоминания", "Как страны смогут проверять свидетельства очевидцев в международных судах?"], ["Если на орбиту можно будет подняться на лифте", "Кто определит условия доступа на орбиту для стран без собственного космического лифта?"], ["Если экипаж сможет провести годы в анабиозе", "Какие договорённости между странами сохранят силу после нескольких поколений в полёте?"], ["Если корабли смогут летать на антивеществе", "Как страны разделят расходы и риски хранения топлива для межзвёздных полётов?"], ["Если машина начнёт судить о чувствах по мимике", "Как избежать ошибок, если система толкует мимику людей разных культур по одним правилам?"], ["Если система предложит решение без объяснения", "Как страны смогут проверить решение, от которого зависит их общая безопасность?"], ["Если программы начнут создавать другие программы", "Кто проверит новую модель перед её запуском в нескольких странах?"], ["Если стены дома смогут восстанавливаться сами", "Как страны будут проверять безопасность живых материалов при перевозке через границы?"], ["Если живые клетки станут частью компьютера", "Как защитить права доноров, если их клетки используют в вычислительных центрах других стран?"], ["Если люди смогут жить в замкнутой экосистеме", "Как страны договорятся о том, какие виды Земли сохранить в первой внеземной экосистеме?"]];
-const $=id=>document.getElementById(id),blue='#064cff',ink='#2c2927',gray='#b8b1a8';
-let d=0,j=1;const memory=[1,0,0,2];
-const line=(p,c=gray,w=1)=>'<path d="'+p+'" stroke="'+c+'" stroke-width="'+w+'" '+(c===blue?'pathLength="1" class="activeLine"':'')+'/>',dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+ink+'" style="font:13px var(--mono)">'+t+'</text>';
-function svg(id,s){$(id).querySelector('svg').innerHTML=s}
-for(let id of ['fan','radar','loop'])$(id).innerHTML='<svg viewBox="0 0 340 188" aria-hidden="true"></svg>';
-function buttons(id,n,fn){for(let i=0;i<n;i++){let b=document.createElement('button');b.onclick=()=>{fn(i);show()};$(id).append(b)}}
-buttons('dreams',3,i=>{d=i||life;j=memory[d]});
-buttons('loop',9,i=>{d=Math.floor(i/3)||life;memory[d]=j=i%3});
-$('branch').onclick=()=>{life=3-life;d=life;j=memory[d];show()};
-for(let id of ['choices','radar'])buttons(id,3,i=>{memory[d]=j=i});
-function show(){ 
-let idx=d*3+j,a=f[idx],story=stories[idx],row=d===3?0:d,y=30+64*row;
-$('branch').textContent=life?'Вернуться к бессмертию →':'Другие прогнозы о жизни →';
-themes[0]=life?'Жизнь / Создание жизни':'Жизнь / Бессмертие';
-for(let [id,list,n] of [['dreams',themes,row],['choices',f.slice(d*3,d*3+3),j],['radar',f.slice(d*3,d*3+3),j]])$(id).querySelectorAll('button').forEach((b,i)=>{
-let o=list[i];b.setAttribute('aria-pressed',i===n);
-if(typeof o==='string'){b.textContent=o;return}
-let num=String(o.id).padStart(2,'0');
-if(id==='choices'){b.innerHTML='<i>'+num+'</i>'+o.title;return}
-let angle=(i-1)*1.04,r=[65,110,154][o.level];b.style.left=(170+r*Math.sin(angle))/3.4+'%';b.style.top=(172-r*Math.cos(angle))/1.88+'%';b.innerHTML='<b>'+num+'</b>';b.setAttribute('aria-label',o.title+' — '+levels[o.level])});
-let fan='';for(let t=10;t<=178;t+=6)fan+=line('M10 94C137 94 174 '+t+' 328 '+t);
-svg('fan',fan+line('M10 94C137 94 174 '+y+' 328 '+y,blue,2.4)+dot(10,94,5,ink)+dot(328,y,6,blue));
-let rings=line('M16 172H324');for(let r of [65,110,154])rings+=line('M'+(170-r)+' 172a'+r+' '+r+' 0 0 1 '+2*r+' 0',r===[65,110,154][a.level]?blue:gray);
-for(let t of [-1.04,0,1.04])rings+=line('M170 172L'+(170+154*Math.sin(t))+' '+(172-154*Math.cos(t)),t===(j-1)*1.04?blue:gray);
-svg('radar',rings+dot(170,172,4,ink));
-let lines='';
-for(let r=0;r<3;r++)lines+=txt(52,36+r*62,['Жизнь','Полёт','Разум'][r])+line('M113 '+(32+r*62)+'H309',r===row?blue:gray);
-svg('loop',lines);
-$('loop').querySelectorAll('button').forEach((el,k)=>{let r=Math.floor(k/3),c=k%3,item=f[(r||life)*3+c];el.style.left=(131+80*c)/3.4+'%';el.style.top=(32+62*r)/1.88+'%';el.innerHTML='<b>'+String(item.id).padStart(2,'0')+'</b>';el.title=themes[r]+' · '+item.title;el.setAttribute('aria-label',el.title);el.setAttribute('aria-pressed',r===row&&c===j)});
-
-$('wishText').textContent=wishes[d];$('possibility').textContent=story[0]+'…';
-window.labChoice={id:a.id,title:a.title,view:'Мир',question:story[1],wish:wishes[d],note:a.note};
-window.dispatchEvent(new Event('forecastchange'));$('ask').textContent=story[1];
+:host(.active) #intro{display:none}
+:host(.active) .quizgrid{display:block;max-width:970px;margin:auto;padding-top:8px;scroll-margin-top:100px}
+:host(.active) #panel{padding:0;border:0}
+#panel .line{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--l);gap:10px}
+#panel .line small{margin:0;max-width:68%}
+#panel .line button{flex-shrink:0}
+#panel .pair{display:grid;grid-template-columns:39% 1fr;gap:5%;align-items:center;margin:14px 0 20px}
+#panel .pair .list{margin:0}
+#panel .pair button[data-opt],#panel .review button{font-size:18px;line-height:1.28;min-height:62px}
+#panel .pair #map button{min-height:48px}
+#panel .note{margin:12px 0 6px}
+#panel h2{margin:10px 0 14px;text-wrap:balance}
+#panel .end h2{color:var(--b);font-size:42px;line-height:1.05}
+.end{max-width:720px;margin:auto}
+.end p{font-size:19px;line-height:1.38}
+.end .hyp{border-left:2px solid var(--b);padding-left:16px;margin:20px 0}
+.end .hyp small{margin-bottom:6px}
+#panel .review button:after{content:"↶"}
+#panel .review button i{color:var(--b)}
+#panel .review{margin:4px 0 12px}
+#panel .nav{display:flex;gap:24px;flex-wrap:wrap;color:var(--b);align-items:center}
+#panel .nav details{margin:0;flex:1 0 100%}
+#panel details{margin:8px 0}
+#panel details p{font-size:16px}
+@media(max-width:800px){#panel .pair{display:flex;flex-direction:column;gap:4px;margin:4px 0}#panel .pair .list{width:100%}#panel .pair #map.scene{max-width:240px}#panel .pair button[data-opt],#panel .review button{font-size:16px;min-height:50px;padding:9px 0}#panel .end h2{font-size:32px}#panel .nav{gap:14px}#panel .note{font-size:16px;line-height:1.3}#panel h2{font-size:25px;line-height:1.1}#panel .line small{max-width:62%}}
+:host(.finished) .tag{display:none}.end .nav{margin-top:22px}
+:host,:host(.active){border:1px solid #b8b1a8;border-top:3px solid var(--b);background:#f8f8f4;padding:clamp(20px,3vw,44px);scroll-margin-top:82px}
+:host(.active) .quizgrid{max-width:none;padding-top:0}
+.tag{align-items:center;margin-bottom:18px}
+#panel .line{padding-bottom:6px;flex-wrap:nowrap}
+#panel .note{max-width:72ch;line-height:1.4}
+#panel .pair{margin:8px 0 16px}
+#panel .pair #map{max-width:350px}
+#panel .end{max-width:700px;padding:24px 0}
+#panel .end p{font-size:22px;line-height:1.4}
+#panel .end .nav{border-top:1px solid var(--l);padding-top:12px}
+#panel .pair .list button.lit{color:var(--b)}
+.scene span{background:#f8f8f4}
+@media(max-width:800px){:host,:host(.active){padding:16px 14px}.tag{font-size:11px;gap:4px;margin-bottom:10px}#panel .line small{font-size:12px}#panel .pair #map.scene{max-width:214px}#panel .end{padding:10px 0}#panel .end p{font-size:18px}#panel .end h2{font-size:29px}#map.rad button{font-size:11px}#panel .list button{grid-template-columns:24px 1fr auto}#panel .note{font-size:15px}}
+:host(.active) .quizheading{display:none}.quizheading{max-width:24ch;font-size:clamp(29px,4vw,56px);line-height:1.04;letter-spacing:-.035em;margin:24px 0 12px}#panel .choices{margin:0}#panel .choices button{grid-template-columns:1fr auto;font-size:20px;line-height:1.26;padding:18px 0}#panel .choices button.lit{color:var(--b)}:host(:not(.active)) .quizgrid{align-items:center;padding-top:12px}#map.rad{max-width:365px}#map.rad button.lit{text-decoration:underline;text-underline-offset:4px}@media(max-width:800px){#map.rad{max-width:245px}#panel .choices button{font-size:17px;padding:12px 0}#panel:has(.choices){padding-top:0}} 
+/* ART.IS.YOU — type and palette for the test */
+:host,:host(.active){
+ --quiz-sans:var(--font-primary,"Source Sans 3"),sans-serif;
+ --quiz-mono:var(--font-mono,"PT Mono"),monospace;
+ --b:#064cff;--l:#b8b1a8;
+ background:#efefea;color:#2c2927;
+ font:400 16px/24px var(--quiz-sans);letter-spacing:-.16px
 }
-$('resetLab').onclick=()=>{life=d=0;j=1;memory.splice(0,4,1,0,0,2);show()};show()
-})();
-</script>
-
-<style>
-#journey [id=condition]{min-height:84px}
-#journey #hyp{font:400 16px/24px var(--font-primary),sans-serif;border-left:3px solid var(--ui-accent)}
-#journey #drafts{background:transparent;color:inherit;width:100%;padding:10px 0;font:16px/24px var(--font-primary),sans-serif;border:0;border-bottom:1px solid var(--rule)}
-#journey #prompt,#journey #resultName,#journey #tech{scroll-margin-top:100px}
-#journey #newTopic{color:var(--ui-accent)}
-#journey #archive{margin:18px 0}
-#journey #answer,#journey #hyp,#journey #testPlan{resize:vertical}
-</style><section id="survey"><small>04 / Применение метода</small><h2>Сформулируйте гипотезу</h2>
-<p class="intro">Возьмите прогноз с радара или укажите свою технологию. Ответьте на три вопроса. На третьем шаге свяжите условие с ожидаемым изменением. В конце можно отредактировать гипотезу и сохранить её вместе с источниками.</p>
-<div class="split"><div><div class="tools"><button id="fromRadar">Из радара</button><button id="own">Своя тема</button></div>
-<label id="topicLabel" for="tech">Технология</label><input id="tech" placeholder="Например, беспилотный автомобиль" maxlength="160"><button id="returnLab">Выбрать другой прогноз ↑</button><button id="newTopic" hidden>Новая тема +</button><div id="archive" hidden><label for="drafts">Мои черновики</label><select id="drafts"></select></div>
-<div id="tabs"></div></div><div>
-<small id="countStep"></small><h3 id="prompt" tabindex="-1"></h3>
-<p id="basis"></p><div id="ifBox" hidden><label for="condition">Если… При каком условии произойдёт изменение?</label><textarea id="condition" placeholder="Например, сервис начнёт помечать все фразы, созданные ИИ"></textarea></div><label for="answer" id="hint"></label><textarea id="answer" placeholder="Ваш ответ"></textarea>
-<div id="refBox"><label for="extra">Ваши источники · по желанию</label><textarea id="extra" placeholder="Название работы или ссылка"></textarea></div>
-<div class="tools"><button id="back">← Назад</button><button id="next">Далее →</button></div>
-<p role="status" id="status"></p></div></div></section>
-<section id="result"><small>05 / Результат</small><div class="split"><h3 id="resultName" tabindex="-1">Ваша гипотеза</h3><div><p id="empty">Здесь появятся гипотеза, план проверки и ваши ответы. Их можно сохранить в TXT или JSON.</p><div id="ready" hidden><label for="hyp">Рабочая гипотеза · можно редактировать</label><textarea id="hyp"></textarea><label for="testPlan">Как проверить гипотезу? Что вы сравните и какой результат её опровергнет?</label><textarea id="testPlan" placeholder="Укажите наблюдение или эксперимент, показатель и критерий опровержения."></textarea><div id="report"></div><div class="tools"><button id="edit">Изменить ответы</button><button id="txt">Сохранить текст ↓</button><button id="json">Скачать JSON ↓</button></div></div></div></div></section><section><small>06 / Исследования и проекты</small><div class="trip"><article><h4>Культура мечты</h4><a href="/lectures/russkiy-kod/">Русский код <span>↗</span></a><a href="/lectures/forecasts/">Русское будущее <span>↗</span></a><a href="/research/russian-resurrection-dataset/">Русский датасет воскрешения <span>↗</span></a></article><article><h4>Наука и технологии</h4><a href="/research/russian-intellect/">Русский интеллект <span>↗</span></a><a href="/research/reverse-prompt/">Обратный промпт <span>↗</span></a><a href="/research/quantum-technologies/">Квантовые технологии <span>↗</span></a><a href="/research/russian-bioart-history/">Живое как медиум <span>↗</span></a></article><article><h4>Проект будущего</h4><a href="/projects/godbot/">Богобот <span>↗</span></a><a href="/projects/post_human/">Human Apocalypse <span>↗</span></a><a href="/lectures/methods/">Методы проектирования будущего <span>↗</span></a></article></div></section>
-<section><small>07 / Об авторе</small><div class="split"><h3>Юлия Чернышева</h3><div><p>Исследователь культуры и технологий. Креативный R&amp;D-директор.</p><a href="/about/">Обо мне <span>↗</span></a></div></div></section></div>
+.quizheading{font:400 64px/62.72px var(--quiz-sans);letter-spacing:-2.88px}
+#panel h2,#panel .end h2{font:400 32px/36px var(--quiz-sans);letter-spacing:-.32px}
+#intro,#panel .note,#panel .end p,#panel details p,#panel .choices button,#panel .pair .list button[data-opt]{
+ font:400 16px/24px var(--quiz-sans);letter-spacing:-.16px
+}
+.tag,#panel small,#panel .line small,#panel .line button,#panel .nav button,#panel summary,#panel button i,#map.rad button,#map.scene span{
+ font:400 13px/18px var(--quiz-mono);letter-spacing:normal
+}
+#map.scene button:not(.lit):not([aria-pressed=true]) span{background:#efefea}
+@media(max-width:768px){.quizheading{font-size:32px;line-height:36px;letter-spacing:-.32px}}
+ :host(.active) #panel h2.quizheading{display:block;font:400 64px/62.72px var(--quiz-sans);letter-spacing:-2.88px;margin:0 0 24px}#panel .pair .list button.lit{color:var(--b)}#panel .end a{font:400 13px/18px var(--quiz-mono)}@media(max-width:768px){:host(.active) #panel h2.quizheading{font-size:32px;line-height:36px;letter-spacing:-.32px}}
+</style><div class="quizgrid"><div id="panel"></div></div></template><script>(()=>{
+const host=document.getElementById('quizhost'),root=host.attachShadow({mode:'open'});
+root.append(document.getElementById('quizcontent').content.cloneNode(true));
+host.classList.add('active');
+const panel=root.getElementById('panel');
+const questions=['Чего мы хотим?','Что мы можем?','Как мы будем жить?'];
+const wishes=['Быть рядом с теми, кого мы любим.','Оказаться там, куда невозможно попасть.','Жить за пределами Земли.'];
+const tech=[
+[['Передавать ощущение присутствия на расстоянии.',0],['Создавать цифровые копии людей.',1]],
+[['Переносить своё голографическое изображение в другое пространство.',0],['Передавать запахи и вкусы через интернет.',2]],
+[['Построить лифт на орбиту.',3],['Погрузить человека в анабиоз для межзвёздного путешествия.',4]]
+];
+const worlds=[
+['Мир без расстояний','Бабушка обнимает внука, который живёт за тысячи километров. Его голограмма появляется в её комнате. Мы сможем жить в разных странах и каждый вечер собираться за одним столом.','09','Голографический интернет'],
+['Мир, в котором продолжают жить умершие','Внучка рассказывает бабушке о своей свадьбе спустя двадцать лет после её смерти. Цифровая копия бабушки продолжает учиться и меняться. В семейной памяти появятся разговоры, которых никогда не было при жизни.','40','Цифровое бессмертие'],
+['Мир, который можно почувствовать на расстоянии','Вы гуляете по Парижу, чувствуете запах свежих круассанов и духов прохожих, оставаясь дома. Путешествие станет доступным человеку, который физически не может покинуть свою квартиру.','30','Обонятельный и вкусовой интернет'],
+['Мир, в котором Земля — один из адресов','Утром вы садитесь в капсулу на экваторе. Через восемь часов выходите на орбитальной станции. У человека появится возможность работать, учиться и создавать семью за пределами Земли.','32','Космические лифты'],
+['Мир, в котором у человечества несколько домов','Семья засыпает на Земле и просыпается через двести лет у Проксимы Центавра. За время полёта на Земле сменилось несколько поколений. У человечества появятся общества с общей историей, но разным настоящим.','37','Генерационные корабли и анабиоз']
+];
+let step=0,choice=[];
+const number=k=>'0'+(k+1);
+function diagram(list){
+let lines='',points=[];
+function line(d,k){lines+='<path d="'+d+'" '+(k===undefined?'':'data-path="'+k+'"')+'/>'}
+if(step===0){
+for(let j=-12;j<=12;j++){
+const y=125+j*8;
+line('M24 125 C150 125 218 '+y+' 357 '+y,j%9===0?1+j/9:undefined)
+}
+points=[[357,53],[357,125],[357,197]]
+}else{
+for(const r of [60,120,180])line('M'+(200-r)+' 220a'+r+' '+r+' 0 0 1 '+r*2+' 0');
+line('M20 220H380');
+points=[[92,76],[308,76]];
+points.forEach(([x,y],k)=>line('M200 220L'+x+' '+y,k));
+}
+return '<div id="map" class="scene" role="group" aria-label="'+questions[step]+'"><svg viewBox="0 0 400 250" aria-hidden="true" fill="none" stroke="#b8b1a8">'+lines+'<circle cx="'+(step?200:24)+'" cy="'+(step?220:125)+'" r="5" fill="#2c2927"/></svg>'+points.map(([x,y],k)=>'<button data-opt="'+k+'" aria-pressed="'+(choice[step]===k)+'" aria-label="'+list[k]+'" style="left:'+x/4+'%;top:'+y/2.5+'%"><span>'+number(k)+'</span></button>').join('')+'</div>'
+}
+function light(k){
+panel.querySelectorAll('[data-opt]').forEach(b=>b.classList.toggle('lit',+b.dataset.opt===k));
+panel.querySelectorAll('[data-path]').forEach(p=>p.classList.toggle('lit',+p.dataset.path===(k??choice[step])))
+}
+for(const ev of ['pointerover','pointerout','focusin','focusout'])panel.addEventListener(ev,e=>{
+const b=e.target.closest('[data-opt]');if(b)light(ev.endsWith('out')?undefined:+b.dataset.opt)
+});
+function show(focus=false){
+const heading='<small id="choices">'+number(step)+'</small><h2 tabindex="-1">'+questions[step]+'</h2>';
+if(step<2){
+const list=step===0?wishes:tech[choice[0]].map(x=>x[0]);
+panel.innerHTML=(step?'':'<h2 class="quizheading"><a href="#choices" data-start>Соберите свой сценарий будущего ↓</a></h2>')+heading+'<div class="pair">'+diagram(list)+'<div class="list">'+list.map((v,k)=>'<button data-opt="'+k+'" aria-pressed="'+(choice[step]===k)+'"><i>'+number(k)+'</i>'+v+'</button>').join('')+'</div></div>'+(step?'<div class="nav"><button data-back>← Назад</button></div>':'');
+light()
+}else{
+const [title,body,id,name]=worlds[tech[choice[0]][choice[1]][1]];
+panel.innerHTML='<div class="end"><small>03 / '+questions[2]+'</small><h2 tabindex="-1">'+title+'</h2><p>'+body+'</p><p style="margin-top:16px"><a target="_blank" rel="noopener" href="https://artisyou.ru/lectures/forecasts/#forecast-'+id+'">Прогноз № '+id+'. '+name+' ↗</a></p><div class="nav"><button data-back>← Назад</button><button data-reset>Сначала</button></div></div>';
+}
+if(focus){panel.querySelector('[tabindex="-1"]').focus({preventScroll:true});host.scrollIntoView({block:'nearest',behavior:'instant'})}
+}
+root.addEventListener('click',e=>{
+if(e.target.closest('[data-start]')){e.preventDefault();panel.querySelector('h2[tabindex]').focus({preventScroll:true});panel.scrollIntoView({block:'center'});return}const button=e.target.closest('button');if(!button)return;
+const a=button.dataset;
+if('back'in a)step--;else if('reset'in a){choice=[];step=0}
+else if('opt'in a){if(!step&&choice[0]!==+a.opt)choice=[];choice[step++]=+a.opt}
+show(true)
+});
+show()
+})();</script>
+</section><section id="portfolio" aria-labelledby="selected-title">
+<h2 id="selected-title">Как я исследую будущее</h2>
+<div class="trip">
+<article><h3>Культура мечты</h3><a href="/lectures/russkiy-kod/">Русский код <span>↗</span></a><a href="/research/russian-resurrection-dataset/">Русский датасет воскрешения <span>↗</span></a></article>
+<article><h3>Наука и технологии</h3><a href="/research/russian-intellect/">|RU| Интеллект <span>↗</span></a><a href="/research/quantum-technologies/">Квантовая запутанность <span>↗</span></a></article>
+<article><h3>Проект будущего</h3><a href="/projects/godbot/">Богобот <span>↗</span></a><a href="/projects/post_human/">Post Human / Apocalypse <span>↗</span></a></article>
+</div>
+<nav class="catalogs" aria-label="Полные каталоги"><a href="/research/">Все исследования <span>↗</span></a><a href="/projects/">Все проекты <span>↗</span></a></nav>
+</section>
+</div>
 <style>
 #journey{width:100%;box-sizing:border-box;grid-column:1/-1;color:var(--ink);order:1}
 #journey *{box-sizing:border-box}
+#journey #portfolio h2{margin:0}
+#journey #portfolio a{gap:12px;align-items:baseline}
+#journey #portfolio .catalogs{display:flex;flex-wrap:wrap;gap:0 32px;margin-top:24px}
+#journey #portfolio .catalogs a{color:var(--ui-accent);border:0}
+#journey #portfolio .catalogs a:hover{text-decoration:underline;text-underline-offset:4px}
 #journey section{border-top:1px solid var(--rule);padding:clamp(28px,4vw,70px) 0}
 #journey small,#journey button,#status{font:14px/1.4 monospace;color:var(--ui-accent)}
 #journey h2,#journey h3,#journey h4,#journey p{font:inherit;margin:0;font-weight:400;text-transform:none}
@@ -206,111 +261,12 @@ $('resetLab').onclick=()=>{life=d=0;j=1;memory.splice(0,4,1,0,0,2);show()};show(
 #journey #status{font:13px monospace;margin-top:18px}
 @media(max-width:800px){.trip,.split{grid-template-columns:1fr;gap:34px;margin-top:28px}#journey svg{width:68px;margin:18px 0}#journey h2{margin:26px 0}#journey h3{margin-bottom:12px}}
 </style>
-<style>
-#survey,#result{scroll-margin-top:78px}
-#journey [hidden]{display:none!important}
-#journey .tools{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:22px}
-#journey .tools button,#journey #tabs button,#journey #returnLab,#journey #status,#journey small{font:13px/18px var(--font-mono),monospace}
-#journey #next,#journey #txt,#journey button[aria-pressed=true],#journey #returnLab{color:var(--ui-accent);border-color:currentColor}
-#journey #survey h3,#journey #result h3{margin:12px 0 24px;font:32px/36px var(--font-primary),sans-serif;letter-spacing:-.32px}
-#journey #result,#journey #survey{overflow-wrap:anywhere}
-#journey .split{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
-#journey #basis,#journey #report p,#journey #report a,#journey #survey label,#journey #extra{font:16px/24px var(--font-primary),sans-serif}
-#journey #basis:not(:empty){border-left:1px solid var(--ui-accent);padding-left:16px;margin-bottom:22px;color:var(--muted)}
-#journey #report p{white-space:pre-wrap;margin:8px 0 24px}
-#journey #report a{color:var(--ui-accent);margin-bottom:12px}
-#journey #extra{min-height:80px}
-#journey #tech[readonly]{text-overflow:ellipsis}
-#journey #topicLabel{color:var(--muted)}
-#journey #tech[readonly],#journey #returnLab{margin-bottom:6px}
-#journey #returnLab{margin-bottom:22px}
-#journey #hint{font-size:16px;line-height:24px}
-#journey #status{min-height:36px}
-#journey :focus-visible{outline:2px solid var(--ui-accent);outline-offset:3px}
-@media(max-width:800px){#journey .split{grid-template-columns:1fr}}
-</style>
-<script>
-(()=>{
-const refs={"7":"https://www.sciencedirect.com/science/article/pii/S2590238519303911","8":"https://pubmed.ncbi.nlm.nih.gov/41436473/","10":"https://www.nature.com/articles/s41928-023-01069-w","11":"https://pubmed.ncbi.nlm.nih.gov/16223353/","17":"https://www.nature.com/articles/nature16961","24":"https://pubmed.ncbi.nlm.nih.gov/23888038/","27":"https://proceedings.mlr.press/v119/real20a","29":"https://www.esa.int/articles/melissa-life-support-project-an-innovation-network-in-support-to-space-exploration","32":"https://ntrs.nasa.gov/citations/20060000015","37":"https://www.esa.int/articles/about-us/directorates/human-and-robotic-exploration/hibernate-for-a-trip-to-mars-the-bear-way","40":"https://link.springer.com/article/10.1007/s13347-024-00744-w","42":"https://home.cern/science/physics/antimatter/"},el=id=>document.getElementById(id),titles=['Культура мечты','Наука и технологии','Проект будущего'],questions=['Чего мы хотим?','Что мы можем?','Как мы будем жить?'];
-let i=0,own=false,c,key,state,record;const cache=new Map();
-const prefix='ay-hyp-v1-',personal=prefix+'personal:';
-function get(k){try{return cache.get(k)||localStorage.getItem(k)}catch{return cache.get(k)}}
-function put(k,v){cache.set(k,v);try{localStorage.setItem(k,v);return true}catch{return false}}
-function drafts(){
- const names=JSON.parse(get(prefix+'names')||'[]');el('archive').hidden=!own||!names.length;
- el('drafts').replaceChildren(new Option('Открыть черновик',''),...names.map(n=>new Option(n,n)));el('drafts').value=state.topic.trim()
-}
-function read(name=''){
- c=window.labChoice;key=own?personal+name.trim():prefix+'radar:'+c.id;
- let raw=get(key);state=raw?JSON.parse(raw):{topic:own?name:c.title,answers:['','',''],extra:'',condition:'',hyp:'',plan:'',done:false};
- for(let name of ['answer','condition','extra'])el(name).disabled=own&&!state.topic.trim();el('tech').readOnly=!own;el('tech').value=state.topic;el('extra').value=state.extra;el('condition').value=state.condition;
- el('topicLabel').textContent=own?'Название технологии':'Прогноз № '+c.id;
- el('own').setAttribute('aria-pressed',String(own));el('fromRadar').setAttribute('aria-pressed',String(!own));el('returnLab').hidden=own;el('newTopic').hidden=!own;
- el('status').textContent=raw?'Черновик открыт.':'Ответы сохраняются в этом браузере.';show(0);report();drafts()
-}
-function save(){
- if(own&&state.topic.trim()){
- let names=JSON.parse(get(prefix+'names')||'[]');if(!names.includes(state.topic.trim())){names.push(state.topic.trim());put(prefix+'names',JSON.stringify(names));drafts()}
- put(prefix+'last',state.topic.trim())}
- el('status').textContent=put(key,JSON.stringify(state))?'Сохранено в этом браузере.':'Ответы доступны до закрытия страницы. Сохраните готовый документ.'
-}
-function change(){
- if(i===2&&(state.answers[i]!==el('answer').value||state.condition!==el('condition').value)){state.hyp='';state.plan=''}
- state.answers[i]=el('answer').value;state.extra=el('extra').value;state.condition=el('condition').value;state.done=false;save();progress();report()
-}
-function progress(){Array.from(el('tabs').children).forEach((b,k)=>{b.textContent='0'+(k+1)+' / '+titles[k]+(state.answers[k].trim()&&(k!==2||state.condition.trim())?' ✓':'')})}
-function hints(){return [own?'Какую мечту люди хотят осуществить с помощью этой технологии?':c.wish+' Как выбранная технология связана с этой мечтой?','Что уже удалось сделать? Какие ограничения остаются?','То… Что изменится для людей? Укажите наблюдаемый результат.']}
-function go(id){let e=el(id);e.focus({preventScroll:true});e.scrollIntoView({block:'start',behavior:'instant'})}
-function show(n,focus=false){
- i=n;progress();el('ifBox').hidden=i!==2;el('answer').placeholder=i===2?'Например, читатели станут реже принимать сгенерированные фразы за подлинные цитаты':'Ваш ответ';el('countStep').textContent='Шаг '+(i+1)+' из 3';el('prompt').textContent=questions[i];el('hint').textContent=hints()[i];el('basis').textContent=i===1&&!own?c.note:i===2?(own?'Как эта технология изменит повседневную жизнь?':c.question):i===0&&!own?c.title:'';
- el('answer').value=state.answers[i];el('refBox').hidden=i!==1;el('back').disabled=i===0;el('next').textContent=i===2?'Собрать гипотезу →':'Далее →';
- Array.from(el('tabs').children).forEach((b,k)=>b.setAttribute('aria-current',String(i===k)));
- if(focus)go('prompt')
-}
-function report(){
- el('empty').hidden=state.done;el('ready').hidden=!state.done;el('resultName').textContent=state.done?state.topic:'Ваша гипотеза';el('report').replaceChildren();if(!state.done)return;
- const add=(tag,t)=>{let e=document.createElement(tag);e.textContent=t;el('report').append(e);return e};
- el('txt').disabled=el('json').disabled=!state.hyp.trim();el('hyp').value=state.hyp;el('testPlan').value=state.plan;record={hypothesis:state.hyp,verification:state.plan,condition:state.condition,topic:state.topic,sections:titles.map((title,k)=>({title,question:k===2?(own?'Как изменится повседневная жизнь?':c.question):hints()[k],answer:state.answers[k]})),evidence:own?'':c.note,links:own?[]:['https://artisyou.ru/lectures/forecasts/#forecast-'+String(c.id).padStart(2,'0'),refs[c.id]],userSources:state.extra};
- record.sections.forEach(o=>{add('small',o.title);add('p',o.title===titles[2]?o.question:o.answer)});
- if(record.evidence){add('small','Что известно сегодня · из лекции');add('p',record.evidence)}
- add('small','Источники');record.links.forEach((url,k)=>{let a=add('a',k?'Источник из карточки ↗':'Прогноз № '+c.id+' ↗');a.href=url;a.target='_blank';a.rel='noopener'});
- if(state.extra||own)add('p',state.extra||'Источники не указаны.')
-}
-titles.forEach((t,k)=>{let b=document.createElement('button');b.textContent='0'+(k+1)+' / '+t;b.onclick=()=>show(k,true);el('tabs').append(b)});
-el('own').onclick=()=>{if(!own){own=true;read(get(prefix+'last')||'')}go('tech')};
-el('newTopic').onclick=()=>{read();go('tech')};
-el('drafts').onchange=()=>{read(el('drafts').value)};
-el('fromRadar').onclick=()=>{own=false;read()};
-window.addEventListener('forecastchange',()=>{if(!own)read()});
-el('returnLab').onclick=()=>{el('lab').scrollIntoView({block:'start',behavior:'instant'});el('lab').querySelector('#dreams [aria-pressed=true]').focus({preventScroll:true})};
-el('respond').onclick=()=>{own=false;read();show(0,true)};
-el('tech').oninput=()=>{let t=el('tech'),n=t.value,pos=t.selectionStart;if(key!==personal+n.trim()){read(n);t.value=n;t.setSelectionRange(pos,pos)}state.topic=n;for(let name of ['answer','condition','extra'])el(name).disabled=!n.trim()};
-el('answer').oninput=el('condition').oninput=el('extra').oninput=change;
-function revise(){record.hypothesis=state.hyp=el('hyp').value;record.verification=state.plan=el('testPlan').value;el('txt').disabled=el('json').disabled=!state.hyp.trim();save()}
-el('hyp').oninput=el('testPlan').oninput=revise;
-el('back').onclick=()=>show(i-1,true);
-el('next').onclick=()=>{
- if(!state.topic.trim()){go('tech');el('status').textContent='Укажите технологию.';return}
- const missing=i===2?state.answers.findIndex(a=>!a.trim()):state.answers[i].trim()?-1:i;
- if(missing>=0){show(missing,true);el('status').textContent='Запишите ответ на вопрос '+(missing+1)+'.';el('answer').focus();return}
- if(i<2){show(i+1,true);return}
- if(!state.condition.trim()){el('condition').focus();el('status').textContent='Укажите условие гипотезы.';return}
- const clean=t=>t.trim().replace(/[.,;…]+$/,'');
- if(!state.hyp.trim())state.hyp='Если '+clean(state.condition).replace(/^если +/i,'')+', то '+clean(state.answers[2]).replace(/^то +/i,'')+'.';
- state.done=true;save();report();go('resultName')
-};
-el('edit').onclick=()=>show(0,true);
-for(let ext of ['txt','json'])el(ext).onclick=()=>{
- let text=[record.topic,'Рабочая гипотеза',record.hypothesis,'Как проверить',record.verification||'План проверки не указан.',...record.sections.map(o=>[o.title,o.question,o.answer].join('\n')),record.evidence?'Из лекции\n'+record.evidence:'','Источники',...record.links,record.userSources||(!record.links.length?'Не указаны':'')].filter(Boolean).join('\n\n');
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ext==='txt'?text:JSON.stringify(record,null,2)],{type:ext==='txt'?'text/plain;charset=utf-8':'application/json'}));a.download='ART.IS.YOU-'+(own?'scenario':c.id)+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
-};read()
-})();
-</script></main>
+</main>
   <footer class="ay-site-footer">
     <div class="ay-site-footer__bar"><span>ART.IS.YOU / INDEPENDENT PLATFORM</span><span>ЛЮДИ / КУЛЬТУРА / ТЕХНОЛОГИИ</span></div>
     <div class="ay-site-footer__grid">
       <section class="ay-site-footer__brand"><a aria-label="Art.Is.You — главная страница" class="ay-site-footer__logo" href="/"><span>ART.</span><span>IS.</span><span>YOU</span></a><p class="ay-site-footer__platform-copy">Art.Is.You — авторская исследовательская платформа о людях, культуре и технологиях.</p></section>
-      <section class="ay-site-footer__about ay-site-footer__profile ay-site-footer__column"><h2>Юлия Чернышева</h2><p>Креативный R&amp;D-директор.</p></section>
+      <section class="ay-site-footer__about ay-site-footer__profile ay-site-footer__column"><h2><a href="/about/" style="color:inherit;font:inherit" aria-label="Юлия Чернышева — обо мне">Юлия Чернышева</a></h2><p>Креативный R&amp;D-директор.</p></section>
       <nav aria-label="Навигация" class="ay-site-footer__topics ay-site-footer__navigation ay-site-footer__column"><a href="/research/"><span>Исследования</span></a><a href="/projects/"><span>Проекты</span></a><a href="/publications/"><span>Публикации</span></a></nav>
       <section class="ay-site-footer__explore ay-site-footer__contact ay-site-footer__column"><a class="ay-site-footer__contact-email" href="mailto:julchernysheva@gmail.com">julchernysheva@gmail.com</a><nav aria-label="Социальные сети" class="ay-site-footer__socials"><a aria-label="Facebook" href="https://www.facebook.com/Chernysheva.Julia" rel="noopener noreferrer" target="_blank">FB</a><a aria-label="Instagram" href="https://www.instagram.com/juliach.art/" rel="noopener noreferrer" target="_blank">IG</a><a aria-label="Telegram" href="https://t.me/backupmemory" rel="noopener noreferrer" target="_blank">TG</a><a aria-label="YouTube" href="https://www.youtube.com/channel/UCVGsMIYOqK5Ozo2AbgIgc6A?view_as=subscriber" rel="noopener noreferrer" target="_blank">YT</a><a aria-label="Авторский блог на Снобе" href="https://snob.ru/profile/412337/blog/" rel="noopener noreferrer" target="_blank">SNOB</a></nav></section>
     </div>
@@ -328,6 +284,21 @@ const observePlayer=()=>{
 };
 f.addEventListener('load',observePlayer);
 if(f.contentDocument?.readyState==='complete')observePlayer();
+})();
+</script><script>
+(()=>{
+function linkAuthor(){
+const heading=document.querySelector('.ay-site-footer__profile h2');
+if(!heading||heading.querySelector('a'))return;
+const a=document.createElement('a');
+a.href='/about/';
+a.setAttribute('aria-label','Юлия Чернышева — обо мне');
+a.style.cssText='color:inherit;font:inherit;letter-spacing:inherit;line-height:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px';
+a.append(...heading.childNodes);heading.append(a);
+}
+linkAuthor();
+document.addEventListener('DOMContentLoaded',linkAuthor);
+window.addEventListener('load',linkAuthor);[150,550,1250].forEach(ms=>setTimeout(linkAuthor,ms));
 })();
 </script></body></html>
 
