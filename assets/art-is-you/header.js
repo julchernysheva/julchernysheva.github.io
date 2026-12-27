@@ -45,6 +45,10 @@
     key, menuLabel, href: '/research/' + (key ? '#' + key : '')
   }));
   window.ART_IS_YOU_FILTERS = filters;
+  const researchMenu = [
+    { ...filters.find(item => !item.key), menuLabel: 'Все исследования' },
+    ...filters.filter(item => item.key)
+  ];
   const researchDetailPaths = researchNavigation.slice(1).map((item) => item.href);
   const publicationPaths = ['/publications/', '/research/essays/', '/research/interview/'];
   const aboutPaths = ['/about/'];
@@ -117,7 +121,7 @@
                 <button class="ay-menu-trigger ay-menu-caret" type="button" aria-expanded="false" aria-label="Открыть разделы исследований"><span class="ay-desktop-header__arrow" aria-hidden="true"></span></button>
               </div>
               <ul class="ay-desktop-header__submenu ay-menu-panel ay-menu-panel--research">
-                ${filters.map(researchLink).join('')}
+                ${researchMenu.map(researchLink).join('')}
               </ul>
             </li>
             <li class="ay-desktop-header__item ay-menu-group${projectCurrent ? ' is-current' : ''}">
