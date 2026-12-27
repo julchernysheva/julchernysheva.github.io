@@ -77,6 +77,15 @@ catalog.set('future-radar',{
   process:'45 технологических гипотез из доклада Газпромбанка. Горизонт прогноза — 2040 год.',
   result:'Как изменится жизнь людей, если для пересадки можно будет использовать органы животных? Кто получит возможность жить дольше?',cta:'Открыть радар'
 });
+groups.methods=['future-methods'];
+catalog.set('future-methods',{
+ title:'Проектирование будущего',category:'Методы',route:'/lectures/methods/',
+ image:'/lectures/methods/anatomy/01-xenotransplantation.svg',alt:'Ксенотрансплантация. Пример обратного проектирования',
+ question:'Как проектировать будущее?',process:'Выберите один из 19 методов и пройдите три шага.',
+ result:'Сравните решения государства, человека, бизнеса и международных партнёров.',cta:'Открыть методы',
+ related:'/lectures/forecasts/#forecast-01',relatedLabel:'Исследовать прогнозы'
+});
+Object.assign(catalog.get('future-radar'),{route:'/lectures/forecasts/#forecast-01',related:'/lectures/methods/',relatedLabel:'Методы проектирования'});
 const sheetKeys=Object.values(groups).flat();
 const seven=[
  ['Биологический','Кровь'],
@@ -118,13 +127,14 @@ function show(n,toggle=false){
  plate.hidden=close;
  if(close)return;
  if(mobile.matches)row.after(plate);else titles.after(plate);
- const category=groups.studies.includes(row.dataset.key)?'Эксперименты':groups.models.includes(row.dataset.key)?'Карты':'Радар';
+ const category=groups.studies.includes(row.dataset.key)?'Эксперименты':groups.models.includes(row.dataset.key)?'Карты':row.dataset.key==='future-methods'?'Методы':'Радар';
  plate.className='projects-evolve__field';
  plate.innerHTML=`<header class="index-preview__header"><span class="index-preview__number">${String(n+1).padStart(2,'0')}</span><div class="index-preview__identity"><p>${category}</p><h2>${item.title}</h2></div></header>
  <figure class="projects-evolve__evidence landscape"><button class="sheetbutton" aria-label="Увеличить изображение">${sheet(row.dataset.key)}</button><figcaption>${item.alt}</figcaption></figure>
  <p class="question">${item.question}</p>
- <details class="proof"><summary>${item.cta?'Источники и гипотезы':item.label?'Метод и типы данных':'Метод и результат'}</summary><p>${item.process}</p><p>${item.result}</p></details>
- <a class="projects-evolve__cta" href="${item.route}">${item.cta||'Открыть исследование'} →</a>`;
+ <details class="proof"><summary>${row.dataset.key==='future-methods'?'Как работать с методом':item.cta?'Источники и гипотезы':item.label?'Метод и типы данных':'Метод и результат'}</summary><p>${item.process}</p><p>${item.result}</p></details>
+ <a class="projects-evolve__cta" href="${item.route}">${item.cta||'Открыть исследование'} →</a>
+ ${item.related?'<a class="projects-evolve__cta future-related" href="'+item.related+'">'+item.relatedLabel+' →</a>':''}`;
  if(mobile.matches)plate.querySelector('.index-preview__header').remove();
  plate.querySelector('.sheetbutton').onclick=()=>{const d=document.querySelector('#zoom');d.querySelector('#enlarged').innerHTML=sheet(row.dataset.key);d.showModal();d.querySelector('button').onclick=()=>d.close()};
 }
@@ -137,11 +147,11 @@ function measure(){document.documentElement.style.setProperty('--bar',bar.offset
 measure();new ResizeObserver(measure).observe(bar);
 function draw(){
  const focus=cats.contains(document.activeElement);
- const hash=location.hash.slice(1),key=Object.hasOwn(groups,hash)?hash:'',keys=groups[key]||Object.values(groups).flat();
+ const hash=location.hash.slice(1),key=Object.hasOwn(groups,hash)?hash:'',keys=groups[key]||['radar','methods','models','studies'].flatMap(k=>groups[k]);
  document.querySelector('#territories-title').textContent='Материалов — '+keys.length;
  cats.innerHTML=window.ART_IS_YOU_FILTERS.map(f=>`<a href="${f.href}" ${key===f.key?'aria-current="page"':''}>${f.menuLabel} <small>${groups[f.key]?.length||catalog.size}</small></a>`).join('');
  document.querySelectorAll('.ay-menu-panel--research a').forEach(a=>{if(a.hash===(key?'#'+key:''))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- titles.classList.toggle("filtered",Boolean(key));titles.innerHTML=keys.map((k,i)=>`<button type="button" class="entry" data-key="${k}" aria-controls="plate"><small>${String(i+1).padStart(2,'0')}</small><div><span>${catalog.get(k).title}</span>${key?'':'<em>'+(groups.studies.includes(k)?'Эксперименты':groups.models.includes(k)?'Карты':'Радар')+'</em>'}</div></button>`).join('');
+ titles.classList.toggle("filtered",Boolean(key));titles.innerHTML=keys.map((k,i)=>`<button type="button" class="entry" data-key="${k}" aria-controls="plate"><small>${String(i+1).padStart(2,'0')}</small><div><span>${catalog.get(k).title}</span>${key?'':'<em>'+(groups.studies.includes(k)?'Эксперименты':groups.models.includes(k)?'Карты':k==='future-methods'?'Методы':'Радар')+'</em>'}</div></button>`).join('');
  rows=[...titles.children];current=-1;
  rows.forEach((a,i)=>{
  a.onmouseenter=()=>{if(!mobile.matches)show(i)};
@@ -150,7 +160,7 @@ function draw(){
  a.onkeydown=e=>{
  if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();const next=(i+(e.key==='ArrowDown'?1:-1)+rows.length)%rows.length;show(next);rows[next].focus({preventScroll:true});align(rows[next])}}
  });
- show(Math.max(0,keys.indexOf(hash)));
+ show(Math.max(0,keys.indexOf(hash==='radar'?'future-radar':hash)));
  if(focus)cats.querySelector('[aria-current]').focus({preventScroll:true});
 }
 cats.onkeydown=e=>{

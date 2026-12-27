@@ -37,18 +37,16 @@
   ]);
   window.ART_IS_YOU_RESEARCH_NAVIGATION = researchNavigation;
   const filters = [
-    ['studies', 'Эксперименты'],
-    ['models', 'Карты'],
     ['radar', 'Радар'],
+    ['methods', 'Методы'],
+    ['models', 'Карты'],
+    ['studies', 'Эксперименты'],
     ['', 'Все']
   ].map(([key, menuLabel]) => ({
     key, menuLabel, href: '/research/' + (key ? '#' + key : '')
   }));
   window.ART_IS_YOU_FILTERS = filters;
-  const researchMenu = [
-    { ...filters.find(item => !item.key), menuLabel: 'Все исследования' },
-    ...filters.filter(item => item.key)
-  ];
+  const researchMenu = filters.map(item => item.key ? item : {...item, menuLabel:'Все исследования'});
   const researchDetailPaths = researchNavigation.slice(1).map((item) => item.href);
   const publicationPaths = ['/publications/', '/research/essays/', '/research/interview/'];
   const aboutPaths = ['/about/'];
