@@ -24,6 +24,18 @@
 #course #lecture-03{border-top:2px solid var(--ink);margin-top:32px;padding-top:32px}
 #course small{grid-column:1/-1;margin-bottom:12px}#lecture-03 h2{grid-column:2}
 @media(max-width:950px){#course article{grid-template-columns:48px minmax(0,1fr);gap:12px}#course article :is(h2,p,aside){grid-column:2}#course aside{gap:6px}#course a{padding:3px 0}#course article p{max-width:100%}#course h2{font-size:25px;line-height:29px}#course small{margin-bottom:0}#course{overflow-wrap:anywhere}}
+@media(min-width:951px){
+#course{padding-bottom:40px}
+#course h1{padding:22px 0 6px}
+#course .lead{margin-bottom:22px}
+#course article{grid-template-columns:5% 24% 1fr 27%;gap:6px 1.6%;padding:14px 0}
+#course h2{font-size:clamp(23px,1.9vw,27px);line-height:1.12}
+#course article p{line-height:23px}
+#course aside{flex-flow:row wrap;gap:2px 16px}
+#course aside a{line-height:22px;text-wrap:pretty}
+#course #lecture-03{margin-top:16px;padding-top:16px}
+#course small{margin-bottom:4px;padding-top:0}
+}
 </style>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
