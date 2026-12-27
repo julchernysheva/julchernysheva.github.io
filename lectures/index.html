@@ -29,10 +29,11 @@
 #course h1{padding:22px 0 6px}
 #course .lead{margin-bottom:22px}
 #course article{grid-template-columns:5% 24% 1fr 27%;gap:6px 1.6%;padding:14px 0}
-#course h2{font-size:clamp(23px,1.9vw,27px);line-height:1.12}
-#course article p{line-height:23px}
-#course aside{flex-flow:row wrap;gap:2px 16px}
-#course aside a{line-height:22px;text-wrap:pretty}
+#course h2{font:400 var(--type-h3)/var(--leading-h3) var(--font-primary),sans-serif;letter-spacing:-.01em}
+#course .lead,#course article p,#course aside a{font:400 var(--type-body)/var(--leading-body) var(--font-primary),sans-serif;letter-spacing:-.01em}
+#course a.number,#course small{font:400 13px/18px var(--font-mono),monospace}
+#course aside{flex-flow:row wrap;gap:0 16px}
+#course aside a{text-wrap:pretty}
 #course #lecture-03{margin-top:16px;padding-top:16px}
 #course small{margin-bottom:4px;padding-top:0}
 }
