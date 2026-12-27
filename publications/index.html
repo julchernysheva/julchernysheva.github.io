@@ -322,6 +322,33 @@ body.publications-index-page #publication-feed{
 .ay-essay-index__grid--text .ay-research-read-link{display:inline-flex;align-items:center;gap:8px;margin-top:24px;color:var(--ui-accent,#064cff);font:500 12px/1.4 'PT Mono',monospace;text-transform:uppercase;letter-spacing:.04em}
 .ay-essay-index__grid--text a:hover .ay-research-read-link{text-decoration:underline;text-underline-offset:4px}
 </style>
+<style id="ri-print-publications-styles">
+.ri-print-publication{scroll-margin-top:80px}
+.ri-print-publication__intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:24px;margin-bottom:32px}
+.ri-print-publication__intro>div:first-child{grid-column:span 7;min-width:0}
+.ri-print-publication__links{grid-column:span 5;min-width:0}
+.ri-print-publication__intro p{max-width:64ch;margin:0 0 16px;font:400 18px/1.45 'Source Sans 3',sans-serif}
+.ri-print-publication__intro strong{font-weight:600}
+.ri-print-publication__links h3{margin:0 0 12px;font:500 14px/1.35 'Source Sans 3',sans-serif}
+.ri-print-publication__links ul{margin:0;padding:0;list-style:none}
+.ri-print-publication__links li{margin:0 0 12px;font:400 16px/1.4 'Source Sans 3',sans-serif}
+.ri-print-publication__intro a{color:var(--ui-accent,#064cff);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.ri-print-publication__map{display:inline-block;margin-top:8px;font:500 16px/1.4 'Source Sans 3',sans-serif}
+.ri-print-publication__gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;gap:24px}
+.ri-print-publication__gallery figure{min-width:0;margin:0}
+.ri-print-publication__gallery a{display:block}
+.ri-print-publication__gallery img{display:block;width:100%;height:auto;max-width:100%;margin:0;object-fit:contain}
+.ri-print-publication__gallery figcaption{margin-top:8px;color:var(--muted,#695e58);font:400 12px/1.35 'Source Sans 3',sans-serif}
+.ri-print-publication__cover,.ri-print-publication__credit{grid-column:span 4}
+.ri-print-publication__opening{grid-column:span 8}
+.ri-print-publication__spread{grid-column:span 4}
+@media(max-width:760px){.ri-print-publication__intro,.ri-print-publication__gallery{grid-template-columns:minmax(0,1fr);gap:20px}.ri-print-publication__intro>div:first-child,.ri-print-publication__links,.ri-print-publication__gallery figure{grid-column:1/-1}.ri-print-publication__intro p{font-size:16px}.ri-print-publication__intro{margin-bottom:24px}}
+#ru-intellect-print .ay-essay-index__eyebrow{margin:0 0 20px!important}
+#ru-intellect-print h2{margin:0 0 28px!important}
+#ru-intellect-print .ri-print-publication__intro p{margin:0 0 16px!important}
+#ru-intellect-print .ri-print-publication__links h3{margin:0 0 12px!important}
+@media(min-width:1024px){#ru-intellect-print{max-width:none;padding-inline:0;border-top:0}}
+</style>
 </head>
 <body class="ay-system-page v17-canon p6-1-canon p7-1-type p7-6-5-plexus p7-6-5b-less-ui p7-6-8a-restored p7-6-9-system-lock publications-index-page">
 <nav data-ay-static aria-label="Навигация по сайту"><a href="/">ART.IS.YOU</a> · <a href="/research/">Исследования</a> · <a href="/projects/">Проекты</a> · <a href="/lectures/">Лекции</a> · <a href="/publications/">Публикации</a> · <a href="/about/">Юлия Чернышева</a> · <a href="/research/essays/error-as-territory-of-freedom/">Ошибка как территория свободы</a> · <a href="/research/essays/reverse-prompt-translation/">Обратный промпт: что меняет перевод изображения в текст</a> · <a href="/research/essays/ai-error-and-choice/">Ошибка ИИ и человеческое решение</a></nav><art-is-you-header></art-is-you-header>
@@ -375,6 +402,34 @@ body.publications-index-page #publication-feed{
     <div class="publications-intro__copy"><p class="publications-intro__subtitle">Авторские тексты о культуре эпохи AI.</p><p class="publications-intro__lead ay-type-lead ay-text-column">Здесь исследовательский вопрос превращается в публичный тезис. Тексты рассматривают, как новые технологии меняют авторство, доверие, выбор и культурное восприятие.</p><p class="publications-intro__meta ay-type-label">Авторские тексты · 18 записей</p></div>
   </div>
 </header>
+<section class="ay-essay-index ri-print-publication" id="ru-intellect-print" aria-labelledby="ru-intellect-print-title">
+  <p class="ay-essay-index__eyebrow">ПЕЧАТНЫЙ ПРОЕКТ · «СНОБ» × AIRI · №117 «ФАНТАЗЁРЫ» · ЗИМА 2026/2027</p>
+  <h2 id="ru-intellect-print-title">|RU| Интеллект</h2>
+  <div class="ri-print-publication__intro">
+    <div>
+      <p>Исследовательский и редакционный проект «Русский интеллект» о преемственности российской научной мысли и её связи с современными технологиями искусственного интеллекта.</p>
+      <p><strong>Юлия Чернышева — автор идеи проекта и креативный директор «Сноба».</strong></p>
+      <p>«Как машина понимает, когда что-то пошло не так» — материал об эволюции информационной безопасности с участием исследователя AIRI Олега Рогова.</p>
+      <a class="ri-print-publication__map" href="https://artisyou.ru/research/russian-intellect/">Интерактивная исследовательская карта →</a>
+    </div>
+    <div class="ri-print-publication__links">
+      <h3>Материалы проекта на «Снобе»</h3>
+      <ul>
+        <li><time datetime="2026-11-20">20.11.2026</time> · AIRI — <a href="https://snob.ru/science/operezhaia-vremia-kak-sovetskie-matematiki-rabotali-nad-fundamentom-dlia-ii-2/" target="_blank" rel="noopener noreferrer">Опережая время</a></li>
+        <li><time datetime="2026-12-02">02.12.2026</time> · VK — <a href="https://snob.ru/science/ponimat-s-poluklika-mozhet-li-mashina-obladat-sotsialnym-intellektom/" target="_blank" rel="noopener noreferrer">Понимать с полуклика</a></li>
+        <li><time datetime="2026-12-25">25.12.2026</time> · «Лаборатория Касперского» — <a href="https://snob.ru/science/vsia-tonkost-v-matematike-kak-ustroen-rossiiskii-kiberbez/" target="_blank" rel="noopener noreferrer">Вся тонкость — в математике</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ri-print-publication__gallery">
+    <figure class="ri-print-publication__cover"><a href="/assets/art-is-you/publications/ru-intellect-117/cover.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию: Обложка журнала «Сноб» №117 «Фантазёры»"><img src="/assets/art-is-you/publications/ru-intellect-117/cover.webp" width="1536" height="2048" alt="Обложка журнала «Сноб» №117 «Фантазёры»" loading="lazy" decoding="async"></a><figcaption>Обложка · «Сноб», зима 2026/2027</figcaption></figure>
+    <figure class="ri-print-publication__opening"><a href="/assets/art-is-you/publications/ru-intellect-117/opening.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию: Титульный разворот проекта «|RU| Интеллект»"><img src="/assets/art-is-you/publications/ru-intellect-117/opening.webp" width="2048" height="1536" alt="Титульный разворот проекта «|RU| Интеллект»" loading="lazy" decoding="async"></a><figcaption>Титульный разворот · стр. 112–113</figcaption></figure>
+    <figure class="ri-print-publication__credit"><a href="/assets/art-is-you/publications/ru-intellect-117/author-credit.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию: Страница журнала с подтверждением авторства идеи проекта Юлии Чернышевой"><img src="/assets/art-is-you/publications/ru-intellect-117/author-credit.webp" width="1536" height="2048" alt="Страница журнала с подтверждением авторства идеи проекта Юлии Чернышевой" loading="lazy" decoding="async"></a><figcaption>Авторство идеи · стр. 13</figcaption></figure>
+    <figure class="ri-print-publication__spread"><a href="/assets/art-is-you/publications/ru-intellect-117/spread-114-115.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию: Разворот «Как машина понимает, когда что-то пошло не так» с Олегом Роговым"><img src="/assets/art-is-you/publications/ru-intellect-117/spread-114-115.webp" width="2048" height="1536" alt="Разворот «Как машина понимает, когда что-то пошло не так» с Олегом Роговым" loading="lazy" decoding="async"></a><figcaption>Материал · стр. 114–115</figcaption></figure>
+    <figure class="ri-print-publication__spread ri-print-publication__spread--last"><a href="/assets/art-is-you/publications/ru-intellect-117/spread-116-117.webp" target="_blank" rel="noopener" aria-label="Открыть фотографию: Продолжение материала об эволюции информационной безопасности"><img src="/assets/art-is-you/publications/ru-intellect-117/spread-116-117.webp" width="2048" height="1536" alt="Продолжение материала об эволюции информационной безопасности" loading="lazy" decoding="async"></a><figcaption>Материал · стр. 116–117</figcaption></figure>
+  </div>
+</section>
+
 <nav class="publications-nav ay-type-label" aria-label="Навигация по публикациям"><a href="/publications/" aria-current="page">ТЕКСТЫ</a></nav>
 <div class="publications-field" id="publication-list">
 <div class="publications-row" id="p18" data-publication="18"><div class="publications-row__meta"><span class="publications-row__number">01 / 18</span><span class="publications-row__category">ПАМЯТЬ</span></div><div class="publications-row__title"><h2>Русский датасет воскрешения</h2></div><div class="publications-row__description"><p>Как менялись представления о том, что можно сохранить после смерти человека: облик, тело, способность мыслить, память и речь. От посмертной маски до цифровой личности.</p></div><div class="publications-row__source"><span class="publications-row__format">FORMAT / ESSAY</span><br/><time datetime="2026-12-25">25.12.2026</time><br/><a class="publications-row__outlet" href="https://snob.ru/profile/412337/blog/3124396/" target="_blank" rel="noopener noreferrer">ИЗДАНИЕ / СНОБ ↗</a><br/><a class="publications-row__relation" href="/lectures/#lecture-04">Лекция: Русское бессмертное ↗</a><br/><a class="publications-row__relation" href="/research/russian-resurrection-dataset/">Исследовательское досье: семь датасетов ↗</a></div></div>
@@ -472,4 +527,18 @@ window.addEventListener('DOMContentLoaded',()=>{
  window.addEventListener("hashchange",goToPublication);
  if(location.hash)requestAnimationFrame(goToPublication);
 },{once:true});
-</script></body></html>
+</script><script id="ri-print-publication-placement">
+(()=>{
+ const card=document.getElementById('ru-intellect-print');
+ const narrow=document.querySelector('.publications-intro');
+ const wide=document.querySelector('.wb-desktop .wb-intro');
+ const bp=window.matchMedia('(min-width: 1024px)');
+ const place=()=>{
+  const header=bp.matches?wide:narrow;
+  if(header&&header.nextElementSibling!==card)header.after(card);
+ };
+ place();
+ bp.addEventListener('change',place);
+})();
+</script>
+</body></html>
