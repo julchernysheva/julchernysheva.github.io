@@ -60,7 +60,7 @@
     ['/projects/programmer/', 'Медитирующий программист'],
     ['/projects/nowords/', 'Без слов']
   ];
-  const projectMenuItems = [...currentProjects, ['/projects/post_human/', 'Post Human / Apocalypse']];
+  const projectMenuItems = [...currentProjects, ['/projects/post_human/', 'Post Human / Apocalypse'], ['/projects/archive/', 'Архив']];
   // Deep links remain available without receiving top-level Projects weight.
   const supportingProjectRuntimePaths = [
     '/projects/talking-city/',
