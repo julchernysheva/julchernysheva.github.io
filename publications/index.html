@@ -457,8 +457,11 @@ body.publications-index-page #publication-feed{
   const selected=new Set(ids.split(' '));
   menu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
   document.querySelectorAll('[data-publication],[data-wb-id],.ay-essay-index').forEach(item=>{
-   const id=item.dataset.publication||item.dataset.wbId?.slice(4)||'essay';
-   item.toggleAttribute('data-topic-hidden',!!ids&&!selected.has(id));
+   const id=item.dataset.publication||item.dataset.wbId?.slice(4)||(item.getAttribute('aria-labelledby')==='ay-essays-title'?'essay':'supplement');
+   const hide=!!ids&&!selected.has(id);
+   item.toggleAttribute('data-topic-hidden',hide);
+   if(hide)item.style.setProperty('display','none','important');
+   else item.style.removeProperty('display');
   });
   menu.querySelector('[role=status]').textContent=ids?'Выбрано текстов · '+selected.size:'';
  });
