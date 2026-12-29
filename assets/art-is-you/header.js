@@ -140,6 +140,7 @@
               <ul class="ay-desktop-header__submenu ay-menu-panel ay-menu-panel--publications">
                 <li>${link('/publications/', 'Все публикации')}</li>
                 <li>${familyLink('/research/interview/', 'Интервью', '/research/interview/')}</li>
+                <li>${link('/about/press/', 'Пресса')}</li>
               </ul>
             </li>
             <li class="ay-desktop-header__item${isSectionCurrent(['/lectures/']) ? ' is-current' : ''}">${familyLink('/lectures/', '<span class="ay-desktop-header__toplink">Лекции</span>', '/lectures/')}</li>
