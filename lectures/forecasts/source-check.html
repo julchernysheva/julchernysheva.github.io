@@ -8,4 +8,39 @@
 <p>Сопоставьте произведение, документ о нём и свидетельство зрителя. Сравните состояние работы до и после участия. Отдельно отметьте, что сделала машина и что выбрал человек.</p>
 <p>В разборе «Язык как протокол генерации» язык рассматривается как модель задания правил. Текст «Ошибка как источник эволюции» допускает два прочтения. В первом ошибка даёт материал для следующей версии, во втором художник сознательно использует сбой как приём. Оба прочтения опираются на один текст.</p>
 <p>При работе с интервью различайте прямой ответ, косвенное свидетельство из конкретного эпизода и общий контекст.</p></article>
-<article><h3>Шесть вопросов для обсуждения</h3><ol><li>Кто вправе изменить представление о человеке?</li><li>Когда бездействие меняет произведение?</li><li>Можно ли узнать правило по нарушению?</li><li>Кто хранит право быть забытым?</li><li>Как отличить действие робота от решения зрителя?</li><li>Как доказать влияние исследователя на устройство технологии?</li></ol></article><p><a href="/research/#radar">Радар</a> · <a href="/lectures/forecasts/">Прогнозы</a> · <a href="/lectures/forecasts/#fc-show">Технологии</a></p></section></html>
+<article><h3>Шесть вопросов для обсуждения</h3><ol><li>Кто вправе изменить представление о человеке?</li><li>Когда бездействие меняет произведение?</li><li>Можно ли узнать правило по нарушению?</li><li>Кто хранит право быть забытым?</li><li>Как отличить действие робота от решения зрителя?</li><li>Как доказать влияние исследователя на устройство технологии?</li></ol></article><p><a href="/research/#radar">Радар</a> · <a href="/lectures/forecasts/">Прогнозы</a> · <a href="/lectures/forecasts/#fc-show">Технологии</a></p></section><style>
+.table-pan{max-width:100%;min-width:0;overflow-x:auto}
+.table-pan:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.table-guide{font:inherit;font-size:14px;line-height:1.4;margin:8px 0}
+.table-guide[hidden]{display:none}
+</style>
+<script>
+(()=>{
+ const resize=new ResizeObserver(entries=>{
+   for(const {target} of entries){
+     const box=target.closest('.table-pan');
+     const scroll=box.clientWidth>0 && box.scrollWidth>box.clientWidth+1;
+     box.previousElementSibling.hidden=!scroll;
+     if(scroll)box.tabIndex=0;
+     else box.removeAttribute('tabindex');
+   }
+ });
+ document.querySelectorAll('div > table').forEach((table,i)=>{
+   const box=table.parentElement;
+   const en=table.closest('[lang]')?.lang==='en';
+   const guide=document.createElement('p');
+   guide.className='table-guide';
+   guide.id='table-guide-'+i;
+   guide.hidden=true;
+   guide.textContent=en?'Scroll horizontally or use the arrow keys to see all columns.':'Чтобы увидеть все столбцы, прокрутите таблицу по горизонтали или используйте стрелки клавиатуры.';
+   box.before(guide);
+   box.classList.add('table-pan');
+   box.setAttribute('role','group');
+   box.setAttribute('aria-label',(en?'Table: ':'Таблица. ')+Array.from(table.rows[0].cells,c=>c.textContent.trim()).join(', '));
+   box.setAttribute('aria-describedby',guide.id);
+   resize.observe(box);
+   resize.observe(table);
+ });
+})();
+</script>
+</html>

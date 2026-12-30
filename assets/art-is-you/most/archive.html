@@ -506,7 +506,20 @@ html,body,.wrapper,.shell,.fieldwrap,.field{background:var(--paper)!important;co
 .record-card:first-child .reading-row,.record-card:first-child .reading-source{border-top:1px solid rgba(107,94,87,.32)!important}
 .archive-node[data-node="0"]{border:1px solid rgba(107,94,87,.42)!important}
 .record-card:first-child.reading-current,.record-card:first-child.reading-review-current{border-top:2px solid #003cff!important}
-</style><style>.route-a,.route-b{stroke-width:var(--route-width,1px)!important;vector-effect:none}</style></head><body>
+</style><style>.route-a,.route-b{stroke-width:var(--route-width,1px)!important;vector-effect:none}</style><style>
+@media(max-width:600px){
+ body #field .archive-node[data-node="2"],body #field .archive-node[data-node="4"]{left:calc(100% - 124px)!important}
+ body #field .archive-node[data-node="0"],body #field .archive-node[data-node="3"]{left:8px!important}
+ body #field .archive-node[data-node="1"]{left:calc(50% - 58px)!important}
+}
+@media(max-width:390px){
+ body #field .archive-node[data-node]{zoom:.84}
+ body #field .archive-node:is([data-node="0"],[data-node="2"]){top:6px!important}
+ body #field .archive-node[data-node="1"]{top:173px!important}
+ body #field .archive-node:is([data-node="3"],[data-node="4"]){top:340px!important}
+}
+</style>
+</head><body>
 <div class="wrapper"><div class="shell"><div class="topbar"><span>BOGOBOT.ARCHIVE — TRANSITION LAYER / READING NODE 02</span><span>V0.2 / PROPOSED</span></div>
 <div class="hero"><div class="logo"><span class="ru">II. АРХИВ ПЕРЕХОДА</span><span class="en">RELICS / READING CONDITIONS</span></div><div class="copy">повреждённые форматы / реликвии перехода / условия чтения / повторное распознавание / остаточные интерфейсы</div></div>
 <div class="v02-title"><span>ПЯТЬ ОБЪЕКТОВ / ДВА ПРОЧТЕНИЯ</span></div>

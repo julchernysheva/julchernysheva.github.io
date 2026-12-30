@@ -1,6 +1,11 @@
 <!doctype html>
-<html lang="ru">
+<html data-plex="core" lang="ru">
 <head>
+<link rel="stylesheet" href="/assets/art-is-you/type-plex.css">
+<link rel="stylesheet" href="/assets/art-is-you/site-frame.css">
+<script defer src="/assets/art-is-you/site-nav.js"></script>
+<script defer src="/assets/art-is-you/site-foot.js"></script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Русский датасет воскрешения — семь типов данных и реконструкция человека | ART.IS.YOU</title>
@@ -20,8 +25,8 @@
 <link rel="stylesheet" href="/assets/art-is-you/desktop-grid.css">
 <link rel="stylesheet" href="/assets/art-is-you/typography.css">
 <link rel="stylesheet" href="/assets/art-is-you/footer.css">
-<script defer src="/assets/art-is-you/header.js?v=seo-20261225"></script>
-<script defer src="/assets/art-is-you/footer.js"></script>
+
+
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -101,10 +106,17 @@ h1{font-size:clamp(38px,6vw,76px);line-height:.98;letter-spacing:-.045em;font-we
 @media(max-width:760px){
  .rr-shell{padding:28px 20px 64px}
  .rr-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin-bottom:48px}
+ #comparative-synthesis{grid-template-columns:minmax(0,1fr)}
  .rr-section{grid-template-columns:1fr;gap:10px;padding:26px 0 32px}
  .rr-method{grid-template-columns:1fr}
  .rr-sources{columns:1}
 }
+</style>
+<style>
+#comparative-synthesis>div{min-width:0}
+.rr-table{max-width:100%;overflow-x:auto}
+.rr-table:focus-visible{outline:2px solid var(--rr-blue);outline-offset:3px}
+.rr-section .rr-pan{color:var(--rr-muted);font-size:14px;margin:12px 0 6px}
 </style>
 </head>
 <body class="ay-system-page">
@@ -328,7 +340,9 @@ h1{font-size:clamp(38px,6vw,76px);line-height:.98;letter-spacing:-.045em;font-we
 <h2>Семь способов сохранить данные о человеке</h2>
 <p>Сравнение семи датасетов показывает: это не семь однородных технологий и не семь последовательных стадий одного процесса. Категории выделены по разным основаниям: биологический — по материалу; нейрофизиологический — по функциям и процессам; криогенный — по способу сохранения; интеллектуальный — по содержанию и организации знаний; биографический — по корпусу жизненных свидетельств; генетический — по уровню биологической информации; интегральный — по принципу объединения источников. Категории могут пересекаться. Это авторская сравнительная классификация, а не общепринятый научный стандарт.</p>
 <div class="rr-callout"><p><strong>Единый предмет сравнения:</strong> какие сведения о человеке сохраняют, каким способом их используют и какой результат можно подтвердить — от сохранённого материала до модели, воспроизводящей отдельные свойства.</p></div>
-<div style="overflow-x:auto">
+<p class="rr-pan" id="rr-pan" hidden>Таблицу можно листать по горизонтали →</p>
+<div class="rr-table" role="region" aria-label="Сравнение семи датасетов" tabindex="0">
+
 <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.45">
 <thead><tr style="text-align:left;border-bottom:2px solid var(--rr-ink)"><th style="padding:10px 8px">Датасет</th><th style="padding:10px 8px">Основание</th><th style="padding:10px 8px">Что становится данными</th><th style="padding:10px 8px">Операция</th><th style="padding:10px 8px">Подтверждаемый результат</th><th style="padding:10px 8px">Предел вывода</th></tr></thead>
 <tbody><tr style="border-bottom:1px solid var(--rr-rule)"><td style="padding:10px 8px"><strong>01. Биологический</strong></td><td style="padding:10px 8px">Материал</td><td style="padding:10px 8px">Кровь, биологический материал</td><td style="padding:10px 8px">Передача и медицинское применение</td><td style="padding:10px 8px">Физиологический эффект отдельных процедур</td><td style="padding:10px 8px">Перенос памяти, характера или личности</td></tr>
@@ -415,5 +429,28 @@ h1{font-size:clamp(38px,6vw,76px);line-height:.98;letter-spacing:-.045em;font-we
 <p class="rr-disclosure">Юлия Чернышева · ART.IS.YOU · Авторское исследование. Дата публикации исследовательской страницы: 26 декабря 2026.</p>
 </main>
 <footer class="ay-site-footer"></footer>
-</body>
+<script>
+(()=>{
+ const table=document.querySelector('.rr-table'),hint=document.querySelector('#rr-pan');
+ function fit(){
+  const scrollable=table.scrollWidth>table.clientWidth+1;
+  hint.hidden=!scrollable;
+  if(scrollable){
+   table.tabIndex=0;
+   table.setAttribute('aria-describedby','rr-pan');
+  }else{
+   table.removeAttribute('tabindex');
+   table.removeAttribute('aria-describedby');
+  }
+ }
+ fit();
+ if(!window.ResizeObserver){
+  window.addEventListener('resize',fit);
+  document.fonts?.ready.then(fit);
+  return;
+ }
+ const observer=new ResizeObserver(fit);
+ observer.observe(table);observer.observe(table.querySelector('table'));
+})();
+</script></body>
 </html>

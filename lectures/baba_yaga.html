@@ -1,5 +1,10 @@
 <!doctype html>
-<html lang="ru"><head>
+<html data-plex="shell" lang="ru"><head>
+<link rel="stylesheet" href="/assets/art-is-you/type-plex.css">
+<link rel="stylesheet" href="/assets/art-is-you/site-frame.css">
+<script defer src="/assets/art-is-you/site-nav.js"></script>
+<script defer src="/assets/art-is-you/site-foot.js"></script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Баба-яга в памяти ЭВМ — ART.IS.YOU</title>
@@ -9,8 +14,8 @@
 <link rel="stylesheet" href="/assets/art-is-you/desktop-grid.css">
 <link rel="stylesheet" href="/assets/art-is-you/footer.css">
 <link rel="stylesheet" href="/lectures/lectures.css">
-<script defer src="/assets/art-is-you/header.js?v=seo-20261225"></script>
-<script defer src="/assets/art-is-you/footer.js"></script>
+
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -52,6 +57,13 @@ const viewer = document.querySelector('iframe');
 viewer.src = 'baba_yaga-viewer.html' + location.search + location.hash;
 viewer.addEventListener('load', () => {
   const win = viewer.contentWindow;
+  const narrow = win.matchMedia('(max-width:900px)');
+  const fit = () => {
+    viewer.style.height = narrow.matches ? Math.ceil(win.document.body.getBoundingClientRect().height + 4)+'px' : '';
+  };
+  new ResizeObserver(fit).observe(win.document.body);
+  narrow.addEventListener('change',fit);
+  fit();
   const sync = () => {
     if (win.location.hash !== location.hash)
       history.replaceState(null, '', location.pathname + location.search + win.location.hash);
