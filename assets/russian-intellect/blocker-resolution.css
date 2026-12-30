@@ -16,3 +16,13 @@
 .br-evidence-notice{border-left:2px solid var(--blue);padding:10px 12px;margin:0 0 16px;font:14px/1.5 var(--sans);color:var(--ink);overflow-wrap:anywhere}
 .br-evidence-notice strong{display:block;font:11px/1.5 var(--mono);margin-bottom:6px}
 .br-evidence-notice a{color:var(--blue)}
+
+/* Keep the graph and its labels at their authored scale. */
+#app .top .primary nav.nav button[data-mode],
+#app .top .primary nav.nav #personalMenu summary,
+#app .top .primary nav.nav #oseledetsChoice,
+#app .top .primary #standaloneExitBtn,
+#app .top .primary #entitySearch #entitySearchInput,
+#app .top .primary #entitySearch #entitySearchInput::placeholder{font-size:clamp(11px,0.82vw,13px)!important}
+#app .top .primary nav.nav button[data-mode]:focus-visible,
+#app .top .primary nav.nav summary:focus-visible{outline:2px solid #064cff!important;outline-offset:-2px!important}

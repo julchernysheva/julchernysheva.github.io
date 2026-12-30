@@ -34,42 +34,49 @@
   const config = configurations[route];
   if (!config) return;
   const mount = () => {
-    const host = document.querySelector(config.host);
-    const title = document.querySelector(config.title);
-    const lead = document.querySelector(config.lead);
-    const meta = document.querySelector(config.meta);
-    const media = config.media.map(selector => document.querySelector(selector));
-    if (!host || !title || !lead || !meta || media.some(node => !node)) return;
-
-    const hero = document.createElement('section');
-    hero.className = `ay-approved-hero ay-approved-hero--${config.className}`;
-    hero.setAttribute('aria-label', `${title.textContent.trim()} — вступление проекта`);
-    host.before(hero);
-    meta.classList.add('ay-approved-hero__meta');
-    title.classList.add('ay-approved-hero__title');
-    lead.classList.add('ay-approved-hero__lead');
-    hero.append(meta, title, lead);
-    const godbotDate = route === 'godbot' ? meta.querySelector('span:last-child') : null;
-    if (godbotDate) {
-      godbotDate.classList.add('ay-approved-hero__date');
-      hero.append(godbotDate);
-    }
-    media.forEach((node, index) => {
-      node.classList.add('ay-approved-hero__media', `ay-approved-hero__media--${index + 1}`);
-      hero.append(node);
-    });
-    if (config.extra) {
-      const extra = document.querySelector(config.extra);
-      if (extra) { extra.classList.add('ay-approved-hero__extra'); hero.append(extra); }
-    }
-    if (config.retained) {
-      host.querySelectorAll(':scope > :not(' + config.retained + ')').forEach(node => node.remove());
+    let hero = route === 'artact' && document.querySelector('.ay-approved-hero--artact');
+    let title, lead, godbotDate;
+    if (hero) {
+      title = hero.querySelector('.ay-approved-hero__title');
+      lead = hero.querySelector('.ay-approved-hero__lead');
     } else {
-      host.remove();
+      const host = document.querySelector(config.host);
+      title = document.querySelector(config.title);
+      lead = document.querySelector(config.lead);
+      const meta = document.querySelector(config.meta);
+      const media = config.media.map(selector => document.querySelector(selector));
+      if (!host || !title || !lead || !meta || media.some(node => !node)) return;
+  
+      hero = document.createElement('section');
+      hero.className = `ay-approved-hero ay-approved-hero--${config.className}`;
+      hero.setAttribute('aria-label', `${title.textContent.trim()} — вступление проекта`);
+      host.before(hero);
+      meta.classList.add('ay-approved-hero__meta');
+      title.classList.add('ay-approved-hero__title');
+      lead.classList.add('ay-approved-hero__lead');
+      hero.append(meta, title, lead);
+      godbotDate = route === 'godbot' ? meta.querySelector('span:last-child') : null;
+      if (godbotDate) {
+        godbotDate.classList.add('ay-approved-hero__date');
+        hero.append(godbotDate);
+      }
+      media.forEach((node, index) => {
+        node.classList.add('ay-approved-hero__media', `ay-approved-hero__media--${index + 1}`);
+        hero.append(node);
+      });
+      if (config.extra) {
+        const extra = document.querySelector(config.extra);
+        if (extra) { extra.classList.add('ay-approved-hero__extra'); hero.append(extra); }
+      }
+      if (config.retained) {
+        host.querySelectorAll(':scope > :not(' + config.retained + ')').forEach(node => node.remove());
+      } else {
+        host.remove();
+      }
+      if (config.secondaryHost) document.querySelector(config.secondaryHost)?.remove();
+      document.body.classList.add('ay-approved-project-hero');
+  
     }
-    if (config.secondaryHost) document.querySelector(config.secondaryHost)?.remove();
-    document.body.classList.add('ay-approved-project-hero');
-
     // Older route styles use highly specific !important typography. Keep the
     // approved shared contract authoritative after those styles are loaded.
     const applyAnchors = () => {

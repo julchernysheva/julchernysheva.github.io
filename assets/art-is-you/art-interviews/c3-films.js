@@ -33,7 +33,7 @@
     section.id = special ? 'mari-sokol' : id;
     section.className = 'c3b-film'+(!special&&index%2===1?' c3b-film--reverse':'');
     section.dataset.corpus = special ? 'special' : 'main';
-    section.innerHTML = `<div class="system c3b-film-register"><span>${special?'ОТДЕЛЬНЫЙ ФИЛЬМ':String(index+1).padStart(2,'0')+' / ФИЛЬМ'}</span><span>${medium}</span></div><div class="c3b-film-grid"><figure class="c3b-film-media"><div class="c3b-player" data-youtube="${video}"><img src="${poster}" alt="Кадр из фильма: ${name}" decoding="async"><button class="c3b-play system" type="button" aria-label="Смотреть фильм: ${name}"><span><b aria-hidden="true">▶</b> Смотреть фильм</span></button></div><figcaption class="micro c3b-film-caption"><span>${source}</span><a href="https://www.youtube.com/watch?v=${video}" target="_blank" rel="noopener">Открыть на YouTube ↗</a></figcaption></figure><div class="c3b-film-copy">${special?'':`<h2 class="title">${name}</h2>`}</div></div>`;
+    section.innerHTML = `<div class="system c3b-film-register"><span>${special?'ОТДЕЛЬНЫЙ ФИЛЬМ':String(index+1).padStart(2,'0')+' / ФИЛЬМ'}</span><span>${medium}</span></div><div class="c3b-film-grid"><figure class="c3b-film-media"><div class="c3b-player" data-youtube="${video}"><img loading="${index===0&&!special?'eager':'lazy'}" src="${poster}" alt="Кадр из фильма: ${name}" decoding="async"><button class="c3b-play system" type="button" aria-label="Смотреть фильм: ${name}"><span><b aria-hidden="true">▶</b> Смотреть фильм</span></button></div><figcaption class="micro c3b-film-caption"><span>${source}</span><a href="https://www.youtube.com/watch?v=${video}" target="_blank" rel="noopener">Открыть на YouTube ↗</a></figcaption></figure><div class="c3b-film-copy">${special?'':`<h2 class="title">${name}</h2>`}</div></div>`;
     const copy = section.querySelector('.c3b-film-copy');
     for(const text of sourceTexts[id]) {
       const p = document.createElement('p'); p.className='text'; p.textContent=text; copy.append(p);
@@ -43,7 +43,7 @@
     }
     if(originals[id]){
       const [asset,caption]=originals[id];const figure=document.createElement('figure');figure.className='c3b-documentary-still';
-      const image=document.createElement('img');image.src=asset;image.alt=caption;
+      const image=document.createElement('img');const dims={"/assets/art-is-you/art-interviews/evidence/filatov-process.png": [1264, 808], "/assets/static.tildacdn.com/36978781_94882706862.png": [960, 542], "/assets/art-is-you/art-interviews/evidence/fedorova-media.png": [1436, 795], "/assets/art-is-you/art-interviews/evidence/ilya-ants.png": [1479, 945], "/assets/art-is-you/art-interviews/evidence/marina-room.png": [1479, 945]}[asset];if(dims){[image.width,image.height]=dims}image.loading='lazy';image.decoding='async';image.src=asset;image.alt=caption;
       const note=document.createElement('figcaption');note.className='micro';note.textContent=caption;
       figure.append(image,note);copy.append(figure);
     }

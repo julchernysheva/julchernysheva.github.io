@@ -5,7 +5,7 @@
 
 <link rel="stylesheet" href="/assets/art-is-you/type-plex.css">
 <link rel="stylesheet" href="/assets/art-is-you/site-frame.css">
-<script defer src="/assets/art-is-you/site-nav.js"></script>
+<link rel="preload" as="script" href="/assets/art-is-you/site-nav.js">
 <script defer src="/assets/art-is-you/site-foot.js"></script>
 
 <meta charset="utf-8">
@@ -76,7 +76,7 @@
 :root{--rr-ink:var(--ink,#2c2927);--rr-muted:var(--muted,#695e58);--rr-rule:var(--rule,#b8b1a8);--rr-blue:var(--ui-accent,#064cff)}
 *{box-sizing:border-box}
 body{margin:0;color:var(--rr-ink);background:var(--surface,#efefea)}
-.rr-shell{width:min(1240px,100%);margin:0 auto;padding:clamp(28px,5vw,68px) clamp(20px,4vw,56px) 90px}
+.rr-shell{width:100%;margin:0 auto;padding:clamp(28px,5vw,68px) clamp(20px,4vw,56px) 90px}
 .rr-kicker,.rr-meta,.rr-number,.rr-tag{font:400 11px/1.5 'PT Mono',monospace;letter-spacing:.035em;text-transform:uppercase;color:var(--rr-muted)}
 h1{font-size:clamp(38px,6vw,76px);line-height:.98;letter-spacing:-.045em;font-weight:500;max-width:980px;margin:18px 0}
 .rr-deck{font-size:clamp(20px,2.1vw,28px);line-height:1.28;max-width:850px;color:var(--rr-muted);margin:0 0 30px}
@@ -122,7 +122,7 @@ h1{font-size:clamp(38px,6vw,76px);line-height:.98;letter-spacing:-.045em;font-we
 </style>
 </head>
 <body class="ay-system-page">
-<art-is-you-header></art-is-you-header>
+<art-is-you-header></art-is-you-header><script src="/assets/art-is-you/site-nav.js"></script>
 <main class="rr-shell">
 <p class="rr-kicker">ART.IS.YOU / AUTHORIAL RESEARCH / HUMAN–TECHNOLOGY</p>
 <h1>Русский датасет воскрешения</h1>

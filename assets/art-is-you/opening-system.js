@@ -36,8 +36,27 @@
     }
     return null;
   };
+  const alignMedia = native => {
+      const fields=[...native.children].filter(e=>e.matches('.ay-approved-hero__media,.ay-approved-hero__extra'));
+      const rebase=()=>{
+        native.style.removeProperty('height');native.style.removeProperty('min-height');
+        for(const field of fields){field.style.removeProperty('top');field.style.removeProperty('height');}
+        const box=native.getBoundingClientRect();
+        const boxes=fields.map(field=>({field,box:field.getBoundingClientRect()}));
+        const inset=Math.max(0,Math.min(...boxes.map(x=>x.box.top-box.top)));
+        native.style.setProperty('height',`${box.height-inset}px`,'important');
+        native.style.setProperty('min-height','0','important');
+        for(const x of boxes){x.field.style.setProperty('top',`${x.box.top-box.top-inset}px`,'important');x.field.style.setProperty('height',`${x.box.height}px`,'important');}
+      };
+      rebase();window.addEventListener('resize',rebase);
+  };
   const apply = () => {
-  const c=resolve(); if(!c || c.host.hasAttribute('data-opening-shell'))return;
+  const c=resolve(); if(!c)return;
+  if(c.host.hasAttribute('data-opening-shell')){
+    if(route==='/projects/artact') alignMedia(c.host.querySelector('[data-opening-native]'));
+    window.__ayOpeningApplied={kind:c.kind};
+    return;
+  }
   const {host,meta,h1,leadGroup,lead,kind}=c;
   // Case is a shared title role, not a font-size exception. Preserve acronyms
   // inside mixed-case titles and existing BRs; normalize all-capitals titles.
@@ -94,18 +113,7 @@
     host.append(native);host.setAttribute('data-opening-has-native','');next=native;
     if(['project','about'].includes(kind))attr(native,'full-width');
     if(kind==='project' && route!=='/projects/godbot'){
-      const fields=[...native.children].filter(e=>e.matches('.ay-approved-hero__media,.ay-approved-hero__extra'));
-      const rebase=()=>{
-        native.style.removeProperty('height');native.style.removeProperty('min-height');
-        for(const field of fields){field.style.removeProperty('top');field.style.removeProperty('height');}
-        const box=native.getBoundingClientRect();
-        const boxes=fields.map(field=>({field,box:field.getBoundingClientRect()}));
-        const inset=Math.max(0,Math.min(...boxes.map(x=>x.box.top-box.top)));
-        native.style.setProperty('height',`${box.height-inset}px`,'important');
-        native.style.setProperty('min-height','0','important');
-        for(const x of boxes){x.field.style.setProperty('top',`${x.box.top-box.top-inset}px`,'important');x.field.style.setProperty('height',`${x.box.height}px`,'important');}
-      };
-      rebase();window.addEventListener('resize',rebase);
+      alignMedia(native);
     }
   }else{
     // Only empty containers left behind by moved semantic elements disappear.
@@ -144,6 +152,8 @@
 
 
   const boot = async () => {
+    const early = !!q('link[data-opening-early]')?.sheet;
+    if (!early) {
     const css = document.createElement('link');
     css.rel = 'stylesheet';
     css.href = '/assets/art-is-you/opening-system.css?v=20260925';
@@ -155,6 +165,7 @@
     document.head.prepend(css);
     await loaded;
     await document.fonts.ready;
+    }
     const approvedProjects = new Set(['godbot','likes-pond','artact','talking-city','programmer','nowords']);
     const waitForOwner = () => {
       const needsHero = approvedProjects.has(route.split('/').pop());
@@ -164,7 +175,7 @@
     };
     for (let attempt = 0; attempt < 100; attempt++) {
       if (waitForOwner()) {
-        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        if (!early) await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         apply();
         document.documentElement.dataset.openingSystem = 'ready';
         if (!document.querySelector('script[data-text-grid-loader]')) {

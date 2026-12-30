@@ -31,6 +31,14 @@ details.ethics>summary{display:flex;align-items:center;justify-content:space-bet
 .ethics .decision small{font:400 12px/16px var(--font-mono,monospace),monospace;color:var(--muted,#695e58);letter-spacing:.04em}
 @media print{.ethics>summary:after{display:none}}
 </style><style>
+.wheel g[data-choose][aria-pressed=true] .slice{stroke:currentColor;stroke-width:2}
+.wheel g[data-choose]:focus-visible .slice{stroke:#064cff;stroke-dasharray:5 3;stroke-width:3}
+.focusCard .r9-back{display:none}
+@media screen and (max-width:850px){
+ #s0 .focusCard .r9-back{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;margin:6px 0;background:none;color:#064cff;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;border:0}
+ #s0 .focusCard{scroll-margin-top:16px}
+}
+</style><style>
 details.impact4{margin:18px 0 8px;border-block:1px solid var(--rule,#b8b1a8);overflow-wrap:anywhere}
 .impact4>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;font:600 var(--type-lead,18px)/var(--leading-lead,24px) var(--font-primary,sans-serif),sans-serif;color:var(--ui-accent,#064cff);padding:15px 0;cursor:pointer}
 .impact4>summary::-webkit-details-marker{display:none}.impact4>summary:after{content:'+';font:24px/1 var(--font-mono,monospace),monospace}.impact4[open]>summary:after{content:'−'}
@@ -91,7 +99,13 @@ groups.forEach((g,i)=>{let a=xy(g,189),b=xy(i+6,189);svg+='<path pointer-events=
 [...names,...facts].forEach((v,i)=>{let [x,y]=xy(i,189),[a,b]=xy(i,222);let txt=i<6?'Т'+(i+1):String(i-5).padStart(2,'0');svg+='<g role="button" tabindex="0" data-id="'+i+'" aria-label="'+(i<6?names[i]:'Источник '+txt+', '+names[groups[i-6]])+'"><circle cx="'+x+'" cy="'+y+'" r="'+(i<6?16:10)+'"/><text x="'+a+'" y="'+(b+6)+'" font-size="17" text-anchor="middle" fill="#2c2927">'+txt+'</text><path d="M'+x+' '+y+' L'+a+' '+b+'" stroke="transparent" stroke-width="29" pointer-events="stroke"/></g>'});
 one('#net').innerHTML=svg+'</svg>';one('#pick').innerHTML=names.map((n,i)=>'<button data-t="'+i+'">Т'+(i+1)+' '+n+'</button>').join('');
 function show(i,group=false){let g=groups[i];all('[data-line]').forEach((p,j)=>{let on=groups[j]===g;p.setAttribute('stroke',on?'#064cff':'#b8b1a8');p.setAttribute('stroke-width',j===i&&!group?4:on?2:1)});all('[data-id]').forEach((p,j)=>{let on=j===g||groups[j-6]===g;p.querySelector('circle').setAttribute('fill',on?'#064cff':'#918880');p.setAttribute('aria-pressed',j===(group?g:i+6));p.querySelector('circle').setAttribute('r',j<6?16:j===i&&!group?15:10)});all('[data-t]').forEach((b,j)=>b.setAttribute('aria-pressed',j===g));one('#fact').innerHTML=group?'<h3>'+names[g]+'</h3>'+facts.map((f,j)=>groups[j]===g?'<p><button class="ref" data-src="'+j+'">['+String(j+1).padStart(2,'0')+']</button> '+f.split('<h3>')[1].split('</h3>')[0]+'</p>':'').join('')+'<p>Выберите номер для разбора.</p>':facts[i];one('#fact').innerHTML+='<button class="jump" data-case="'+g+'">К теме «'+names[g]+'» →</button>'}
-document.addEventListener('click',e=>{let b=e.target.closest('button,[data-id],[data-choose]');if(!b)return;let d=b.dataset;if('tab'in d)view(+d.tab);if('choose'in d){topic(+d.choose);if(innerWidth<851)one('.focusCard:not([hidden])').scrollIntoView({block:'nearest'})}if('home'in d){topic(+d.home);view(0)}if('case'in d){topic(+d.case);view(0)}if('src'in d){show(+d.src);view(2);one('#fact').scrollIntoView({block:'nearest'})}if('id'in d||'t'in d){let i=Number(d.id??d.t);show(i<6?groups.indexOf(i):i-6,i<6);if(innerWidth<851)one('#fact').scrollIntoView({block:'nearest'})}})
+document.addEventListener('click',e=>{let b=e.target.closest('button,[data-id],[data-choose]');if(!b)return;let d=b.dataset;if('tab'in d)view(+d.tab);if('choose'in d){topic(+d.choose);if(innerWidth<851){
+ const card=one('#s0 .focusCard:not([hidden])'),title=card.querySelector('h2');
+ let back=card.querySelector('.r9-back');
+ if(!back){back=document.createElement('button');back.type='button';back.className='r9-back';back.textContent='↑ К выбранной теме';title.after(back)}
+ back.onclick=()=>{b.focus({preventScroll:true});b.scrollIntoView({block:'center',inline:'nearest'})};
+ title.tabIndex=-1;title.focus({preventScroll:true});card.scrollIntoView({block:'start'})
+}}if('home'in d){topic(+d.home);view(0)}if('case'in d){topic(+d.case);view(0)}if('src'in d){show(+d.src);view(2);one('#fact').scrollIntoView({block:'nearest'})}if('id'in d||'t'in d){let i=Number(d.id??d.t);show(i<6?groups.indexOf(i):i-6,i<6);if(innerWidth<851)one('#fact').scrollIntoView({block:'nearest'})}})
 all('g[role=button]').forEach(b=>b.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();b.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 one('#print').onclick=()=>window.print();let opened=[];onbeforeprint=()=>{opened=all('main details:not([open])');opened.forEach(d=>d.open=true)};onafterprint=()=>opened.forEach(d=>d.open=false);
 topic(5);show(0);view(0,false);
