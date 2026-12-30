@@ -5,18 +5,7 @@ const graphItems=[
 {key:'field',id:'03',title:'Полевые исследования',category:'FIELD METHODS',question:'Как наблюдение территории превращается в проектное решение?',process:'Территория → наблюдение → метод → материал.',result:'Территория меняет проект через наблюдение, архив, поведение, материал и моделирование, переводя условия места в художественную форму.',route:'/research/lab/',image:'/assets/static.tildacdn.com/Arch_2019_artre003.jpeg',alt:'Arch_2019: наблюдение, найденный объект и проектная трансформация'},
 {key:'prearchive',id:'04',title:'Преархив',category:'MEMORY & EVIDENCE',question:'Почему сконструированное прошлое начинает выглядеть как документ?',process:'Кейс → режим документа → механизм доверия → сопоставление.',result:'Документ может создавать прошлое, авторов, институции и материальные следы для вымышленного мира.',route:'/protoarchive/',image:'/assets/art-is-you/research/prearchive-vertical-temp.png',alt:'Документ и типология исследования «Преархив»'},
 {key:'living',id:'05',title:'Живое как медиум',category:'LIVING SYSTEMS',question:'Что меняется в произведении, когда живое становится героем?',process:'Объект → модель → материал → действующая система.',result:'Сопоставление показывает изменение художественной операции с живым — от описания и моделирования к включению в материал и условия работы.',route:'/research/russian-bioart-history/',image:'./assets/living-microbial-agar-snob-2026.jpg',alt:'Микробиальное искусство на агаре: иллюстрация к авторской статье о биоарте'},
-{
-  "key": "quantum",
-  "id": "06",
-  "title": "Квантовая запутанность",
-  "category": "QUANTUM TECHNOLOGIES",
-  "question": "Как связаны научные школы, современные исследователи и компании, которые работают с квантовыми технологиями в России?",
-  "process": "Выберите учёного, технологию или компанию, чтобы проследить связи и проверить их по источникам.",
-  "result": "258 узлов · 264 связи",
-  "route": "/research/quantum-technologies/",
-  "image": "/research/quantum-technologies/map.png",
-  "alt": "Фрагмент карты квантовых технологий"
-},
+
 {
   "key": "artakt",
   "id": "07",
@@ -44,7 +33,7 @@ const graphItems=[
 ];
 const groups={
   studies:['dialogue-with-machine','reverse','living','prearchive','field'],
-  models:['ri','quantum','dataset','artakt'],
+  models:['ri','dataset','artakt'],
   radar:["code-radar", "smart-radar", "art-radar", "fashion-radar", "poetry-radar", "changes", "living-radar", "memory-radar", "worlds-radar", "future-radar"]
 };
 const catalog=new Map(graphItems.map(i=>[i.key,i]));
@@ -99,11 +88,9 @@ function sheet(k){
  return `<span class="leaf">${punchFrame(i)}<span class="sheetbody">${media}</span></span>`;
 }
 catalog.get('ri').question='Как советские научные школы продолжают влиять на развитие искусственного интеллекта в России?';
-catalog.get('quantum').question='Как научные открытия превращаются в квантовые технологии?';
 catalog.get('dataset').question='Из каких данных можно заново собрать человека?';
 catalog.get('artakt').question='Какими словами описывают вечное?';
 Object.assign(catalog.get('ri'),{process:'Проследите путь от научной школы к методу и его применению.',result:'Исследование прослеживает три поколения отечественной школы искусственного интеллекта. Учеником Дмитрия Поспелова был Геннадий Осипов. Его ученик Александр Панов сегодня возглавляет лабораторию когнитивных систем ИИ в российском институте AIRI.'});
-Object.assign(catalog.get('quantum'),{process:'Выберите технологию и проследите её путь от лаборатории до проекта.',result:'В 2016 году «КуРэйт» продемонстрировала квантовое распределение ключей между офисами Газпромбанка на расстоянии 30 км.'});
 Object.assign(catalog.get('dataset'),{process:'Сопоставьте семь подходов по тому, что удаётся сохранить и воспроизвести.',result:'Ни один из семи подходов пока не позволил доказать, что личность можно восстановить целиком.'});
 Object.assign(catalog.get('artakt'),{process:'Выберите слово, чтобы увидеть, в ответах на какие вопросы оно встречается.',result:'Слово «мир» встречается в ответах по всем пяти темам.'});
 const cats=document.querySelector('#cats'),titles=document.querySelector('#titles'),plate=document.querySelector('#plate'),mobile=matchMedia('(max-width:768px)');
@@ -213,7 +200,6 @@ mobile.addEventListener('change',draw);
 // Adapted from Lieflat Charts G6, templates/glance-gallery.html (4b4e75b).
 // https://github.com/larashero3-dotcom/lieflat-charts — https://polyformproject.org/licenses/noncommercial/1.0.0/
 const edges = [
-  ['ri','quantum','Научные школы и технологии'],
   ['ri','dialogue-with-machine','Передача знаний между поколениями'],
   ['reverse','prearchive','Реконструкция без прямого доступа'],
   ['field','living','Активный материал'],
@@ -222,7 +208,7 @@ const edges = [
   ['reverse','artakt','Описание искусства словами']
 ];
 const atlas=document.querySelector('#research-graph'),rel=document.querySelector('#relations'),info=document.querySelector('#selection'),scheme=document.querySelector('#scheme'),pairs=document.querySelector('#pairs');
-const pos={quantum:[1,1],ri:[3,1],'dialogue-with-machine':[5,1],artakt:[1,3],reverse:[5,3],living:[1,5],field:[3,5],prearchive:[5,5]};
+const pos={ri:[3,1],'dialogue-with-machine':[5,1],artakt:[1,3],reverse:[5,3],living:[1,5],field:[3,5],prearchive:[5,5]};
 const name=k=>catalog.get(k).title,link=k=>`<a href="${catalog.get(k).route}">${name(k)} ↗</a>`;
 let selected=null,asList=false;
 function selectNode(key){

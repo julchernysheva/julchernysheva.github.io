@@ -18,7 +18,7 @@
   const isSectionCurrent = (prefixes) => prefixes.some((prefix) => currentPath.startsWith(prefix));
 
   const projectPaths = ['/projects/', '/dark/', '/nikola-lenivets/', '/science-quarter/', '/pavlov-dogs/'];
-  const researchSection = /^\/(?:research(?:\/(?:russian-intellect|reverse-prompt|lab|russian-bioart-history|quantum-technologies|artakt-language|human-ai-partnership))?|protoarchive)\/(?:index\.html)?$/.test(location.pathname);
+  const researchSection = /^\/(?:research(?:\/(?:russian-intellect|reverse-prompt|lab|russian-bioart-history|artakt-language|human-ai-partnership))?|protoarchive)\/(?:index\.html)?$/.test(location.pathname);
   const researchNavigation = Object.freeze([
     { key: 'index', index: '00', title: 'Исследования', menuLabel: 'Все исследования', type: 'INDEX', href: '/research/' },
     { key: 'intellect', index: '01', title: 'Русский интеллект', menuLabel: '|RU| Интеллект', type: 'INTELLECTUAL HISTORY', href: '/research/russian-intellect/' },
@@ -27,12 +27,10 @@
     { key: 'protoarchive', index: '04', title: 'Преархив', menuLabel: 'Преархив', type: 'MEMORY & EVIDENCE', href: '/protoarchive/' },
     { key: 'bioart', index: '05', title: 'Живое как медиум', menuLabel: 'Живое как медиум', type: 'LIVING SYSTEMS', href: '/research/russian-bioart-history/' },
     ...(researchSection ? [
-    { key: 'quantum', index: '06', title: 'Квантовая запутанность', menuLabel: 'Квантовая запутанность', type: 'QUANTUM TECHNOLOGIES', href: '/research/quantum-technologies/' },
-    { key: 'artakt-language', index: '07', title: 'АртАкт. Слова', menuLabel: 'АртАкт. Слова', type: 'LANGUAGE ATLAS', href: '/research/artakt-language/' },
+    { key: 'artakt-language', index: '06', title: 'АртАкт. Слова', menuLabel: 'АртАкт. Слова', type: 'LANGUAGE ATLAS', href: '/research/artakt-language/' },
     { key: 'dialogue-with-machine', index: '08', title: 'Диалог с машиной', menuLabel: 'Диалог с машиной', type: 'HUMAN–TECHNOLOGY RESEARCH', href: '/research/human-ai-partnership/' }
     ] : [
     { key: 'artakt-language', index: '06', title: 'АртАкт. Слова', menuLabel: 'АртАкт. Слова', type: 'LANGUAGE ATLAS', href: '/research/artakt-language/' },
-    { key: 'quantum', index: '07', title: 'Квантовая запутанность', menuLabel: 'Квантовая запутанность', type: 'QUANTUM TECHNOLOGIES', href: '/research/quantum-technologies/' }
     ])
   ]);
   window.ART_IS_YOU_RESEARCH_NAVIGATION = researchNavigation;
