@@ -98,10 +98,14 @@ function sheet(k){
  const media=k==='dataset'?matrix():k==='reverse'?triptych():`<img class="original" src="${item.image}" alt="${item.alt}">`;
  return `<span class="leaf">${punchFrame(i)}<span class="sheetbody">${media}</span></span>`;
 }
-catalog.get('ri').question='Какие методы прошлого продолжают работать внутри современных технологий?';
+catalog.get('ri').question='Как советские научные школы продолжают влиять на развитие искусственного интеллекта в России?';
 catalog.get('quantum').question='Как научные открытия превращаются в квантовые технологии?';
 catalog.get('dataset').question='Из каких данных можно заново собрать человека?';
 catalog.get('artakt').question='Какими словами описывают вечное?';
+Object.assign(catalog.get('ri'),{process:'Проследите путь от научной школы к методу и его применению.',result:'Исследование прослеживает три поколения отечественной школы искусственного интеллекта. Учеником Дмитрия Поспелова был Геннадий Осипов. Его ученик Александр Панов сегодня возглавляет лабораторию когнитивных систем ИИ в российском институте AIRI.'});
+Object.assign(catalog.get('quantum'),{process:'Выберите технологию и проследите её путь от лаборатории до проекта.',result:'В 2016 году «КуРэйт» продемонстрировала квантовое распределение ключей между офисами Газпромбанка на расстоянии 30 км.'});
+Object.assign(catalog.get('dataset'),{process:'Сопоставьте семь подходов по тому, что удаётся сохранить и воспроизвести.',result:'Ни один из семи подходов пока не позволил доказать, что личность можно восстановить целиком.'});
+Object.assign(catalog.get('artakt'),{process:'Выберите слово, чтобы увидеть, в ответах на какие вопросы оно встречается.',result:'Слово «мир» встречается в ответах по всем пяти темам.'});
 const cats=document.querySelector('#cats'),titles=document.querySelector('#titles'),plate=document.querySelector('#plate'),mobile=matchMedia('(max-width:768px)');
 
 let current,rows;

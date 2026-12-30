@@ -1,0 +1,53 @@
+:root{--m5-edge:32px;--m5-rule:1px solid #b8b1a8}
+@media(max-width:760px){:root{--m5-edge:20px}}
+html body #ay-series,html body #map-references,html body #q-proof{box-sizing:border-box;width:auto!important;max-width:none!important;margin:40px var(--m5-edge) 32px!important}
+html body #map-references,html body #q-proof{padding:0!important;border-top:var(--m5-rule);background:#efefea;color:#2c2927}
+html body #map-references{border-bottom:var(--m5-rule)}
+html body #map-references summary,html body .rr-shell .rr-fold summary{font:400 13px/18px "IBM Plex Mono",monospace!important;padding:16px 0;cursor:pointer;color:#2c2927}
+html body #map-references summary:hover,html body .rr-shell .rr-fold summary:hover{color:#064cff}
+html body #map-references details{padding-left:clamp(8px,2vw,28px)}
+html body #q-proof,html body .rr-shell :is(section[id],nav[id]),html body :is(#method-title,#ri-methodology-title,#ri-result,#ri-corpus){scroll-margin-top:88px!important}
+html body #q-proof{display:grid;grid-template-columns:1fr 2fr;gap:24px;padding-top:24px!important}
+html body #q-proof p,html body main.rr-shell .rr-section p:not(.rr-number,.rr-tag,.rr-note,.rr-pan){font:400 16px/24px "IBM Plex Sans",sans-serif!important;max-width:76ch;color:#2c2927;letter-spacing:normal}
+html body #q-proof p{margin:0}
+html body .rr-shell .rr-section :is(.rr-number,.rr-tag),html body #q-proof h2,html body .rr-shell .rr-related{font:400 13px/18px "IBM Plex Mono",monospace!important;letter-spacing:0!important;text-transform:uppercase;color:#695e58;margin:0 0 8px}
+html body .rr-shell .rr-section .rr-number{color:#2c2927}
+html body main.rr-shell{max-width:none;padding:0 var(--m5-edge) 0}
+html body main.rr-shell .rr-section{grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:32px;padding:40px 0;border-top:var(--m5-rule)}
+html body main.rr-shell :is(.rr-section h2,#map-title){font:400 clamp(24px,2.25vw,32px)/1.12 "IBM Plex Sans",sans-serif!important;letter-spacing:-.025em!important;margin:0 0 18px;max-width:40ch}
+html body main.rr-shell .rr-section h3{font:400 21px/27px "IBM Plex Sans",sans-serif!important;letter-spacing:-.012em}
+html body main.rr-shell .rr-index{gap:16px;margin:32px 0 40px}
+html body main.rr-shell .rr-index a{min-width:0;overflow-wrap:anywhere;hyphens:auto;border-top:var(--m5-rule);font:400 14px/20px "IBM Plex Sans",sans-serif;padding:12px 0}
+html body main.rr-shell .rr-index a:hover{color:#064cff;border-color:currentColor}
+html body main.rr-shell :is(a,summary,button):focus-visible{outline:2px solid #064cff;outline-offset:2px}
+html body main.rr-shell :is(#sources,#comparative-synthesis){display:block}
+html body main.rr-shell #sources{padding-bottom:32px}
+html body main.rr-shell :is(.rr-sources,#full-sources) li{font:400 16px/24px "IBM Plex Sans",sans-serif;overflow-wrap:anywhere;break-inside:avoid;margin-bottom:16px}
+html body main.rr-shell #full-sources{max-width:82ch}
+html body main.rr-shell .rr-table table{border-collapse:collapse;min-width:0!important;width:100%!important;font:400 15px/21px "IBM Plex Sans",sans-serif}
+html body main.rr-shell .rr-table :is(td,th){padding:14px 10px 14px 0;text-align:left;vertical-align:top;overflow-wrap:anywhere;hyphens:auto;border-bottom:var(--m5-rule)}
+html body main.rr-shell .rr-table :is(th,strong){font-weight:500}
+.rr-table .m5-label{display:none}
+@media(max-width:1220px){html body main.rr-shell .rr-index{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1050px){
+html body main.rr-shell .rr-table :is(table,tbody,tr,th[scope=row]){display:block;width:100%;box-sizing:border-box}
+.rr-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html body main.rr-shell .rr-table th[scope=row]{font:500 19px/25px "IBM Plex Sans",sans-serif;padding:24px 0 12px}
+html body main.rr-shell .rr-table td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px;padding:10px 0}
+.rr-table .m5-label{display:block;color:#695e58;font:400 13px/18px "IBM Plex Mono",monospace}
+}
+@media(max-width:760px){
+html body main.rr-shell .rr-section,html body #q-proof{grid-template-columns:minmax(0,1fr);gap:12px;padding:28px 0}
+html body main.rr-shell .rr-index{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}
+html body main.rr-shell .rr-section .rr-tag{margin-bottom:0}
+html body main.rr-shell .rr-sources{columns:1}
+}
+@media(max-width:480px){html body main.rr-shell .rr-table td{grid-template-columns:minmax(0,1fr);gap:4px}}
+html body main.rr-shell #corpus>p:first-of-type{font:400 16px/24px "IBM Plex Sans",sans-serif!important;margin:16px 0 24px;max-width:76ch}
+html body main.rr-shell .rr-section[id] p:is(.rr-number,.rr-tag){font:400 13px/18px "IBM Plex Mono",monospace!important}
+html body main.rr-shell .rr-section span:is(.rr-number,.rr-tag){display:block;font:400 13px/18px "IBM Plex Mono",monospace!important}
+html body main.rr-shell #comparative-synthesis .rr-tag{display:none}
+@media(min-width:761px) and (max-width:1000px){
+html body main.rr-shell{padding-inline:32px!important}
+html body .ri-editorial-methodology{box-sizing:border-box!important;width:calc(100vw - 64px)!important;margin-inline:auto!important;padding-inline:0!important}
+}

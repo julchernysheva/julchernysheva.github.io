@@ -1,0 +1,34 @@
+html body #map-opening .mo-count{border-bottom:1px solid #b8b1a8}
+html body main.rr-shell #corpus>.layout{border-top:0}
+html body #chapters.map-toc,html body #sources.map-bib,html body #map-references.ay-bib{
+box-sizing:border-box;display:block;width:auto;max-width:none;clear:both;border-block:1px solid #b8b1a8;background:#efefea;color:#2c2927;padding:0;scroll-margin-top:96px;text-align:left}
+html body #chapters.map-toc{margin:32px var(--m5-edge) 0}
+html body :is(.rr-shell,#graph02) #chapters.map-toc{margin:0}
+html body #sources.map-bib{margin:32px 0}
+html body :is(#chapters.map-toc,#sources.map-bib,#map-references.ay-bib)>summary{
+display:list-item;list-style:revert;box-sizing:border-box;min-height:50px;padding:16px 0!important;cursor:pointer;font:400 13px/18px "IBM Plex Mono",monospace!important;letter-spacing:0;text-transform:none;color:#2c2927}
+html body :is(#chapters,#sources,#map-references)>summary:is(:hover,:focus-visible){color:#064cff}
+html body #chapters.map-toc nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:0 28px;padding:0 0 20px;margin:0}
+html body #chapters.map-toc nav a{display:flex;align-items:center;min-height:44px;border-top:1px solid #b8b1a8;color:#2c2927;font:400 16px/24px "IBM Plex Sans",sans-serif!important;text-decoration:none;letter-spacing:0;text-transform:none}
+html body #chapters.map-toc nav a:is(:hover,:focus-visible){color:#064cff;text-decoration:underline;text-underline-offset:4px}
+html body #chapters.map-toc :focus-visible{outline:2px solid #064cff;outline-offset:2px}
+html body #chapters.map-toc + :is(#dataset-01,#method,#q-proof,.ri-editorial-protocol){margin-top:0!important;border-top:0!important;padding-top:32px!important}
+html body #graph02 #method,html body #q-proof,html body .ri-editorial-methodology{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px 32px}
+html body #graph02 #method .method-grid{grid-column:2;grid-row:auto;border-top:1px solid #b8b1a8;padding:16px 0 0;margin:0}
+html body #graph02 #method #sample{border-top:0;padding:0}
+html body #graph02 #method :is(h2,h3),html body #q-proof h2,html body :is(.ri-editorial-protocol,#ri-result) h2.research-detail-protocol__label,html body #graph02 .related .micro{font:400 13px/18px "IBM Plex Mono",monospace!important;letter-spacing:0!important;text-transform:uppercase;color:#2c2927!important;margin:0 0 12px}
+html body #graph02 #method .method-grid p,html body #q-proof p,html body :is(.ri-editorial-protocol,#ri-result) p.research-detail-protocol__text{font:400 16px/24px "IBM Plex Sans",sans-serif!important;color:#2c2927!important;max-width:76ch;letter-spacing:0!important}
+html body :is(#sample,#art-method,#art-guide,#legendArea,#sources){scroll-margin-top:96px}
+html body #sources.map-bib .rr-fold{padding-left:clamp(8px,2vw,28px);margin:0}
+@media(max-width:760px){
+html body #graph02 #method,html body #q-proof,html body .ri-editorial-methodology{grid-template-columns:minmax(0,1fr);gap:16px}
+html body #graph02 #method .method-grid{grid-column:1}
+html body #graph02#graph02.page{padding-inline:20px}
+}
+@layer mapEditorial {
+:is(#chapters.map-toc,#map-references.ay-bib,#sources.map-bib)>summary,#tools>summary,.rr-section .rr-number,.rr-section .rr-tag,#graph02 #method h3,.ri-editorial-protocol #ri-corpus h2,#ri-result h2,.rr-fold>summary {
+font:400 13px/18px "IBM Plex Mono",monospace!important;letter-spacing:0!important;text-transform:none!important;color:#2c2927!important}
+#ri-methodology-title,#graph02 #method h2,#q-proof h2,main.rr-shell .rr-section h2{font:400 clamp(24px,2.25vw,32px)/1.12 "IBM Plex Sans",sans-serif!important;text-transform:none!important;letter-spacing:-.025em!important;color:#2c2927!important}
+#ri-result p.research-detail-protocol__text,.ri-editorial-methodology p.research-detail-protocol__text,#graph02 #method .method-grid p,#q-proof p{font:400 16px/24px "IBM Plex Sans",sans-serif!important;letter-spacing:0!important;color:#2c2927!important}
+:is(#chapters.map-toc,#map-references.ay-bib,#sources.map-bib,#tools,.rr-fold)>summary:is(:hover,:focus-visible){color:#064cff!important}
+}

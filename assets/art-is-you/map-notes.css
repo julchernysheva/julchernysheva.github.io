@@ -1,0 +1,21 @@
+@layer mapEditorial {
+.map-after{display:block;box-sizing:border-box;margin:32px var(--m5-edge) 0;color:#2c2927;background:#efefea}
+:is(.rr-shell,#graph02) .map-after{margin-inline:0}
+.map-after :is(#sources,#map-references){margin:0!important;width:100%!important;padding:0!important;scroll-margin-top:96px}
+.map-after .map-notes{margin:0;padding:28px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;text-align:left}
+.map-after .map-notes :is(dt,dd){margin:0;padding:0;color:#2c2927!important;text-transform:none!important;letter-spacing:normal!important}
+.map-after .map-notes dt{font:400 13px/18px "IBM Plex Mono",monospace!important;color:#695e58!important;margin-bottom:8px}
+.map-after .map-notes dd{font:400 16px/24px "IBM Plex Sans",sans-serif!important;max-width:54ch}
+.map-after+#chapters.map-toc{margin-block:0 32px!important}
+#chapters.map-toc>nav[aria-label="Содержание исследования"]{margin-bottom:20px}
+#chapters.map-toc #q-proof{margin-inline:0!important}
+#chapters.map-toc .ri-editorial-methodology{width:100%!important;margin-inline:0!important}
+#chapters.map-toc #ri-result,#chapters.map-toc .ri-editorial-protocol{box-sizing:border-box;width:100%!important;margin-inline:0!important;padding-inline:0!important}
+@media(max-width:760px){.map-after .map-notes{grid-template-columns:minmax(0,1fr);gap:20px;padding:24px 0}.map-after .map-notes dt{margin-bottom:4px}}
+}
+@layer mapEditorial {
+.map-after #limits.map-limits{border-top:1px solid #b8b1a8;margin:0;padding:0;scroll-margin-top:96px;text-align:left}
+.map-after #limits.map-limits summary{display:list-item;list-style:revert;cursor:pointer;font:400 13px/18px "IBM Plex Mono",monospace!important;letter-spacing:0!important;color:#2c2927!important;padding:16px 0;min-height:50px;box-sizing:border-box}
+.map-after #limits.map-limits summary:is(:hover,:focus-visible){color:#064cff!important}
+.map-after #limits.map-limits p{font:400 16px/24px "IBM Plex Sans",sans-serif!important;letter-spacing:0!important;color:#2c2927!important;max-width:76ch;margin:0;padding:0 0 24px}
+}
