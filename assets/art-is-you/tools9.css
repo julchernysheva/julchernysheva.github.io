@@ -53,3 +53,13 @@ html body #map-search9 input::placeholder{color:#695e58!important;opacity:1!impo
 html body #map-search9 button{text-align:left!important}
 html body #map-search9>div button{font-size:15px!important;text-align:left!important;overflow-wrap:anywhere!important}
 }
+@layer mapEditorial {
+html body .map-entry:not(:target),html body .expanded9>.map-entry{display:none!important}
+html body .map-entry{margin:0;padding:0 0 12px;color:#2c2927!important;font:400 20px/26px "IBM Plex Sans",sans-serif!important;letter-spacing:0!important;scroll-margin-top:12px}
+html body main.ri-tools9>.map-entry{margin-inline:var(--m5-edge)!important}
+@media(max-width:600px){
+html body main.ri-tools9.unified9>#map-tools{scroll-margin-top:12px}
+html body main.ri-tools9.unified9 #ri-map .ri-application{min-height:0!important}
+html body main.ri-tools9.unified9:not(.expanded9) #ri-map .ri-application{height:calc(100dvh - 130px)!important}
+}
+}

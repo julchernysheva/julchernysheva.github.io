@@ -6,7 +6,9 @@ const icon=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" strok
 let bar=document.createElement('div');bar.id='map-tools';bar.setAttribute('role','group');bar.setAttribute('aria-label','Управление картой');
 let btn=(k,label,text='')=>'<button type="button" data-tool="'+k+'" title="'+label+'" aria-label="'+label+'">'+icon(k)+text+'</button>';
 bar.innerHTML=btn('filter','Фильтры','Фильтры')+btn('search','Поиск','Поиск')+'<span class="space"></span>'+btn('minus','Уменьшить')+btn('plus','Увеличить')+btn('expand','На весь экран');
-root.prepend(bar);if(ri)root.classList.add('ri-tools9');
+const entry=root.querySelector(':scope > #map-entry');
+if(entry)entry.after(bar);else root.prepend(bar);
+if(ri)root.classList.add('ri-tools9');
 let buttons=Object.fromEntries([...bar.children].filter(e=>e.dataset.tool).map(e=>[e.dataset.tool,e]));
 let state='',inner,scale=1,scroll=0;
 const panel=document.createElement('div');panel.id='map-search9';panel.hidden=true;panel.innerHTML='<input type="search" aria-label="Поиск по карте"><button type="button">Найти</button><div role="status"></div>';bar.after(panel);
@@ -22,8 +24,28 @@ if(ri){
  const bind=()=>{let f=ri.querySelector('iframe');if(!f)return;
  function ready(){
  let d=f.contentDocument;if(!d?.querySelector('#app')||d===inner)return;
- inner=d;let link=d.createElement('link');link.rel='stylesheet';link.href='/assets/art-is-you/tools9-ri.css?v=3';d.head.append(link);
+ inner=d;let link=d.createElement('link');link.rel='stylesheet';link.href='/assets/art-is-you/tools9-ri.css?v=map-nav-3';d.head.append(link);
  d.addEventListener('keydown',escape);d.addEventListener('click',e=>{if(e.target.closest('[data-mode],#oseledetsChoice,#entitySearchResults button,.hist-node,.modern-node'))set('')});
+ const drawer=d.getElementById('drawer');
+ if(drawer){
+  let open=drawer.classList.contains('open');
+  new MutationObserver(()=>{
+   const next=drawer.classList.contains('open');
+   if(next&&!open&&matchMedia('(max-width:600px)').matches)requestAnimationFrame(()=>{
+    if(!drawer.classList.contains('open'))return;
+    const close=drawer.querySelector('.close');
+    if(!close)return;
+    const frame=f.getBoundingClientRect(),control=close.getBoundingClientRect();
+    const header=[...document.querySelectorAll('art-is-you-header header')].find(e=>e.getClientRects().length);
+    const safeTop=Math.max(0,header?.getBoundingClientRect().bottom||0);
+    if(frame.top+control.top<safeTop||frame.top+control.bottom>window.innerHeight){
+     bar.scrollIntoView({block:'start',behavior:'instant'});
+    }
+    close.focus({preventScroll:true});
+   });
+   open=next;
+  }).observe(drawer,{attributes:true,attributeFilter:['class']});
+ }
  set(state)}
  f.addEventListener('load',ready);ready()};
  new MutationObserver(bind).observe(ri,{childList:true,subtree:true});bind()
@@ -80,11 +102,13 @@ function zoom(dir){
  buttons.minus.disabled=scale===.5;buttons.plus.disabled=scale===3
 }
 function full(){
- let on=root.classList.toggle('expanded9');if(on)scroll=window.scrollY;
+ const on=!root.classList.contains('expanded9');
+ if(on)scroll=window.scrollY;
+ root.classList.toggle('expanded9',on);
  document.documentElement.classList.toggle('lock9',on);
  let b=buttons.expand;b.innerHTML=icon(on?'shrink':'expand');b.title=on?'Свернуть':'На весь экран';b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(on));
+ window.dispatchEvent(new Event('resize'));
  if(!on)window.scrollTo({top:scroll,behavior:'instant'});else root.scrollTop=0;
- window.dispatchEvent(new Event('resize'))
 }
 function escape(e){if(e.key!=='Escape'||e.defaultPrevented||document.querySelector('.map-inspector:popover-open')||inner?.querySelector('#drawer.open'))return;
  if(state){let b=buttons[state];set('');b.focus({preventScroll:true})}else if(root.classList.contains('expanded9'))full()}

@@ -88,12 +88,11 @@ h1{margin:0;font-size:58px;line-height:1.07;letter-spacing:-2.2px;font-weight:50
 .selection-card li strong{font:12px/18px "PT Mono","Courier New",monospace;color:var(--ink)}
 .selection-card button{border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--ink);padding:0 0 3px;cursor:pointer;font-size:12px;white-space:nowrap}
 .selection-card button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.frequency-index{padding:24px 0;border-bottom:1px solid var(--rule)}
-.frequency-index summary{cursor:pointer;font:500 15px/20px "Source Sans 3",Arial,sans-serif;list-style:none;display:flex;align-items:center;justify-content:space-between}
-.frequency-index summary::-webkit-details-marker{display:none}
-.frequency-index summary::after{content:"+";font:22px/20px "PT Mono","Courier New",monospace;color:var(--muted)}
-.frequency-index[open] summary::after{content:"−"}
-.frequency-index[open] .frequency-grid{margin-top:24px}
+.frequency-index{border-bottom:1px solid var(--rule)}
+.frequency-index summary{display:list-item;cursor:pointer;min-height:50px;padding:16px 0;font:400 13px/18px "IBM Plex Mono",monospace}
+.frequency-index summary:is(:hover,:focus-visible){color:#064cff}
+.frequency-index summary:focus-visible{outline:2px solid #064cff;outline-offset:2px}
+.frequency-index[open] .frequency-grid{padding-bottom:24px}
 .frequency-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
 .frequency-group{min-width:0}
 .frequency-group.dim{display:none}
@@ -106,9 +105,9 @@ h1{margin:0;font-size:58px;line-height:1.07;letter-spacing:-2.2px;font-weight:50
 .frequency-group button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .frequency-group button.inspected{color:var(--accent);font-weight:600}
 .frequency-group .count{font:10px/16px "PT Mono","Courier New",monospace;color:var(--muted);flex:none}
-.legend{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;padding-top:20px}
-.legend p{margin:0;font-size:13px;line-height:18px;color:var(--muted)}
-.legend strong{color:var(--ink);font-weight:500}
+
+
+
 .footer{display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--rule);margin-top:48px;padding-top:13px;font:11px/14px "PT Mono","Courier New",monospace;color:var(--muted)}
 @media(max-width:900px){
   .page{padding:24px 18px 36px}
@@ -126,7 +125,7 @@ h1{margin:0;font-size:58px;line-height:1.07;letter-spacing:-2.2px;font-weight:50
   .selection-card{grid-template-columns:1fr 2fr;gap:18px}
   .selection-card button{grid-column:1/-1;justify-self:start}
   .frequency-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .legend{grid-template-columns:1fr}
+
 }
 @media(max-width:520px){
   .page{padding:20px 16px 30px}
@@ -237,20 +236,33 @@ body.artakt-language-detail .research-method{margin-top:0}
     }
   ]
 }
-</script><link rel="stylesheet" href="/assets/art-is-you/map-opening.css?v=7"><link rel="stylesheet" href="/assets/art-is-you/references.css"><link rel="stylesheet" href="/assets/art-is-you/maps-layout.css?v=5"><link rel="stylesheet" href="/assets/art-is-you/map-editorial.css?v=2"><link rel="stylesheet" href="/assets/art-is-you/map-notes.css?v=2"></head>
+</script><link rel="stylesheet" href="/assets/art-is-you/map-opening.css?v=7"><link rel="stylesheet" href="/assets/art-is-you/references.css"><link rel="stylesheet" href="/assets/art-is-you/maps-layout.css?v=5"><link rel="stylesheet" href="/assets/art-is-you/map-editorial.css?v=2"><link rel="stylesheet" href="/assets/art-is-you/map-notes.css?v=3"><link rel="stylesheet" href="/assets/art-is-you/nav7.css?v=3"><script defer src="/assets/art-is-you/nav7.js?v=15"></script><link rel="stylesheet" href="/assets/art-is-you/inspect8.css"><link rel="stylesheet" href="/assets/art-is-you/bottom8.css?v=4"><link rel="stylesheet" href="/assets/art-is-you/tools9.css?v=map-nav-3"><script defer src="/assets/art-is-you/tools9.js?v=map-nav-3"></script><link rel="stylesheet" href="/assets/art-is-you/cards10.css?v=21"><script defer src="/assets/art-is-you/cards10.js?v=23"></script><link rel="stylesheet" href="/assets/art-is-you/study-card.css?v=4"><style>
+@layer mapEditorial {
+ #map-opening .mo-count{font-family:"IBM Plex Mono",monospace!important}
+ #graph02 .frequency-index > summary{font-family:"IBM Plex Mono",monospace!important}
+ @media(min-width:1000px){
+  html body main.page#graph02.unified9 .stage10 > #selection-card.study-card.map-inspector:not([hidden]){
+   align-self:stretch!important;
+   height:100%!important;
+   max-height:100%!important;
+  }
+ }
+}
+</style></head>
 <body class="reverse-prompt-detail artakt-language-detail">
 <nav data-ay-static aria-label="Навигация по сайту"><a href="/">ART.IS.YOU</a> · <a href="/research/">Исследования</a> · <a href="/projects/">Проекты</a> · <a href="/lectures/">Лекции</a> · <a href="/publications/">Публикации</a> · <a href="/about/">Юлия Чернышева</a></nav><art-is-you-header></art-is-you-header><section id="map-opening" aria-labelledby="research-detail-title">
-<div class="mo-bar"><div class="mo-path"><a href="/research/">Исследования</a>　/　<a href="/research/#models/artakt">Карты</a>　/　03 из 03</div><details class="mo-switch"><summary>Все 3 карты</summary><div role="navigation" aria-label="Карты исследований"><a href="/research/russian-intellect/#ri-map">01　Русский интеллект</a><a href="/research/russian-resurrection-dataset/#graph">02　Русский датасет воскрешения</a><a aria-current="page" href="#art-map">03　АртАкт. Слова</a></div></details></div>
+<div class="mo-bar"><div class="mo-path"><a href="/research/">Исследования</a>　/　<a href="/research/#models/artakt">Карты</a>　/　03 из 03</div><div class="map-cycle"><a class="cycle-step" aria-label="Предыдущая карта. Русский датасет воскрешения" href="/research/russian-resurrection-dataset/#map-entry">←</a><details class="mo-switch"><summary style="font:400 13px/18px &quot;IBM Plex Mono&quot;,monospace!important">Все 3 карты</summary><div role="navigation" aria-label="Карты исследований"><a style="font:400 13px/18px &quot;IBM Plex Mono&quot;,monospace!important" href="/research/russian-intellect/#map-entry" title="Русский интеллект" aria-label="Русский интеллект">01　Интеллект</a><a style="font:400 13px/18px &quot;IBM Plex Mono&quot;,monospace!important" href="/research/russian-resurrection-dataset/#map-entry" title="Русский датасет воскрешения" aria-label="Русский датасет воскрешения">02　Датасет</a><a style="font:400 13px/18px &quot;IBM Plex Mono&quot;,monospace!important" aria-current="page" href="#map-entry" title="АртАкт. Слова" aria-label="АртАкт. Слова">03　АртАкт</a></div></details><a class="cycle-step" aria-label="Следующая карта. Русский интеллект" href="/research/russian-intellect/#map-entry">→</a></div></div>
 <h1 id="research-detail-title" style="font:400 clamp(32px,calc(16px + 5.5vw),64px)/.98 &quot;IBM Plex Sans&quot;,Arial,sans-serif!important;letter-spacing:-.045em!important">АртАкт. Слова</h1>
-<p class="mo-sub">Как современные художники говорят о любви, ненависти, жизни, смерти и мечте.</p>
+<p class="mo-sub">Любовь, ненависть, жизнь, смерть и мечта в ответах художников.</p>
 <div class="mo-credit"><a rel="author" href="/about/">Юлия Чернышева</a><span>Исследование продолжается</span></div>
-<div class="mo-label">Вопрос исследования</div><p class="mo-question" style="font:400 clamp(24px,2.4vw,32px)/1.125 &quot;IBM Plex Sans&quot;,sans-serif!important;letter-spacing:-.01em!important;max-width:1000px!important">Какими словами описывают вечное?</p>
-<div class="mo-findings"><div><h2 style="font:400 13px/18px &quot;IBM Plex Mono&quot;,monospace!important;letter-spacing:0!important;margin:0 0 8px!important">Гипотеза</h2><p>Художники используют одни и те же слова для разных понятий. Смысл слова может зависеть от темы ответа.</p></div><div><h2 style="font:400 13px/18px &quot;IBM Plex Mono&quot;,monospace!important;letter-spacing:0!important;margin:0 0 8px!important">Результат</h2><p>Слово «мир» встречается во всех пяти тематических группах. В ранней выборке 24 художника употребили его 28 раз.</p></div></div>
+<div class="mo-label">Вопрос исследования</div><p class="mo-question" style="font:400 clamp(24px,2.4vw,32px)/1.125 &quot;IBM Plex Sans&quot;,sans-serif!important;letter-spacing:-.01em!important;max-width:1000px!important">Какими словами современные художники описывают вечное?</p>
+<div class="mo-findings"><div><h2 style="font:400 13px/18px &quot;IBM Plex Mono&quot;,monospace!important;letter-spacing:0!important;margin:0 0 8px!important">Гипотеза</h2><p>Художники используют одни и те же слова для разных понятий. Смысл слова может зависеть от темы ответа.</p></div><div><h2 style="font:400 13px/18px &quot;IBM Plex Mono&quot;,monospace!important;letter-spacing:0!important;margin:0 0 8px!important">Результат</h2><p>В ранней выборке 24 художника употребили слово «мир» 28 раз. Оно встречается в ответах на все пять вопросов. Чтобы понять смысл слова в каждом ответе, нужен контекст.</p></div></div>
 <div class="mo-count">5 понятий · 77 художников · 385 ответов · ранняя выборка</div>
 
 </section>
 
 <main class="page" id="graph02">
+<h2 class="map-entry" id="map-entry" tabindex="-1">АртАкт. Слова</h2>
   
   <div class="atlas-heading" id="atlas"><p class="micro">АТЛАС / ПЯТЬ ПОНЯТИЙ</p><h2>Слова и их связи</h2><p>Выберите понятие или слово, чтобы рассмотреть карту ближе.</p></div>
   <nav class="controls" aria-label="Фокус по понятию">
@@ -270,30 +282,39 @@ body.artakt-language-detail .research-method{margin-top:0}
     <div class="map-position" aria-hidden="true"><span>Положение на карте</span><div class="track"><div class="thumb" id="map-thumb"></div></div><span id="map-percent">50%</span></div>
   </section>
 
-  <section class="selection-card" id="selection-card" aria-label="Выбранное слово" aria-live="polite" hidden>
+  <section class="selection-card" id="selection-card" aria-label="Слово или понятие" aria-live="polite" hidden>
     <div><div class="micro">ВЫБРАННОЕ СЛОВО</div><h2 id="selection-title"></h2><p id="selection-summary"></p></div>
     <ul id="selection-concepts"></ul>
-    <button type="button" id="clear-selection" aria-label="Сбросить выбор слова">Сбросить выбор</button>
+    <button type="button" id="clear-selection" aria-label="Закрыть карточку">Закрыть ×</button>
   </section>
 
-  <details class="frequency-index" aria-label="Слова и частоты">
+<div class="map-after">
+<section class="map-guide" aria-labelledby="map-guide-title">
+<h2 id="map-guide-title" class="map-guide-label">Как устроена карта</h2>
+<ol>
+  <li>Выберите понятие на карте или в «Фильтрах».</li>
+  <li>Нажмите на слово. Откроется карточка.</li>
+  <li>Сравните, сколько раз это слово встречается в ответах на каждую тему.</li>
+</ol>
+</section>
+<dl class="map-notes"><div><dt>Материал</dt><dd>По данным ранней версии атласа, 77 художников дали 385 ответов. Художники говорили о любви, ненависти, жизни, смерти и мечте.</dd></div><div><dt>Метод</dt><dd>Для каждого слова указано число употреблений. Отдельно указано, сколько художников употребили это слово.</dd></div></dl>
+<details class="ay-bib" id="map-references"><summary style="font:400 13px/18px &quot;IBM Plex Mono&quot;,monospace!important">Источники</summary><ol><li>АртАкт — художественный корпус и публичные проекты. — URL: <a href="https://artisyou.ru/projects/artact/" target="_blank" rel="noopener noreferrer">https://artisyou.ru/projects/artact/</a> (дата обращения: 30.12.2026).</li></ol></details>
+<details id="limits" class="map-limits"><summary>Ограничения</summary><p>Частота слова не показывает, какой смысл в него вложил художник. Точный состав выборки и правила обработки слов ещё требуют проверки. Пока воспроизвести подсчёт по описанию нельзя.</p></details>
+<details class="frequency-index" aria-label="Слова и частоты">
     <summary>Слова и частоты</summary>
     <div class="frequency-grid" id="frequency-grid"></div>
   </details>
-
-  <section class="legend"><p>Слова соединяются с теми понятиями, рядом с которыми они появляются. Чем чаще звучит слово, тем больше его круг.</p><p>Выберите слово, чтобы увидеть его связи.</p></section>
-
-<div class="map-after"><details class="ay-bib" id="map-references"><summary style="font:400 13px/18px &quot;IBM Plex Mono&quot;,monospace!important">Источники</summary><ol><li>АртАкт — художественный корпус и публичные проекты. — URL: <a href="https://artisyou.ru/projects/artact/" target="_blank" rel="noopener noreferrer">https://artisyou.ru/projects/artact/</a> (дата обращения: 30.12.2026).</li></ol></details><dl class="map-notes"><div><dt>Материал</dt><dd>По данным ранней версии атласа, 77 художников дали 385 ответов. Художники говорили о любви, ненависти, жизни, смерти и мечте.</dd></div><div><dt>Метод</dt><dd>Для каждого слова указано число употреблений. Отдельно указано, сколько художников употребили это слово.</dd></div></dl><details id="limits" class="map-limits"><summary>Ограничения</summary><p>Частота слова не показывает, какой смысл в него вложил художник. Точный состав выборки и правила обработки слов ещё требуют проверки. Пока воспроизвести подсчёт по описанию нельзя.</p></details></div><details class="map-toc" id="chapters"><summary style="font:400 13px/18px &quot;IBM Plex Mono&quot;,monospace!important">Содержание исследования</summary><nav aria-label="Содержание исследования"><a href="#art-map">Карта ↑</a><a href="#sample">Выборка</a><a href="#art-method">Метод</a><a href="#art-guide">Как читать атлас</a></nav><section class="research-method" id="method" aria-labelledby="method-title">
+</div><details class="map-toc" id="chapters" style="margin-bottom:0!important"><summary style="font:400 13px/18px &quot;IBM Plex Mono&quot;,monospace!important">Содержание исследования</summary><nav aria-label="Содержание исследования"><a href="#art-map">Карта ↑</a><a href="#sample">Выборка</a><a href="#art-method">Метод</a><a href="#art-guide">Обозначения на карте</a></nav><section class="research-method" id="method" aria-labelledby="method-title">
     <p class="micro">ОБ ИССЛЕДОВАНИИ</p><h2 id="method-title" style="font:400 clamp(24px,2.25vw,32px)/1.12 &quot;IBM Plex Sans&quot;,sans-serif!important;letter-spacing:-.025em!important;text-transform:none!important">Концепция</h2>
     <div class="method-grid" id="sample"><h3>Выборка</h3><div><p>«АртАкт» приглашает художников говорить и создавать работы о пяти понятиях: любви, ненависти, жизни, смерти и мечте. Атлас обращается к текстовой части проекта — ответам, в которых художники описывают эти темы своими словами.</p><p>Ранняя версия исследования обозначена как выборка из 385 ответов 77 художников. Это отдельный срез, а не весь корпус «АртАкта», который продолжает расти. Точный состав ранней выборки сейчас уточняется.</p></div></div>
     <div class="method-grid" id="art-method"><h3>Метод</h3><div><p>За отправную точку взят сохранённый частотный граф ранней версии исследования. В нём слова сопоставлены с пятью понятиями, а для каждого слова указаны общее число употреблений и число художников, в ответах которых оно встретилось. Это разные показатели: один художник мог повторить слово несколько раз.</p><p>Атлас показывает, в ответах на какие вопросы встречается слово и как распределяются его употребления. Одно и то же слово может соединять несколько понятий. Это представление ранее подготовленных данных, а не новый подсчёт полного корпуса.</p></div></div>
-    <div class="method-grid" id="art-guide"><h3>Как читать атлас</h3><div><p>Площадь круга показывает общее число употреблений слова. Линия соединяет слово с понятием. Чем толще линия, тем чаще слово встречается в ответах на эту тему. Цвет круга обозначает понятие. Серый круг означает, что слово встречается в нескольких темах. Нажмите на слово, чтобы увидеть числа.</p></div></div>
+    <div class="method-grid" id="art-guide"><h3>Обозначения на карте</h3><div><p>Площадь круга показывает общее число употреблений слова. Линия соединяет слово с понятием. Чем толще линия, тем чаще слово встречается в ответах на эту тему. Цвет круга обозначает понятие. Серый круг означает, что слово встречается в нескольких темах.</p></div></div>
     
   </section>
-  </details><section class="related" aria-label="Связанные материалы"><p class="micro">КОРПУС / ПРОДОЛЖЕНИЕ ИССЛЕДОВАНИЯ</p><div><a href="https://artisyou.ru/projects/artact/">АртАкт <span>Художественный корпус и публичные проекты ↗</span></a><a href="https://artisyou.ru/research/reverse-prompt/">Обратный промпт <span>Как машинное описание меняет образ ↗</span></a></div></section>
+  <section class="related" aria-label="Связанные материалы"><p class="micro">КОРПУС / ПРОДОЛЖЕНИЕ ИССЛЕДОВАНИЯ</p><div><a href="https://artisyou.ru/projects/artact/">АртАкт <span>Художественный корпус и публичные проекты ↗</span></a><a href="https://artisyou.ru/research/reverse-prompt/">Обратный промпт <span>Как машинное описание меняет образ ↗</span></a></div></section>
 
-</main>
-<link rel="stylesheet" href="/assets/art-is-you/series.css?v=1"><nav id="ay-series" aria-label="Навигация по материалам раздела"><a class="ay-s-prev" href="/research/russian-resurrection-dataset/"><small>← Назад</small>Русский датасет воскрешения</a><a class="ay-s-index" href="/research/#models/artakt">Все карты<small>03 / 03</small></a><a class="ay-s-next" href="/research/russian-intellect/"><small>Далее →</small>Русский интеллект</a></nav><footer class="ay-site-footer"><div class="ay-site-footer__bar"><span>ART.IS.YOU / INDEPENDENT PLATFORM</span><span>ART / AI / MEMORY / AUTHORSHIP</span></div><div class="ay-site-footer__grid"></div><div class="ay-site-footer__bottom"></div></footer>
+</details></main>
+<link rel="stylesheet" href="/assets/art-is-you/series.css?v=1"><nav id="ay-series" class="map-bottom" aria-label="Переходы между картами"><a class="ay-s-prev" href="/research/russian-resurrection-dataset/#map-entry" aria-label="Предыдущая карта. Русский датасет воскрешения" title="Русский датасет воскрешения">← Назад</a><a class="ay-s-index" href="/research/#models/artakt" aria-label="Все карты. Текущая карта 03 из 03">Все карты</a><a class="ay-s-next" href="/research/russian-intellect/#map-entry" aria-label="Следующая карта. Русский интеллект" title="Русский интеллект">Далее →</a></nav><footer class="ay-site-footer"><div class="ay-site-footer__bar"><span>ART.IS.YOU / INDEPENDENT PLATFORM</span><span>ART / AI / MEMORY / AUTHORSHIP</span></div><div class="ay-site-footer__grid"></div><div class="ay-site-footer__bottom"></div></footer>
 
 <script>
 (async () => {
@@ -475,6 +496,13 @@ body.artakt-language-detail .research-method{margin-top:0}
   const cardTitle=root.querySelector('#selection-title');
   const cardSummary=root.querySelector('#selection-summary');
   const cardConcepts=root.querySelector('#selection-concepts');
+  function frequencyRow(label,count){
+    const row=document.createElement('li');
+    const frequency=document.createElement('strong');
+    frequency.textContent=`${count}×`;
+    row.append(label,frequency);
+    return row;
+  }
   const mapThumb=root.querySelector('#map-thumb');
   const mapPercent=root.querySelector('#map-percent');
   let selectedWord=null,hoveredWord=null,currentFilter='ALL';
@@ -497,27 +525,24 @@ body.artakt-language-detail .research-method{margin-top:0}
     card.hidden=!selectedWord;
     if(!selectedWord)return;
     const word=words.find(w=>w.word===selectedWord);
+    card.querySelector('.micro').textContent='Выбранное слово';
     cardTitle.textContent=word.word;
     cardSummary.textContent=`${uses(word.total)} в ранней версии атласа · ${artists(word.artists)}`;
     cardConcepts.replaceChildren();
-    edges.filter(e=>e.word===word.word).forEach(e=>{
-      const item=document.createElement('li');
+    for(const edge of edges.filter(e=>e.word===word.word)){
       const label=document.createElement('span');
-      const count=document.createElement('strong');
-      label.textContent=cmap[e.concept].ru;
-      count.textContent=`${e.count}×`;
-      item.append(label,count);
-      cardConcepts.appendChild(item);
-    });
+      label.textContent=cmap[edge.concept].ru;
+      cardConcepts.append(frequencyRow(label,edge.count));
+    }
   }
   function clearSelection(){selectedWord=null;hoveredWord=null;paintInspection();renderSelection()}
   function selectWord(word){
     // A word may connect several concepts: show its complete route on selection.
-    if(currentFilter!=='ALL')setFilter('ALL');
-    selectedWord=selectedWord===word?null:word;
+    if(currentFilter!=='ALL'&&!words.find(w=>w.word===word).concepts.includes(currentFilter))setFilter('ALL');
+    selectedWord=word;
     hoveredWord=null;
     paintInspection();renderSelection();
-    if(selectedWord)revealWord(selectedWord);
+    if(selectedWord){revealWord(selectedWord);window.mapInspect?.()}
   }
   frequencyButtons.forEach(b=>{
     b.addEventListener('mouseenter',()=>{hoveredWord=b.dataset.word;paintInspection()});
@@ -591,6 +616,20 @@ body.artakt-language-detail .research-method{margin-top:0}
     graphScroll.scrollLeft=Math.max(0,p.x*scale-graphScroll.clientWidth/2);
     updateMapPosition();
   }
+  function inspectConcept(v){
+    setFilter(v);
+    const list=edges.filter(e=>e.concept===v).sort((a,b)=>b.count-a.count);
+    card.querySelector('.micro').textContent='Понятие';
+    cardTitle.textContent=cmap[v].ru;
+    cardSummary.textContent='Слова в ранней версии атласа';
+    cardConcepts.replaceChildren();
+    for(const edge of list){
+      const b=document.createElement('button');
+      b.textContent=edge.word;b.onclick=()=>selectWord(edge.word);
+      cardConcepts.append(frequencyRow(b,edge.count));
+    }
+    card.hidden=false;window.mapInspect?.()
+  }
   function setFilter(v){
     currentFilter=v;
     clearSelection();
@@ -630,9 +669,9 @@ body.artakt-language-detail .research-method{margin-top:0}
   updateMapPosition();
   buttons.forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.filter)));
   conceptGroups.forEach(g=>{
-    g.addEventListener('click',()=>setFilter(g.dataset.concept));
+    g.addEventListener('click',()=>inspectConcept(g.dataset.concept));
     g.addEventListener('keydown',e=>{
-      if(e.key==='Enter'||e.key===' '){e.preventDefault();setFilter(g.dataset.concept)}
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();inspectConcept(g.dataset.concept)}
       if(e.key==='Escape')setFilter('ALL');
     });
   });
