@@ -131,12 +131,18 @@ function align(el){
 }
 const bar=document.querySelector('.ay-menu-header');
 function measure(){document.documentElement.style.setProperty('--bar',bar.offsetHeight+'px')}
-measure();new ResizeObserver(measure).observe(bar);
+if(bar){
+ measure();
+ if(window.ResizeObserver)new ResizeObserver(measure).observe(bar);
+}
+const filters=window.ART_IS_YOU_FILTERS || [
+ ['radar','Радар'],['methods','Методы'],['models','Карты'],['studies','Эксперименты'],['','Все']
+].map(([key,menuLabel])=>({key,menuLabel,href:'/research/'+(key?'#'+key:'')}));
 function draw(){
  const focus=cats.contains(document.activeElement);
  const hash=location.hash.slice(1),key=hash==='future-radar'?'radar':Object.hasOwn(groups,hash)?hash:'',keys=groups[key]||['radar','methods','models','studies'].flatMap(k=>groups[k]);
  document.querySelector('#territories-title').textContent='Материалов — '+keys.length;
- cats.innerHTML=window.ART_IS_YOU_FILTERS.map(f=>`<a href="${f.href}" ${key===f.key?'aria-current="page"':''}>${f.menuLabel} <small>${groups[f.key]?.length||catalog.size}</small></a>`).join('');
+ cats.innerHTML=filters.map(f=>`<a href="${f.href}" ${key===f.key?'aria-current="page"':''}>${f.menuLabel} <small>${groups[f.key]?.length||catalog.size}</small></a>`).join('');
  document.querySelectorAll('.ay-menu-panel--research a').forEach(a=>{if(a.hash===(key?'#'+key:''))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  titles.classList.toggle("filtered",Boolean(key));titles.innerHTML=keys.map((k,i)=>`<button type="button" class="entry" data-key="${k}" aria-controls="plate"><small>${String(i+1).padStart(2,'0')}</small><div><span>${catalog.get(k).title}</span>${key?'':'<em>'+(groups.studies.includes(k)?'Эксперименты':groups.models.includes(k)?'Карты':k==='future-methods'?'Методы':'Радар')+'</em>'}</div></button>`).join('');
  rows=[...titles.children];current=-1;
