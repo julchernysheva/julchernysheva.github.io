@@ -339,8 +339,8 @@
       });
       this.addEventListener('keydown', event => {
         if (event.key === 'Tab' && header.classList.contains('is-mobile-open')) {
-          const focusable = [...new Set([mobileToggle, ...header.querySelectorAll('a[href],button:not([disabled])')])]
-            .filter(node => node.offsetParent !== null);
+          const focusable = [...header.querySelectorAll('a[href],button:not([disabled])')]
+            .filter(node => node.tabIndex >= 0 && node.getClientRects().length && getComputedStyle(node).visibility === 'visible');
           const first = focusable[0], last = focusable.at(-1);
           if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
           else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
@@ -355,6 +355,53 @@
       });
       document.addEventListener('click', event => { if (!this.contains(event.target)) closeAll(); });
       desktopMedia.addEventListener('change', closeAll);
+      // Skip repeated navigation without changing the route or hash.
+      const installSkip = () => {
+        if (!this.isConnected || location.pathname.startsWith('/bogobot/') ||
+            document.querySelector('a.skip[href],a.skip-link[href],a.ay-skip6')) return;
+        const findTarget = () => ['main','[role="main"]','h1'].flatMap(sel => [...document.querySelectorAll(sel)])
+          .find(el => !el.contains(this) && !this.contains(el) &&
+            (this.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+            el.getClientRects().length && !el.closest('[hidden],[inert]'));
+        let target = findTarget();
+        if (!target) return;
+        if (!target.id) target.id = 'ay-reading-start';
+        const skip = document.createElement('a');
+        skip.href = '#' + target.id;
+        skip.className = 'ay-skip6';
+        skip.textContent = document.documentElement.lang === 'en' ? 'Skip to content' : 'К содержанию';
+        const refreshTarget = () => {
+          if (target.isConnected && target.getClientRects().length) return;
+          const current = findTarget();
+          if (!current) return;
+          target = current;
+          if (!target.id) target.id = 'ay-reading-start';
+          skip.href = '#' + target.id;
+        };
+        skip.addEventListener('focus', refreshTarget);
+        window.addEventListener('load', refreshTarget, {once:true});
+        skip.addEventListener('click', event => {
+          refreshTarget();
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          closeAll();
+          if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+          target.focus({preventScroll:true});
+          target.scrollIntoView({block:'nearest',behavior:'instant'});
+        });
+        const rules = document.createElement('style');
+        rules.textContent = `
+          html body a.ay-skip6{position:fixed!important;top:10px!important;left:12px!important;z-index:2147483647!important;transform:translateY(calc(-100% - 24px))!important;transition:none!important;background:#064cff!important;color:white!important;padding:12px 16px!important;font:500 16px/20px "IBM Plex Sans",sans-serif!important;text-decoration:underline!important}
+          html body a.ay-skip6:focus{transform:none!important;outline:2px solid #fff!important;box-shadow:0 0 0 4px #064cff!important}
+          html body :is(main,article,section,[role=main]) :is(a[href],button,input,textarea,select,summary,[tabindex="0"]):focus-visible{outline:2px solid #064cff!important;outline-offset:2px!important;box-shadow:0 0 0 2px #fff!important}
+          @media(forced-colors:active){html body a.ay-skip6:focus,html body :focus-visible{outline:2px solid Highlight!important}}
+        `;
+        document.head.append(rules);
+        document.body.prepend(skip);
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',installSkip,{once:true});
+      else installSkip();
+
     }
   }
 

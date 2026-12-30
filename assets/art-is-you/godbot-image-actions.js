@@ -53,6 +53,12 @@
         if(!overlay){overlay=document.createElement('span');overlay.className='gb-image-overlay';img.before(overlay);overlay.append(img);}
         if(action.parentElement!==overlay)overlay.append(action);
       }
+      if (/^\/projects\/godbot\/(?:index\.html)?$/.test(location.pathname)) {
+        const name = img.alt.trim() || holder.querySelector('figcaption')?.textContent.trim();
+        const label = name ? 'Открыть изображение — ' + name : 'Открыть изображение';
+        if (action.title !== label) action.title = label;
+        if (action.getAttribute('aria-label') !== label) action.setAttribute('aria-label', label);
+      }
       img.classList.add('gb-image-zoomable');
     });
     document.querySelectorAll('.ay-project-top a').forEach(a=>{
@@ -64,6 +70,6 @@
     });
   }
   function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
-  new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','data-src']});
+  new MutationObserver(schedule).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src','data-src','alt']});
   document.addEventListener('load',schedule,true);schedule();
 })();
