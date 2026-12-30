@@ -1,0 +1,51 @@
+@layer mapEditorial {
+html body #map-opening .map-cycle{display:flex;align-items:center;position:relative;width:238px;max-width:100%;margin-left:auto;justify-content:space-between;gap:4px}
+#map-opening .map-cycle .mo-switch{flex:1;min-width:0}
+html body #map-opening .map-cycle :is(summary,a){font:400 13px/18px "IBM Plex Mono",monospace!important;color:#2c2927!important;letter-spacing:0!important;box-sizing:border-box}
+html body #map-opening .map-cycle summary{padding:13px 0;text-align:center;min-height:44px}
+html body #map-opening .map-cycle a.cycle-step{font:400 22px/1 "IBM Plex Sans",sans-serif!important;display:grid;place-items:center;min-width:44px;min-height:44px}
+html body #map-opening .map-cycle .mo-switch>div{position:absolute;top:calc(100% + 4px);right:0;width:min(380px,100vw - 2 * var(--m5-edge));padding:8px 18px;background:#efefea;border:1px solid #827a73;box-shadow:0 12px 26px #2c29271a;z-index:101;box-sizing:border-box}
+html body #map-opening .mo-switch>div a{min-height:48px;display:flex;align-items:center;padding:8px 0;border-top:1px solid #b8b1a8}
+html body #map-opening .mo-switch>div a:first-child{border-top:0}
+html body #map-opening .map-cycle :is(a[aria-current],a:hover,summary:hover){color:#064cff!important;text-decoration:underline!important;text-underline-offset:4px}
+#map-opening .map-cycle :focus-visible{outline:2px solid #064cff;outline-offset:1px}
+html body #ay-series a{font:400 16px/22px "IBM Plex Sans",sans-serif!important;min-height:66px;align-self:stretch}
+html body #ay-series small{font:400 13px/18px "IBM Plex Mono",monospace!important;color:#695e58!important}
+html body #ay-series a:hover small{color:#064cff!important}
+@media(max-width:700px){
+html body #map-opening .map-cycle{margin:4px 0 0;width:100%;max-width:none}
+html body #map-opening .mo-bar{display:block}
+html body #map-opening .map-cycle .mo-switch>div{width:100%}
+html body #ay-series a{font-size:15px!important;line-height:20px!important;padding:10px 0;min-height:84px;justify-content:flex-start}
+html body #ay-series .ay-s-index{min-height:48px;justify-content:center}
+}
+html body :is(#corpus .detail-panel,#graph02 #selection-card:not([hidden]),#quantum-app #results:not([hidden])){position:relative;display:block;box-sizing:border-box;align-self:start;border:1px solid #8a8179!important;background:#efefea!important;color:#2c2927!important;border-radius:0!important;box-shadow:none!important;padding:24px!important;min-width:0;overflow-wrap:anywhere;scroll-margin-top:96px;text-align:left}
+html body #graph02 #selection-card[hidden],html body #quantum-app #results[hidden]{display:none!important}
+html body :is(#graph02 #selection-card,#quantum-app #results){max-width:880px;margin:24px auto!important}
+html body :is(#corpus .detail-panel,#graph02 #selection-card,#quantum-app #results) h2{font:400 28px/32px "IBM Plex Sans",sans-serif!important;letter-spacing:-.025em!important;color:#2c2927!important;margin:16px 0!important;text-transform:none!important}
+html body :is(#corpus .detail-panel,#graph02 #selection-card,#quantum-app #results) :is(.micro,h3,small,.meta){font:400 13px/18px "IBM Plex Mono",monospace!important;color:#695e58!important;letter-spacing:0!important;text-transform:uppercase}
+html body :is(#corpus .detail-panel,#graph02 #selection-card,#quantum-app #results) :is(p,li){font:400 16px/24px "IBM Plex Sans",sans-serif!important;color:#2c2927!important}
+html body :is(#quantum-app #results,#graph02 #selection-card) :is(button,a){color:#064cff!important;background:transparent!important;min-height:44px;font:400 15px/21px "IBM Plex Sans",sans-serif!important}
+html body :is(#corpus .back-graph,#graph02 #clear-selection,#quantum-app #results>button:first-of-type){position:absolute;right:16px;top:8px;display:block;padding:0 4px;min-height:44px;border:0;color:#064cff!important;font:400 13px/18px "IBM Plex Mono",monospace!important;cursor:pointer}
+html body :is(#selected-kicker,#graph02 #selection-card .micro,#quantum-app #results>small:first-child){display:block;margin:0;padding-right:98px}
+@media(max-width:700px){html body :is(#corpus .detail-panel,#graph02 #selection-card:not([hidden]),#quantum-app #results:not([hidden])){padding:20px 16px!important;margin-inline:0!important}}
+}
+html body #map-opening .map-cycle .mo-switch summary{text-align:center!important}
+html body #map-opening .map-cycle .mo-switch>div{padding-block:0!important}
+html body #map-opening .map-cycle .mo-switch>div a{min-height:48px!important}
+html body #map-opening .map-cycle a.cycle-step:hover{text-decoration:none!important;background:#e4e3de!important}
+html body #map-opening .map-cycle .mo-switch[open] summary{color:#064cff!important}
+html body #map-opening:has(.mo-switch[open]){z-index:90}
+html body #ay-series :is(.ay-s-next,.ay-s-prev){justify-content:flex-start!important}
+html body #ay-series :is(.ay-s-next,.ay-s-prev) small{display:block!important;line-height:18px!important;letter-spacing:0!important;text-transform:none!important}
+html body #corpus .detail-panel,html body #graph02 #selection-card:not([hidden]),html body #quantum-app #results:not([hidden]){padding:24px!important;border-radius:0!important;box-shadow:none!important}
+html body #corpus #selected-kicker,html body #graph02 #selection-card .micro,html body #quantum-app #results>small:first-child{box-sizing:border-box!important;min-height:24px!important;margin:0!important;padding:0 100px 0 0!important;line-height:18px!important}
+html body #quantum-app #results>button:first-of-type,html body #graph02 #clear-selection,html body #corpus .back-graph{padding:0 6px!important;right:14px!important;top:11px!important;min-height:44px!important;height:44px!important;border:0!important;letter-spacing:0!important;text-transform:none!important}
+html body #graph02 #selection-card #selection-title,html body #quantum-app #results h2,html body #corpus #selected-title{margin:12px 0 16px!important;text-transform:none!important}
+html body #quantum-app #results>button:not(:first-of-type){width:100%;text-align:left;border-top:1px solid #b8b1a8;padding:14px 0!important}
+html body #quantum-app #results button small{display:block;white-space:normal;margin-top:8px}
+html body #quantum-app #results button:focus-visible,html body #graph02 #selection-card button:focus-visible{outline:2px solid #064cff;outline-offset:1px}
+html body #quantum-app #results button:focus:not(:focus-visible),html body #corpus #selected-title:focus:not(:focus-visible){outline:none!important}
+@media(max-width:700px){html body #corpus .detail-panel,html body #graph02 #selection-card:not([hidden]),html body #quantum-app #results:not([hidden]){padding:20px 16px!important}html body #quantum-app #results>button:first-of-type,html body #graph02 #clear-selection,html body #corpus .back-graph{top:7px!important;right:10px!important}}
+html body #graph02 #selection-card #clear-selection{margin:0!important;transform:none!important;align-self:start!important}
+html body #map-opening .map-cycle a.cycle-step:focus-visible{outline:2px solid #064cff;outline-offset:0}

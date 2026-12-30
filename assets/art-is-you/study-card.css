@@ -1,0 +1,166 @@
+@layer mapEditorial {
+  html body :is(#corpus,#graph02).unified9 .stage10 > :is(#selection-card,.detail-panel).study-card.map-inspector:not([hidden]) {
+    --card-padding: 16px;
+    --card-rule: #b8b1a8;
+    --card-label: #695e58;
+    --card-font: "IBM Plex Sans", sans-serif;
+    --card-mono: "IBM Plex Mono", monospace;
+    --card-title-size: 26px;
+    --card-title-line: 30px;
+    padding: 0 var(--card-padding) 12px !important;
+    scrollbar-width: thin;
+    scrollbar-color: #8a8179 transparent;
+
+    & .popup-bar {
+      align-items: center;
+      padding: 4px 10px 0 var(--card-padding) !important;
+      margin-inline: calc(-1 * var(--card-padding)) !important;
+      box-shadow: 0 1px var(--card-rule);
+    }
+
+    & .popup-label {
+      padding: 0 !important;
+      font: 400 12px/16px var(--card-mono) !important;
+      color: var(--card-label) !important;
+      overflow-wrap: anywhere !important;
+    }
+
+    & button.popup-close {
+      min-width: 88px !important;
+      min-height: 44px !important;
+      font: 400 13px/18px var(--card-mono) !important;
+    }
+
+    & .popup-head {
+      margin: 0 calc(-1 * var(--card-padding)) !important;
+      padding: 12px var(--card-padding) !important;
+      border-bottom: 1px solid var(--card-rule) !important;
+    }
+
+    & .popup-head :is(#selected-title,#selection-title) {
+      margin: 0 !important;
+      overflow-wrap: anywhere;
+    }
+
+    & .popup-head p {
+      margin-top: 6px !important;
+      font: 400 15px/21px var(--card-font) !important;
+    }
+
+    &.detail-panel > .detail {
+      padding: 12px 0 !important;
+      margin: 0 !important;
+      border: 0 !important;
+      border-bottom: 1px solid var(--card-rule) !important;
+    }
+
+    &.detail-panel > .detail h3 {
+      font: 400 12px/16px var(--card-mono) !important;
+      margin: 0 0 4px !important;
+    }
+
+    &.detail-panel .case-reading {
+      padding-block: 12px 4px;
+    }
+
+    &.detail-panel .case-reading h3 {
+      font: 400 12px/16px var(--card-mono) !important;
+      margin: 0 0 4px !important;
+    }
+
+    &.detail-panel .case-reading p {
+      font: 400 15px/21px var(--card-font) !important;
+      margin: 0 0 8px !important;
+    }
+
+    &.detail-panel .case-reading a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    &.detail-panel > .detail p {
+      font: 400 15px/21px var(--card-font) !important;
+      margin: 0 !important;
+    }
+
+    &.detail-panel .featured-example-link {
+      display: block;
+      min-height: 44px;
+      padding: 4px 0 !important;
+      color: #064cff !important;
+      font: 500 15px/20px var(--card-font) !important;
+      text-align: left;
+    }
+
+    &.detail-panel > details > summary {
+      display: list-item;
+      box-sizing: border-box;
+      min-height: 44px;
+      padding-block: 11px !important;
+      border-top: 0 !important;
+      border-bottom: 1px solid var(--card-rule);
+    }
+
+    & #selection-concepts li {
+      min-height: 44px;
+      gap: 12px;
+      font: 400 15px/21px var(--card-font) !important;
+    }
+
+    & :is(button, summary, a):focus-visible {
+      outline: 2px solid #064cff !important;
+      outline-offset: -2px;
+    }
+
+    @media (max-width: 599px) {
+      --card-padding: 12px;
+      --card-title-size: 23px;
+      --card-title-line: 27px;
+    }
+  }
+}
+
+@layer mapEditorial {
+  @media (min-width: 1000px) {
+    html body main.rr-shell #corpus.unified9.expanded9 {
+      display: flex !important;
+      flex-direction: column;
+      overflow: hidden !important;
+    }
+
+    html body main.rr-shell #corpus.unified9.expanded9 > :is(#map-tools, #map-search9, .map-filter9) {
+      flex: none;
+    }
+
+    html body main.rr-shell #corpus.unified9.expanded9 > .layout,
+    html body main.rr-shell #corpus.unified9.expanded9 > .layout > div:first-child {
+      display: flex !important;
+      flex: 1 1 0;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    html body main.rr-shell #corpus.unified9.expanded9 .stage10 {
+      flex: 1 1 0;
+      width: 100% !important;
+      height: auto !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+    }
+
+    html body main.rr-shell #corpus.unified9.expanded9 .stage10 #graph:not([style*="width"]) {
+      max-width: none !important;
+    }
+
+    html body main.rr-shell #corpus.unified9.expanded9 .stage10 > :is(#selection-card, #corpus .detail-panel).study-card.map-inspector:not([hidden]) {
+      height: 100% !important;
+      max-height: 100% !important;
+    }
+
+    html body main.rr-shell #corpus.unified9.expanded9 #dataset-list {
+      flex: none;
+      padding-inline: var(--m5-edge, 20px);
+    }
+  }
+}

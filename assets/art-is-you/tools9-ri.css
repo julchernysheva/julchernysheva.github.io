@@ -1,0 +1,8 @@
+html[data-mode9] body #app #mapZoomControls,html[data-mode9] body #app .top .primary #standaloneExitBtn,html:not([data-mode9=filter]) body #app .top .primary .nav,html:not([data-mode9=search]) body #app .top .primary #entitySearch,html[data-mode9=""] body #app .top .primary{display:none!important}
+html[data-mode9] body #app .top .primary{height:auto!important;min-height:0!important;margin:0!important;padding:5px 20px!important;overflow:visible!important}
+html[data-mode9=filter] body #app .primary .nav{display:flex!important;flex-wrap:wrap!important;gap:4px 12px!important;overflow:visible!important;height:auto!important}
+html[data-mode9=filter] body #app .primary .nav :is(button,summary){font:400 15px/20px "IBM Plex Sans",sans-serif!important;letter-spacing:0!important;text-transform:none!important;min-height:44px!important;padding:0 10px!important;display:inline-flex!important;align-items:center!important;box-sizing:border-box!important;background:none!important;color:#2c2927!important}
+html[data-mode9=filter] body #app .primary .nav button:is(.active,:hover){color:#064cff!important;box-shadow:inset 0 -2px #064cff!important}
+html[data-mode9=search] body #app .primary #entitySearch{display:block!important;width:min(100%,520px)!important}
+html[data-mode9=search] body #app .primary .search-field{display:flex!important;min-height:44px!important;border:1px solid #81766d!important}
+html[data-mode9=search] body #app .primary input{font:400 16px/22px "IBM Plex Sans",sans-serif!important;text-transform:none!important}

@@ -1,0 +1,55 @@
+@layer mapEditorial {
+html body #map-tools,html body #map-search9,html body .unified9 .map-filter9,html body #quantum-app.unified9 .shell>nav.map-filter9{box-sizing:border-box!important;display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:4px 12px!important;background:#efefea!important;color:#2c2927!important;border:0!important;border-bottom:1px solid #b8b1a8!important;padding:5px 0!important;margin:0!important;min-height:56px!important;max-width:none!important;width:auto!important;position:relative!important;top:auto!important;overflow:visible!important}
+html body #map-tools{flex-wrap:nowrap!important;gap:2px!important;min-width:0!important}
+html body #map-tools .space{flex:1}
+html body #map-tools button,html body #map-search9 button,html body .unified9 .map-filter9 button,html body #quantum-app.unified9 .shell>nav.map-filter9 button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;box-sizing:border-box!important;min-width:44px!important;height:auto!important;min-height:44px!important;margin:0!important;padding:0 10px!important;cursor:pointer!important;font:400 15px/20px "IBM Plex Sans",sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#2c2927!important;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-decoration:none!important}
+html body #map-tools button svg{display:block!important;position:static!important;height:20px!important;width:20px!important;flex:none!important;color:inherit!important}
+html body #map-tools button[data-tool=expand]{margin-left:8px!important;border-left:1px solid #b8b1a8!important}
+html body .unified9 :is(#map-tools,#map-search9,.map-filter9) button:is([aria-expanded=true],[aria-pressed=true],.active,.filtered,:hover),html body #quantum-app.unified9 .shell>nav.map-filter9 button:is(.active,[aria-pressed=true],:hover){color:#064cff!important;box-shadow:inset 0 -2px #064cff!important}
+html body .unified9 :is(#map-tools,#map-search9,.map-filter9) button:focus-visible{outline:2px solid #064cff!important;outline-offset:-2px!important}
+html body #map-tools button:disabled{opacity:.45!important}
+html body #map-search9[hidden],html body .unified9:not([data-mode9=filter]) .map-filter9,html body #quantum-app.unified9:not([data-mode9=filter]) .shell>nav.map-filter9,html body #quantum-app.unified9 .shell>nav.map-filter9 :is(#find,#query,#minus,#plus,#screen),html body #corpus.unified9 #tools summary,html body #graph02.unified9 .atlas-heading,html body main:has(#ri-map.unified9) .ri-object-toolbar{display:none!important}
+html body #map-search9 input{background:#efefea!important;border:1px solid #81766d!important;color:#2c2927!important;padding:8px 12px!important;font:400 16px/22px "IBM Plex Sans",sans-serif!important;flex:1;min-width:0;min-height:44px;box-sizing:border-box}
+html body #map-search9>div:not(:empty){width:100%;max-height:180px;overflow:auto;padding:6px 0}
+html body #map-search9>div:empty{display:none}
+html body #corpus.unified9 #filters{border:0!important;gap:4px 12px}
+html body #corpus.unified9 .layout{padding-top:0!important}
+html body #graph02.unified9{padding-top:0!important}
+html body #quantum-app.unified9{background:#efefea!important;margin-top:0!important;padding:0!important}
+html body #quantum-app.unified9 .shell{background:#0b0e11!important;padding-top:0!important}
+html body #quantum-app.unified9 .shell>nav.map-filter9{margin-inline:-12px!important;padding-inline:var(--m5-edge)!important}
+html body :is(#ri-map,#quantum-app).unified9>:is(#map-tools,#map-search9){margin-inline:var(--m5-edge)!important}
+html body #ri-map.unified9 .ri-application{margin-top:0!important}
+html body .unified9 .pan9{overflow:auto!important;max-height:78dvh;overscroll-behavior:contain}
+html body .unified9 .pan9 svg{margin-inline:auto}
+html.lock9,html.lock9 body{overflow:hidden!important}
+html body :is(#quantum-app,#corpus,#ri-map,#graph02).unified9.expanded9{position:fixed!important;inset:0!important;z-index:2147483600!important;width:100%!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;overflow:auto!important;background:#efefea!important}
+html body .unified9.expanded9>#map-tools{position:sticky!important;top:0!important;z-index:8!important}
+html body .expanded9 :is(.map-after,#chapters,.frequency-index,.legend,#legendArea){display:none!important}
+html body .expanded9 .ri-application,html body .expanded9 .ri-application iframe,html body #quantum-app.expanded9 .shell{height:calc(100dvh - 56px)!important;max-height:none!important}
+html body .expanded9 .pan9{max-height:calc(100dvh - 56px)}
+@media(max-width:700px){
+html body #map-tools{gap:0!important}
+html body #map-tools button{font-size:14px!important;padding:0 6px!important;gap:5px!important}
+html body #map-tools button[data-tool=expand]{margin-left:0!important}
+html body #quantum-app.unified9 .shell>nav.map-filter9{margin-inline:-6px!important}
+}
+@media(max-width:360px){html body #map-tools button:is([data-tool=filter],[data-tool=search]) svg{display:none!important}}
+}
+@layer mapEditorial {
+html body .ri-tools9.unified9>.ri-object-toolbar{display:none!important}
+html body .ri-tools9.unified9>#map-tools,html body :is(.ri-tools9,#corpus,#graph02).unified9.expanded9>#map-tools{margin-inline:var(--m5-edge)!important}
+html body main.ri-tools9.unified9.expanded9{position:fixed!important;inset:0!important;z-index:2147483600!important;width:100%!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;overflow:auto!important;background:#efefea!important}
+html body .ri-tools9.unified9.expanded9 #ri-map>:not(.ri-application){display:none!important}
+html body main.ri-tools9.unified9.expanded9 #ri-map{display:block!important}
+html body #ri-map,html body #graph,html body #art-map,html body #quantum-map{scroll-margin-top:155px!important}
+}
+@layer mapEditorial {
+html body .ri-tools9.unified9>.map-filter9{margin-inline:var(--m5-edge)!important}
+html body #quantum-app.unified9[data-mode9=search] #selection{display:none!important}
+html body #map-search9>div:not(:empty){display:flex;gap:4px 12px;flex-wrap:wrap}
+html body #map-search9 input::placeholder{color:#695e58!important;opacity:1!important}
+html body #map-search9 button{text-align:left!important}
+html body #map-search9>div button{font-size:15px!important;text-align:left!important;overflow-wrap:anywhere!important}
+}

@@ -1,0 +1,18 @@
+@import url('/assets/art-is-you/type-plex.css');
+html body #stage #drawer.open{background:#efefea!important;color:#2c2927!important;border:1px solid #8a8179!important;border-radius:0!important;box-shadow:0 12px 26px #2c29271a!important}
+html body #stage #drawer :is(.card-shell,.card-head,.card-scroll,.card-tabs){background:#efefea!important;color:#2c2927!important}
+html body #stage #drawer .selected-badge{display:none!important}
+html body #stage #drawer .card-head h2{font:400 28px/32px "IBM Plex Sans",sans-serif!important;letter-spacing:-.025em!important;color:#2c2927!important;margin:12px 0!important}
+html body #stage #drawer .eyebrow{font:400 13px/18px "IBM Plex Mono",monospace!important;color:#695e58!important}
+html body #stage #drawer .close{color:#064cff!important;background:#efefea!important;min-width:44px;min-height:44px}
+html body #stage #drawer.open .card-head{padding:20px 16px 16px!important;border-bottom:1px solid #b8b1a8!important}
+html body #stage #drawer.open .card-head .eyebrow{min-height:24px!important;line-height:18px!important;margin:0!important}
+html body #stage #drawer.open .card-head .meta{font:400 15px/21px "IBM Plex Sans",sans-serif!important;color:#2c2927!important}
+html body #stage #drawer.open .close{top:7px!important;right:10px!important;min-width:88px!important;width:auto!important;font:400 13px/18px "IBM Plex Mono",monospace!important;border:0!important;padding:0 6px!important}
+html body #stage #drawer.open .card-tabs button{font:400 12px/18px "IBM Plex Mono",monospace!important;min-height:44px}
+html body #stage #drawer.open .close{font-size:0!important}
+html body #stage #drawer.open .close::after{content:"Закрыть ×";font:400 13px/18px "IBM Plex Mono",monospace!important}
+
+/* The optional route must not displace a person's contribution when absent. */
+#drawer #route-reading:has(>p>.reading-kind):not(:has(>details)),
+#drawer #route-reading>p>.reading-kind{display:none!important}

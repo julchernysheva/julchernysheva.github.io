@@ -4,8 +4,8 @@
  const build=()=>{
   const win=frame.contentWindow,rt=win.RI_RUNTIME;
   if(!rt||document.querySelector('.ri-people'))return;
-  const section=document.createElement('section');section.className='ri-people';section.setAttribute('aria-labelledby','ri-people-title');
-  const title=document.createElement('h2');title.id='ri-people-title';title.textContent='ЛЮДИ / ХРОНОЛОГИЯ';section.append(title);
+  const section=document.createElement('details');section.className='ri-people';
+  const title=document.createElement('summary');title.id='ri-people-title';title.textContent='Люди';section.append(title);
   const note=document.createElement('p');note.className='ri-people__note';note.textContent='По году рождения. Наведите или выберите имя — соответствующий узел подсветится на карте.';section.append(note);
   const list=document.createElement('ol');
   const master=JSON.parse(win.document.getElementById('p0-master').textContent);

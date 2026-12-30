@@ -1,0 +1,18 @@
+@layer mapEditorial {
+html body #chapters.map-toc{margin-block:0!important}
+html body :is(main.rr-shell,main#graph02,#ri-map,main:has(#ri-map)){padding-bottom:0!important;margin-bottom:0!important}
+html body #ay-series.map-bottom{display:grid!important;grid-template-columns:1fr max-content 1fr!important;grid-template-rows:56px!important;align-items:center!important;gap:0!important;box-sizing:border-box!important;margin:32px var(--m5-edge)!important;padding:0!important;width:auto!important;max-width:none!important;background:#efefea!important;border-block:1px solid #b8b1a8!important}
+html body #ay-series.map-bottom a:is(.ay-s-prev,.ay-s-next,.ay-s-index){display:flex!important;grid-row:1!important;align-items:center!important;justify-content:center!important;flex-direction:row!important;box-sizing:border-box!important;min-height:44px!important;height:56px!important;margin:0!important;padding:0!important;min-width:0!important;background:none!important;border:none!important;letter-spacing:0!important;text-transform:none!important;color:#2c2927!important;white-space:nowrap!important;font:400 14px/20px "IBM Plex Sans",sans-serif!important;text-decoration:none!important}
+html body #ay-series.map-bottom .ay-s-prev{grid-column:1!important;justify-self:start}
+html body #ay-series.map-bottom .ay-s-index{grid-column:2!important;justify-self:center}
+html body #ay-series.map-bottom .ay-s-next{grid-column:3!important;justify-self:end}
+html body #ay-series.map-bottom a:is(:hover,:focus-visible){color:#064cff!important;text-decoration:underline!important;text-underline-offset:4px}
+html body #ay-series.map-bottom + footer.ay-site-footer{margin-top:0!important}
+html body .map-after #limits.map-limits summary,html body #chapters.map-toc>summary,html body .map-after details:is(#map-references,#sources)>summary{display:list-item!important;margin:0!important;padding:16px 0!important;box-sizing:border-box!important;font:400 13px/18px "IBM Plex Mono",monospace!important;min-height:50px!important;letter-spacing:0!important;text-transform:none!important}
+@media(min-width:761px){html body #ay-series.map-bottom a:is(.ay-s-prev,.ay-s-next,.ay-s-index){font-size:16px!important;line-height:22px!important}}
+}
+@layer mapEditorial {
+html body nav#ay-series.map-bottom,html body nav#ay-series.map-bottom>a{font-family:"IBM Plex Sans",sans-serif!important;font-weight:400!important;letter-spacing:0!important}
+html body footer.ay-site-footer .ay-site-footer__grid .ay-site-footer__profile h2{font:400 32px/36px "IBM Plex Sans",sans-serif!important;letter-spacing:-.025em!important;margin:0!important}
+@media(max-width:760px){html body footer.ay-site-footer .ay-site-footer__grid .ay-site-footer__profile h2{font:400 26px/30px "IBM Plex Sans",sans-serif!important}}
+}

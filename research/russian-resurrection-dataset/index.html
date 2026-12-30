@@ -168,8 +168,12 @@ body .rr-shell{padding:0 32px 32px}
 .rr-section .rr-fold{overflow-wrap:anywhere}
 .rr-section .rr-fold summary{min-height:44px}
 .rr-section .rr-fold li{break-inside:avoid;overflow-wrap:anywhere}
-#full-sources{padding-inline-start:24px;max-width:76ch}
-#full-sources li{margin-bottom:14px}
+#sources{margin:24px 0 0;scroll-margin-top:96px}
+html body main.rr-shell #sources.map-bib.ay-bib{padding:0}
+#sources>.rr-bib-body{padding-bottom:12px}
+#sources li{scroll-margin-top:96px}
+#sources .rr-bib-context{display:block;color:#544d48;font-size:.875em;margin-bottom:3px}
+#sources li:target{outline:2px solid #064cff;outline-offset:4px}
 #comparative-synthesis .rr-table{max-width:100%;overflow-x:auto}
 .rr-shell .rr-links{margin-top:16px}
 .rr-related{margin:24px 0 0}
@@ -189,17 +193,29 @@ html body main.rr-shell :is(#tools,#chapters)>summary:hover,#status-choice{color
 #chapters nav a{display:flex;align-items:center;min-height:44px;border-top:1px solid #b8b1a8;color:#2c2927;font:400 16px/24px "IBM Plex Sans",sans-serif;text-decoration:none}
 #chapters nav a:hover{color:#064cff;text-decoration:underline}
 @media(max-width:760px){html body main.rr-shell #corpus>.layout{padding-top:0}}
-</style><link rel="stylesheet" href="/assets/art-is-you/map-editorial.css?v=2"><link rel="stylesheet" href="/assets/art-is-you/map-notes.css?v=2"></head>
+@layer mapEditorial {
+ #map-opening .mo-count{font-family:"IBM Plex Mono",monospace!important}
+ #sources.ay-bib :is(li,li a){font-family:"IBM Plex Sans",sans-serif!important;color:#292724!important}
+ @media(min-width:1000px){
+  html body main.rr-shell #corpus.unified9 .stage10 > :is(#corpus .detail-panel).map-inspector:not([hidden]){
+   align-self:stretch!important;
+   height:100%!important;
+   max-height:100%!important;
+  }
+ }
+}
+</style><link rel="stylesheet" href="/assets/art-is-you/map-editorial.css?v=2"><link rel="stylesheet" href="/assets/art-is-you/map-notes.css?v=3"><link rel="stylesheet" href="/assets/art-is-you/nav7.css?v=2"><script defer src="/assets/art-is-you/nav7.js?v=15"></script><link rel="stylesheet" href="/assets/art-is-you/inspect8.css"><link rel="stylesheet" href="/assets/art-is-you/bottom8.css?v=4"><link rel="stylesheet" href="/assets/art-is-you/tools9.css?v=3"><script defer src="/assets/art-is-you/tools9.js?v=4"></script><link rel="stylesheet" href="/assets/art-is-you/cards10.css?v=18"><script defer src="/assets/art-is-you/cards10.js?v=25"></script><link rel="stylesheet" href="/assets/art-is-you/study-card.css?v=8"></head>
 <body class="ay-system-page">
 <art-is-you-header></art-is-you-header><section id="map-opening" aria-labelledby="research-detail-title">
-<div class="mo-bar"><div class="mo-path"><a href="/research/">Исследования</a>　/　<a href="/research/#models/dataset">Карты</a>　/　02 из 03</div><details class="mo-switch"><summary>Все 3 карты</summary><div role="navigation" aria-label="Карты исследований"><a href="/research/russian-intellect/#ri-map">01　Русский интеллект</a><a aria-current="page" href="#graph">02　Русский датасет воскрешения</a><a href="/research/artakt-language/#art-map">03　АртАкт. Слова</a></div></details></div>
+<div class="mo-bar"><div class="mo-path"><a href="/research/">Исследования</a>　/　<a href="/research/#models/dataset">Карты</a>　/　02 из 03</div><div class="map-cycle"><a class="cycle-step" aria-label="Предыдущая карта" href="/research/russian-intellect/#ri-map">←</a><details class="mo-switch"><summary>Все 3 карты</summary><div role="navigation" aria-label="Карты исследований"><a href="/research/russian-intellect/#ri-map" title="Русский интеллект" aria-label="Русский интеллект">01　Интеллект</a><a aria-current="page" href="#graph" title="Русский датасет воскрешения" aria-label="Русский датасет воскрешения">02　Датасет</a><a href="/research/artakt-language/#art-map" title="АртАкт. Слова" aria-label="АртАкт. Слова">03　АртАкт</a></div></details><a class="cycle-step" aria-label="Следующая карта" href="/research/artakt-language/#art-map">→</a></div></div>
 <h1 id="research-detail-title" style="font:400 clamp(32px,calc(16px + 5.5vw),64px)/.98 &quot;IBM Plex Sans&quot;,Arial,sans-serif!important;letter-spacing:-.045em!important">Русский датасет воскрешения</h1>
 <p class="mo-sub">От посмертной маски до цифровой личности</p>
 <div class="mo-credit"><a rel="author" href="/about/">Юлия Чернышева</a><span>Опубликовано в 2026 году</span></div>
-<div class="mo-label">Вопрос исследования</div><p class="mo-question" style="font:400 clamp(24px,2.4vw,32px)/1.125 &quot;IBM Plex Sans&quot;,sans-serif!important;letter-spacing:-.01em!important;max-width:1000px!important">Из каких данных можно заново собрать человека?</p>
-<div class="mo-findings"><div><h2 style="font:400 13px/18px &quot;IBM Plex Mono&quot;,monospace!important;letter-spacing:0!important;margin:0 0 8px!important">Гипотеза</h2><p>В разные эпохи люди выбирают для сохранения то, что считают основой человеческой личности.</p></div><div><h2 style="font:400 13px/18px &quot;IBM Plex Mono&quot;,monospace!important;letter-spacing:0!important;margin:0 0 8px!important">Результат</h2><p>По переписке модель может имитировать манеру общения человека. Геном хранит наследственную информацию. В семи рассмотренных подходах нет доказательств восстановления личности целиком.</p></div></div>
-<div class="mo-count">7 датасетов · 26 кейсов · 25 ссылок на источники</div>
+<div class="mo-label">Вопрос исследования</div><p class="mo-question" style="font:400 clamp(24px,2.4vw,32px)/1.125 &quot;IBM Plex Sans&quot;,sans-serif!important;letter-spacing:-.01em!important;max-width:1000px!important">Что можно сохранить от человека и что удаётся восстановить по этим данным?</p>
+<div class="mo-findings"><div><h2 style="font:400 13px/18px &quot;IBM Plex Mono&quot;,monospace!important;letter-spacing:0!important;margin:0 0 8px!important">Гипотеза</h2><p>В разные эпохи люди выбирают для сохранения то, что считают основой человеческой личности.</p></div><div><h2 style="font:400 13px/18px &quot;IBM Plex Mono&quot;,monospace!important;letter-spacing:0!important;margin:0 0 8px!important">Результат</h2><p>Слепок фиксирует форму лица. Эксперимент может восстановить отдельные функции ткани. Бот может создавать новые реплики по переписке.</p></div></div>
 
+
+<div class="mo-count">7 датасетов · 26 примеров · 25 источников карты</div>
 </section><script src="/assets/art-is-you/site-nav.js"></script>
 <main class="rr-shell">
 <section id="corpus" aria-label="Интерактивная карта датасетов">
@@ -207,28 +223,155 @@ html body main.rr-shell :is(#tools,#chapters)>summary:hover,#status-choice{color
 
 <div class="layout"><div><details id="tools"><summary>Фильтр по статусу <span id="status-choice"></span></summary><div class="filters" id="filters" role="group" aria-label="Статус свидетельства"></div></details><p id="filter-note" class="meta" aria-live="polite"></p>
 <svg id="graph" viewBox="0 0 720 620" role="group" aria-label="Круговая карта семи датасетов и кейсов. Большой круг открывает датасет, маленький — пример."></svg><div id="dataset-list" role="group" aria-label="Выбрать датасет"></div></div>
-<aside class="detail-panel"><p class="meta" id="selected-kicker">01 / БИОЛОГИЧЕСКИЙ</p><h2 id="selected-title" tabindex="-1" aria-live="polite" style="scroll-margin-top:96px">Биологический датасет</h2><p id="selected-intro"></p><p><a id="read-dataset" href="#dataset-01">Читать раздел исследования ↓</a></p><div class="detail"><h3>ОБЪЕКТ</h3><p id="selected-object"></p></div><div class="detail"><h3>ДАННЫЕ</h3><p id="selected-data"></p></div><div class="detail"><h3>МЕХАНИЗМ</h3><p id="selected-method"></p></div><div class="detail"><h3>ЧТО ПОКАЗЫВАЮТ ИСТОЧНИКИ</h3><p id="selected-evidence"></p></div><div class="detail"><h3>ОГРАНИЧЕНИЕ</h3><p id="selected-limit"></p></div><div class="detail"><h3>ИССЛЕДОВАТЕЛЬСКИЙ ВОПРОС</h3><p id="selected-question"></p></div><div class="detail"><h3>КЕЙСЫ</h3><ul id="case-list" class="case-list"></ul></div><details class="rr-fold" id="case-sources"><summary>Источники к карточке</summary><div id="source-list"></div></details></aside></div>
+<aside class="detail-panel" hidden aria-label="Карточка датасета">
+  <button type="button" class="back-graph">Закрыть ×</button>
+  <p class="meta" id="selected-kicker"></p>
+  <h2 id="selected-title" tabindex="-1" aria-live="polite"></h2>
+  <p id="card-brief"></p>
+  <div class="detail reading-step"><h3>Что используют</h3><p id="card-material"></p></div>
+  <div class="detail reading-step"><h3>Что делают</h3><p id="card-action"></p></div>
+  <div class="detail reading-step"><h3>Что получают</h3><p id="card-result"></p></div>
+  <div class="detail featured-example">
+    <h3 id="card-example-status"></h3>
+    <button type="button" class="featured-example-link" id="card-featured-title"></button>
+    <p id="card-finding"></p>
+  </div>
+  <section class="case-reading" hidden>
+    <h3>Что показывает пример</h3>
+    <p id="card-example-text"></p>
+    <a id="card-example-source" href="#sources">Источник под картой ↓</a>
+  </section>
+  <details class="examples15"><summary>Примеры</summary><ul id="case-list" class="case-list"></ul></details>
+  <details class="card-original">
+    <summary>Авторский текст</summary>
+    <p id="selected-intro"></p>
+    <div class="detail"><h3>Объект</h3><p id="selected-object"></p></div>
+    <div class="detail"><h3>Данные</h3><p id="selected-data"></p></div>
+    <div class="detail"><h3>Механизм</h3><p id="selected-method"></p></div>
+    <div class="detail"><h3>Материалы исследования</h3><p id="selected-evidence"></p></div>
+    <div class="detail"><h3>Исследовательский вопрос</h3><p id="selected-question"></p></div>
+    <p><a id="read-dataset" href="#dataset-01">Читать главу ↓</a></p>
+  </details>
+  <button type="button" class="case-return">← К категории</button>
+</aside></div>
 </section>
-<div class="map-after"><details class="map-bib" id="sources"><summary>Источники</summary>
+<div class="map-after">
+<section class="map-guide" aria-labelledby="map-guide-title">
+<h2 id="map-guide-title" class="map-guide-label">Как устроена карта</h2>
+<ol>
+  <li>Выберите категорию на карте.</li>
+  <li>Откройте пример. Посмотрите его статус.</li>
+  <li>Нажмите «Источник под картой». Откроется запись об этом примере.</li>
+</ol>
+</section>
 
-<div>
-<details class="rr-fold"><summary>Источники карты <span id="map-count"></span></summary><ol id="full-sources"></ol></details>
-
-<details class="rr-fold"><summary>Основные материалы · 10</summary><ul class="rr-sources">
-<li>Николай Фёдоров. «Философия общего дела», 1906. — URL: <a href="https://predanie.ru/book/222304-sobranie-sochineniy-v-chetyreh-tomah-tom-i/?chapter=chapter_16" target="_blank" rel="noopener noreferrer">https://predanie.ru/book/222304-sobranie-sochineniy-v-chetyreh-tomah-tom-i/?chapter=chapter_16</a></li>
-<li>Александр Богданов. «Красная звезда», 1908. — URL: <a href="https://ru.wikisource.org/wiki/Красная_звезда_(Богданов)/Версия_2" target="_blank" rel="noopener noreferrer">https://ru.wikisource.org/wiki/Красная_звезда_(Богданов)/Версия_2</a> (дата обращения: 30.12.2026).</li>
-<li>Николай Кременцов. Исследование опытов Брюхоненко. — URL: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2743238/" target="_blank" rel="noopener noreferrer">https://pmc.ncbi.nlm.nih.gov/articles/PMC2743238/</a> (дата обращения: 30.12.2026).</li>
-<li>Society for Cryobiology. Position Statement on Cryonics. — URL: <a href="https://www.societyforcryobiology.org/assets/documents/Position_Statement_Cryonics_Nov_18.pdf" target="_blank" rel="noopener noreferrer">https://www.societyforcryobiology.org/assets/documents/Position_Statement_Cryonics_Nov_18.pdf</a></li>
-<li>Александр Нариньяни и система РИТА, IJCAI 1975. — URL: <a href="https://ijcai.org/proceedings/1975/0061.pdf" target="_blank" rel="noopener noreferrer">https://ijcai.org/proceedings/1975/0061.pdf</a></li>
-<li>Музей А. С. Пушкина. Посмертная маска. — URL: <a href="https://www.museumpushkin.ru/relics_moyka_12/" target="_blank" rel="noopener noreferrer">https://www.museumpushkin.ru/relics_moyka_12/</a></li>
-<li>РБК. Цифровой собеседник Roman. — URL: <a href="https://www.rbc.ru/newspaper/2016/10/12/57f4d4b09a79470fc8973c6e" target="_blank" rel="noopener noreferrer">https://www.rbc.ru/newspaper/2016/10/12/57f4d4b09a79470fc8973c6e</a> (дата обращения: 30.12.2026).</li>
-<li>npj Aging. Исследование соматических мутаций, 2026. — URL: <a href="https://doi.org/10.1038/s41514-026-00421-6" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41514-026-00421-6</a> (дата обращения: 30.12.2026).</li>
-<li>NEuRT, PubMed. — URL: <a href="https://pubmed.ncbi.nlm.nih.gov/42060418/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/42060418/</a></li>
-<li>Газпромбанк. «Технологический форсайт 2040», 2026. — URL: <a href="https://www.gazprombank.ru/download/8094425" target="_blank" rel="noopener noreferrer">https://www.gazprombank.ru/download/8094425</a></li>
-</ul></details>
-<p class="rr-note">Научные публикации с пояснениями собраны в конце каждой соответствующей главы. <a href="#chapters">Перейти к главам ↑</a></p>
-</div>
-</details><dl class="map-notes"><div><dt>Материал</dt><dd>Карта объединяет 26 примеров. В неё входят произведения искусства, исторические документы, научные эксперименты и прогнозы.</dd></div><div><dt>Метод</dt><dd>Для сравнения используются семь вопросов. Они помогают различить цель, способ сохранения и фактический результат.</dd></div></dl><details id="limits" class="map-limits"><summary>Ограничения</summary><p>Художественный образ показывает, как люди представляли воскрешение. Для оценки технологии нужны условия эксперимента и его результаты. Сообщение компании отражает её позицию. По этим примерам нельзя оценить вероятность воскрешения или переноса сознания.</p></details></div><details class="map-toc" id="chapters"><summary>Содержание исследования</summary><nav aria-label="Содержание исследования"><a href="#corpus">Карта ↑</a>
+<dl class="map-notes"><div><dt>Материал</dt><dd>Произведения искусства, исторические документы, публикации об экспериментах и прогнозы.</dd></div><div><dt>Метод</dt><dd>Сопоставляем исходный материал, действие и результат. Указываем тип свидетельства.</dd></div></dl>
+<details class="map-bib ay-bib" id="sources"><summary>Источники</summary>
+<ol id="key-sources" aria-label="Основные материалы">
+<li>Фёдоров, Н. Ф. В чем наша задача? // Собрание сочинений : в 4 т. — Т. 1. — Ч. IV. — Электронная версия на портале «Предание». — URL: <a href="https://predanie.ru/book/222304-sobranie-sochineniy-v-chetyreh-tomah-tom-i/?chapter=chapter_16" target="_blank" rel="noopener noreferrer">https://predanie.ru/book/222304-sobranie-sochineniy-v-chetyreh-tomah-tom-i/?chapter=chapter_16</a> (дата обращения: 31.12.2026).</li>
+<li>Богданов, А. А. Красная звезда // Викитека. — Электронная версия произведения 1908 года. — URL: <a href="https://ru.wikisource.org/wiki/Красная_звезда_(Богданов)/Версия_2" target="_blank" rel="noopener noreferrer">https://ru.wikisource.org/wiki/Красная_звезда_(Богданов)/Версия_2</a> (дата обращения: 30.12.2026).</li>
+<li>Krementsov, N. Off with your heads: isolated organs in early Soviet science and fiction // Studies in History and Philosophy of Biological and Biomedical Sciences. — 2009. — Vol. 40, № 2. — P. 87–100. — URL: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2743238/" target="_blank" rel="noopener noreferrer">https://pmc.ncbi.nlm.nih.gov/articles/PMC2743238/</a> (дата обращения: 31.12.2026).</li>
+<li>Society for Cryobiology. Position Statement on Cryonics. — URL: <a href="https://www.societyforcryobiology.org/assets/documents/Position_Statement_Cryonics_Nov_18.pdf" target="_blank" rel="noopener noreferrer">https://www.societyforcryobiology.org/assets/documents/Position_Statement_Cryonics_Nov_18.pdf</a>.</li>
+<li>Ershov, A. P. RITA: An Experimental Man-Computer System on a Natural Language Basis / A. P. Ershov, A. S. Nariniany, I. A. Mel’chuk // Proceedings of the Fourth International Joint Conference on Artificial Intelligence. — 1975. — P. 387–389. — URL: <a href="https://ijcai.org/proceedings/1975/0061.pdf" target="_blank" rel="noopener noreferrer">https://ijcai.org/proceedings/1975/0061.pdf</a>.</li>
+<li>Реликвии Мемориального музея-квартиры А. С. Пушкина // Всероссийский музей А. С. Пушкина : официальный сайт. — URL: <a href="https://www.museumpushkin.ru/relics_moyka_12/" target="_blank" rel="noopener noreferrer">https://www.museumpushkin.ru/relics_moyka_12/</a>.</li>
+<li>Бум ботов // Газета РБК. — 2016. — 12 октября. — URL: <a href="https://www.rbc.ru/newspaper/2016/10/12/57f4d4b09a79470fc8973c6e" target="_blank" rel="noopener noreferrer">https://www.rbc.ru/newspaper/2016/10/12/57f4d4b09a79470fc8973c6e</a> (дата обращения: 31.12.2026).</li>
+<li>Efimov, E., Fedotov, V., Malaev, L., Khrameeva, E. E., Kriukov, D. Somatic mutations impose an entropic upper bound on human lifespan // npj Aging. — 2026. — Vol. 12. — 116. — URL: <a href="https://doi.org/10.1038/s41514-026-00421-6" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41514-026-00421-6</a> (дата обращения: 30.12.2026).</li>
+<li>Raev, G. NEuRT: A Transformer-Based Model for Explainable Neuronal Activity Analysis / G. Raev, D. Baev, E. Gerasimov, V. Chukanov, E. Pchitskaya // IEEE Transactions on Neural Systems and Rehabilitation Engineering. — 2026. — Vol. 34. — P. 2417–2427. — URL: <a href="https://pubmed.ncbi.nlm.nih.gov/42060418/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/42060418/</a> (дата обращения: 31.12.2026).</li>
+<li>Технологический форсайт 2040 : доклад / Газпромбанк. — 2026. — URL: <a href="https://www.gazprombank.ru/download/8094425" target="_blank" rel="noopener noreferrer">https://www.gazprombank.ru/download/8094425</a>.</li>
+<li>Чернышева, Ю. Русский датасет воскрешения : от посмертной маски до цифровой личности // Сноб. — 2026. — 25 декабря. — URL: <a href="https://snob.ru/profile/412337/blog/3124396/" target="_blank" rel="noopener noreferrer">https://snob.ru/profile/412337/blog/3124396/</a> (дата обращения: 30.12.2026).</li>
+</ol>
+<div class="rr-bib-body">
+<details class="rr-fold" id="map-sources"><summary>Источники карты · 25</summary>
+<ol id="full-sources">
+<li><span class="rr-bib-context">01 · Биологический</span>Our History // National Medical Research Center for Hematology : официальный сайт. — URL: <a href="https://www.blood.ru/en/about/history/our-history/" target="_blank" rel="noopener noreferrer">https://www.blood.ru/en/about/history/our-history/</a> (дата обращения: 31.12.2026).</li>
+<li><span class="rr-bib-context">01 · Биологический</span>Huestis, D. W. Alexander Bogdanov: the forgotten pioneer of blood transfusion // Transfusion Medicine Reviews. — 2007. — Vol. 21, № 4. — P. 337–340. — URL: <a href="https://pubmed.ncbi.nlm.nih.gov/17900494/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/17900494/</a>.</li>
+<li><span class="rr-bib-context">02 · Нейрофизиологический</span>Glyantsev, S. P., Bogopolsky, P. M., Tchantchaleishvili, V. Bryukhonenko&#x27;s Autojector: The First Apparatus for Cardiopulmonary Bypass and Extracorporeal Life Support // ASAIO Journal. — 2018. — Vol. 64, № 1. — P. 129–133. — URL: <a href="https://pubmed.ncbi.nlm.nih.gov/28617693/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/28617693/</a>.</li>
+<li><span class="rr-bib-context">02 · Нейрофизиологический</span>Vrselja, Z. et al. Restoration of brain circulation and cellular functions hours post-mortem // Nature. — 2019. — Vol. 568. — P. 336–343. — URL: <a href="https://doi.org/10.1038/s41586-019-1099-1" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41586-019-1099-1</a> (дата обращения: 30.12.2026).</li>
+<li><span class="rr-bib-context">02 · Нейрофизиологический</span>Опыты по оживлению организма : документальный фильм. — 1940 // Культура.РФ. — URL: <a href="https://www.culture.ru/live/movies/19059/opyty-po-ozhivleniyu-organizma" target="_blank" rel="noopener noreferrer">https://www.culture.ru/live/movies/19059/opyty-po-ozhivleniyu-organizma</a>.</li>
+<li><span class="rr-bib-context">02 · Нейрофизиологический</span>Raev, G. NEuRT: A Transformer-Based Model for Explainable Neuronal Activity Analysis / G. Raev, D. Baev, E. Gerasimov, V. Chukanov, E. Pchitskaya // IEEE Transactions on Neural Systems and Rehabilitation Engineering. — 2026. — Vol. 34. — P. 2417–2427. — URL: <a href="https://doi.org/10.1109/TNSRE.2026.3689342" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/TNSRE.2026.3689342</a>.</li>
+<li><span class="rr-bib-context">03 · Криогенный</span>Ekpo, M. D., Boafo, G. F., Gambo, S. S., Hu, Y., Liu, X., Xie, J., Tan, S. Cryopreservation of Animals and Cryonics: Current Technical Progress, Difficulties and Possible Research Directions // Frontiers in Veterinary Science. — 2022. — Vol. 9. — 877163. — URL: <a href="https://doi.org/10.3389/fvets.2022.877163" target="_blank" rel="noopener noreferrer">https://doi.org/10.3389/fvets.2022.877163</a> (дата обращения: 30.12.2026).</li>
+<li><span class="rr-bib-context">03 · Криогенный</span>McKenzie, A. T. et al. Biostasis: A Roadmap for Research in Preservation and Potential Revival of Humans // Brain Sciences. — 2024. — Vol. 14, № 9. — 942. — URL: <a href="https://doi.org/10.3390/brainsci14090942" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/brainsci14090942</a>.</li>
+<li><span class="rr-bib-context">03 · Криогенный</span>Society for Cryobiology. Position Statement on Cryonics. — URL: <a href="https://www.societyforcryobiology.org/assets/documents/Position_Statement_Cryonics_Nov_18.pdf" target="_blank" rel="noopener noreferrer">https://www.societyforcryobiology.org/assets/documents/Position_Statement_Cryonics_Nov_18.pdf</a>.</li>
+<li><span class="rr-bib-context">04 · Интеллектуальный</span>Ershov, A. P. RITA: An Experimental Man-Computer System on a Natural Language Basis / A. P. Ershov, A. S. Nariniany, I. A. Mel’chuk // Proceedings of the Fourth International Joint Conference on Artificial Intelligence. — 1975. — P. 387–389. — URL: <a href="https://ijcai.org/proceedings/1975/0061.pdf" target="_blank" rel="noopener noreferrer">https://ijcai.org/proceedings/1975/0061.pdf</a>.</li>
+<li><span class="rr-bib-context">04 · Интеллектуальный</span>Национальная электронная библиотека : электронный каталог. — Запись 000199_000009_006920341. — URL: <a href="https://rusneb.ru/catalog/000199_000009_006920341/" target="_blank" rel="noopener noreferrer">https://rusneb.ru/catalog/000199_000009_006920341/</a> (дата обращения: 30.12.2026). <small>Заглавие записи требует сверки с каталогом.</small></li>
+<li><span class="rr-bib-context">04 · Интеллектуальный</span>Conyngham, W. J. Technology and Decision Making: Some Aspects of the Development of OGAS // Slavic Review. — 1980. — Vol. 39, № 3. — P. 426–445. — URL: <a href="https://doi.org/10.2307/2497163" target="_blank" rel="noopener noreferrer">https://doi.org/10.2307/2497163</a> (дата обращения: 30.12.2026).</li>
+<li><span class="rr-bib-context">04 · Интеллектуальный</span>Его звали Роберт : художественный фильм. — 1967 // Ленфильм : официальный сайт. — URL: <a href="https://www.lenfilm.ru/cinema/filmography/annotation_catalog/411/" target="_blank" rel="noopener noreferrer">https://www.lenfilm.ru/cinema/filmography/annotation_catalog/411/</a>.</li>
+<li><span class="rr-bib-context">04 · Интеллектуальный</span>О движении // Россия 2045 : официальный сайт. — URL: <a href="https://www.2045.ru/about" target="_blank" rel="noopener noreferrer">https://www.2045.ru/about</a> (дата обращения: 30.12.2026).</li>
+<li><span class="rr-bib-context">05 · Биографический</span>Doyle, D. T., Brubaker, J. R. Digital Legacy: A Systematic Literature Review // Proceedings of the ACM on Human-Computer Interaction. — 2023. — Vol. 7, № CSCW2. — Article 268. — URL: <a href="https://doi.org/10.1145/3610059" target="_blank" rel="noopener noreferrer">https://doi.org/10.1145/3610059</a>.</li>
+<li><span class="rr-bib-context">05 · Биографический</span>Hollanek, T., Nowaczyk-Basińska, K. Griefbots, Deadbots, Postmortem Avatars: On Responsible Applications of Generative AI in the Digital Afterlife Industry // Philosophy &amp; Technology. — 2024. — Vol. 37. — 63. — URL: <a href="https://doi.org/10.1007/s13347-024-00744-w" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s13347-024-00744-w</a>.</li>
+<li><span class="rr-bib-context">05 · Биографический</span>Spitale, G., Germani, F. The making of digital ghosts: designing ethical AI afterlives // Ethics and Information Technology. — 2026. — Vol. 28. — Article 34. — URL: <a href="https://doi.org/10.1007/s10676-026-09910-4" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s10676-026-09910-4</a>.</li>
+<li><span class="rr-bib-context">06 · Генетический</span>McGue, M., Bouchard, T. J. Jr. Genetic and Environmental Influences on Human Behavioral Differences // Annual Review of Neuroscience. — 1998. — Vol. 21. — P. 1–24. — URL: <a href="https://doi.org/10.1146/annurev.neuro.21.1.1" target="_blank" rel="noopener noreferrer">https://doi.org/10.1146/annurev.neuro.21.1.1</a>.</li>
+<li><span class="rr-bib-context">06 · Генетический</span>Webster, A. K., Phillips, P. C. Epigenetics and individuality: from concepts to causality across timescales // Nature Reviews Genetics. — 2025. — Vol. 26. — P. 406–423. — URL: <a href="https://doi.org/10.1038/s41576-024-00804-z" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41576-024-00804-z</a> (дата обращения: 30.12.2026).</li>
+<li><span class="rr-bib-context">06 · Генетический</span>Efimov, E., Fedotov, V., Malaev, L., Khrameeva, E. E., Kriukov, D. Somatic mutations impose an entropic upper bound on human lifespan // npj Aging. — 2026. — Vol. 12. — 116. — URL: <a href="https://doi.org/10.1038/s41514-026-00421-6" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41514-026-00421-6</a> (дата обращения: 30.12.2026).</li>
+<li><span class="rr-bib-context">07 · Интегральный</span>Lin, Y. et al. Human digital twin: a survey // Journal of Cloud Computing. — 2024. — Vol. 13. — Article 131. — URL: <a href="https://doi.org/10.1186/s13677-024-00691-z" target="_blank" rel="noopener noreferrer">https://doi.org/10.1186/s13677-024-00691-z</a>.</li>
+<li><span class="rr-bib-context">07 · Интегральный</span>Gaffinet, B., Al Haj Ali, J., Naudet, Y., Panetto, H. Human Digital Twins: A systematic literature review and concept disambiguation for Industry 5.0 // Computers in Industry. — 2025. — Vol. 166. — 104230. — URL: <a href="https://doi.org/10.1016/j.compind.2024.104230" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.compind.2024.104230</a>.</li>
+<li><span class="rr-bib-context">07 · Интегральный</span>National Academies of Sciences, Engineering, and Medicine. Foundational Research Gaps and Future Directions for Digital Twins. — 2024. — URL: <a href="https://doi.org/10.17226/26894" target="_blank" rel="noopener noreferrer">https://doi.org/10.17226/26894</a>.</li>
+<li><span class="rr-bib-context">07 · Интегральный</span>Converging Technologies for Improving Human Performance: Nanotechnology, Biotechnology, Information Technology and Cognitive Science / ed. by M. C. Roco, W. S. Bainbridge. — 2002. — URL: <a href="https://www.ibrea.org/wp-content/uploads/legacy_file/NBIC_report1.pdf" target="_blank" rel="noopener noreferrer">https://www.ibrea.org/wp-content/uploads/legacy_file/NBIC_report1.pdf</a>.</li>
+<li><span class="rr-bib-context">07 · Интегральный</span>Технологический форсайт 2040 : анонс // Газпромбанк. — 2026. — URL: <a href="https://www.gazprombank.tech/blog/1507/" target="_blank" rel="noopener noreferrer">https://www.gazprombank.tech/blog/1507/</a>.</li>
+</ol></details>
+<details class="rr-fold" id="example-sources"><summary>Источники к примерам · 26</summary>
+<ol id="all-example-sources">
+<li id="example-source-01-0" tabindex="-1"><span class="rr-bib-context">01 · Богданов · «Красная звезда»</span>Богданов, А. А. Красная звезда // Викитека. — Электронная версия произведения 1908 года. — URL: <a href="https://ru.wikisource.org/wiki/Красная_звезда_(Богданов)/Версия_2" target="_blank" rel="noopener noreferrer">https://ru.wikisource.org/wiki/Красная_звезда_(Богданов)/Версия_2</a> (дата обращения: 30.12.2026).</li>
+<li id="example-source-01-1" tabindex="-1"><span class="rr-bib-context">01 · Институт переливания крови</span>Our History // National Medical Research Center for Hematology : официальный сайт. — URL: <a href="https://www.blood.ru/en/about/history/our-history/" target="_blank" rel="noopener noreferrer">https://www.blood.ru/en/about/history/our-history/</a> (дата обращения: 31.12.2026).</li>
+<li id="example-source-02-0" tabindex="-1"><span class="rr-bib-context">02 · «Голова профессора Доуэля» · первая публикация</span>Krementsov, N. Off with your heads: isolated organs in early Soviet science and fiction // Studies in History and Philosophy of Biological and Biomedical Sciences. — 2009. — Vol. 40, № 2. — P. 87–100. — URL: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2743238/" target="_blank" rel="noopener noreferrer">https://pmc.ncbi.nlm.nih.gov/articles/PMC2743238/</a> (дата обращения: 31.12.2026).</li>
+<li id="example-source-02-1" tabindex="-1"><span class="rr-bib-context">02 · Автожектор Брюхоненко</span>Glyantsev, S. P., Bogopolsky, P. M., Tchantchaleishvili, V. Bryukhonenko&#x27;s Autojector: The First Apparatus for Cardiopulmonary Bypass and Extracorporeal Life Support // ASAIO Journal. — 2018. — Vol. 64, № 1. — P. 129–133. — URL: <a href="https://pubmed.ncbi.nlm.nih.gov/28617693/" target="_blank" rel="noopener noreferrer">https://pubmed.ncbi.nlm.nih.gov/28617693/</a>.</li>
+<li id="example-source-02-2" tabindex="-1"><span class="rr-bib-context">02 · «Опыты по оживлению организма»</span>Опыты по оживлению организма : документальный фильм. — 1940 // Культура.РФ. — URL: <a href="https://www.culture.ru/live/movies/19059/opyty-po-ozhivleniyu-organizma" target="_blank" rel="noopener noreferrer">https://www.culture.ru/live/movies/19059/opyty-po-ozhivleniyu-organizma</a>.</li>
+<li id="example-source-02-3" tabindex="-1"><span class="rr-bib-context">02 · BrainEx · Nature</span>Vrselja, Z. et al. Restoration of brain circulation and cellular functions hours post-mortem // Nature. — 2019. — Vol. 568. — P. 336–343. — URL: <a href="https://doi.org/10.1038/s41586-019-1099-1" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41586-019-1099-1</a> (дата обращения: 30.12.2026).</li>
+<li id="example-source-02-4" tabindex="-1"><span class="rr-bib-context">02 · NEuRT · анализ нейронной активности</span>Raev, G. NEuRT: A Transformer-Based Model for Explainable Neuronal Activity Analysis / G. Raev, D. Baev, E. Gerasimov, V. Chukanov, E. Pchitskaya // IEEE Transactions on Neural Systems and Rehabilitation Engineering. — 2026. — Vol. 34. — P. 2417–2427. — URL: <a href="https://doi.org/10.1109/TNSRE.2026.3689342" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/TNSRE.2026.3689342</a>.</li>
+<li id="example-source-03-0" tabindex="-1"><span class="rr-bib-context">03 · «Клоп» · Маяковский</span>Маяковский, В. В. Клоп : феерическая комедия // Российская государственная библиотека : электронный каталог. — URL: <a href="https://search.rsl.ru/ru/record/01009216353" target="_blank" rel="noopener noreferrer">https://search.rsl.ru/ru/record/01009216353</a> (дата обращения: 30.12.2026).</li>
+<li id="example-source-03-1" tabindex="-1"><span class="rr-bib-context">03 · «Бегство мистера Мак-Кинли»</span>Бегство мистера Мак-Кинли : художественный фильм. — 1975 // Мосфильм : официальный сайт. — URL: <a href="https://mosfilm.ru/cinema/films/begstvo-mistera-mak-kinli/" target="_blank" rel="noopener noreferrer">https://mosfilm.ru/cinema/films/begstvo-mistera-mak-kinli/</a> (дата обращения: 30.12.2026).</li>
+<li id="example-source-03-2" tabindex="-1"><span class="rr-bib-context">03 · Первые криопациенты «КриоРус»</span>Первый пресс-релиз «КриоРуса» // КриоРус : официальный сайт. — URL: <a href="https://kriorus.ru/story/Pervyy-press-reliz-KrioRusa" target="_blank" rel="noopener noreferrer">https://kriorus.ru/story/Pervyy-press-reliz-KrioRusa</a> (дата обращения: 30.12.2026).</li>
+<li id="example-source-04-0" tabindex="-1"><span class="rr-bib-context">04 · «Его звали Роберт»</span>Его звали Роберт : художественный фильм. — 1967 // Ленфильм : официальный сайт. — URL: <a href="https://www.lenfilm.ru/cinema/filmography/annotation_catalog/411/" target="_blank" rel="noopener noreferrer">https://www.lenfilm.ru/cinema/filmography/annotation_catalog/411/</a>.</li>
+<li id="example-source-04-1" tabindex="-1"><span class="rr-bib-context">04 · РИТА · Ершов, Нариньяни, Мельчук</span>Ershov, A. P. RITA: An Experimental Man-Computer System on a Natural Language Basis / A. P. Ershov, A. S. Nariniany, I. A. Mel’chuk // Proceedings of the Fourth International Joint Conference on Artificial Intelligence. — 1975. — P. 387–389. — URL: <a href="https://ijcai.org/proceedings/1975/0061.pdf" target="_blank" rel="noopener noreferrer">https://ijcai.org/proceedings/1975/0061.pdf</a>.</li>
+<li id="example-source-04-2" tabindex="-1"><span class="rr-bib-context">04 · ОГАС · начало разработки</span>OGAS // Сайт памяти В. М. Глушкова. — URL: <a href="https://glushkov.su/eng/ogas" target="_blank" rel="noopener noreferrer">https://glushkov.su/eng/ogas</a>.</li>
+<li id="example-source-04-3" tabindex="-1"><span class="rr-bib-context">04 · eHOMO · Нариньяни</span>Нариньяни, А. С. Между эволюцией и сверхвысокими технологиями: новый человек ближайшего будущего // Вопросы философии. — 2008. — № 4. — С. 3–17. — Запись в каталоге библиотеки Омского государственного университета. — URL: <a href="https://library.omsu.ru/cgi-bin/irbis64r/cgiirbis_64.exe?C21COM=S&amp;I21DBN=MARS&amp;LNG=&amp;S21ALL=%28%3C.%3EK%3Dehomo%3C.%3E%29" target="_blank" rel="noopener noreferrer">https://library.omsu.ru/cgi-bin/irbis64r/cgiirbis_64.exe?C21COM=S&amp;I21DBN=MARS&amp;LNG=&amp;S21ALL=%28%3C.%3EK%3Dehomo%3C.%3E%29</a> (дата обращения: 30.12.2026).</li>
+<li id="example-source-04-4" tabindex="-1"><span class="rr-bib-context">04 · Россия 2045 · основание движения</span>О движении // Россия 2045 : официальный сайт. — URL: <a href="https://www.2045.ru/about" target="_blank" rel="noopener noreferrer">https://www.2045.ru/about</a> (дата обращения: 30.12.2026).</li>
+<li id="example-source-05-0" tabindex="-1"><span class="rr-bib-context">05 · Посмертная маска Пушкина</span>Реликвии Мемориального музея-квартиры А. С. Пушкина // Всероссийский музей А. С. Пушкина : официальный сайт. — URL: <a href="https://www.museumpushkin.ru/relics_moyka_12/" target="_blank" rel="noopener noreferrer">https://www.museumpushkin.ru/relics_moyka_12/</a>.</li>
+<li id="example-source-05-1" tabindex="-1"><span class="rr-bib-context">05 · Метод Михаила Герасимова</span>Герасимов, М. М. Восстановление лица по черепу. — Москва : Советская наука, 1949. — Электронная копия печатного издания. — URL: <a href="https://webspace.science.uu.nl/~gent0113/ulughbeg/downloads/gerasimov_1949.pdf" target="_blank" rel="noopener noreferrer">https://webspace.science.uu.nl/~gent0113/ulughbeg/downloads/gerasimov_1949.pdf</a>.</li>
+<li id="example-source-05-2" tabindex="-1"><span class="rr-bib-context">05 · Цифровой собеседник Roman</span>Арстанова, К. Авторы Luka создали цифровой памятник Роману Мазуренко // Афиша Daily. — 2016. — 24 мая. — URL: <a href="https://daily.afisha.ru/news/2235-sozdateli-luka-sozdali-cifrovoy-pamyatnik-romanu-mazurenk/" target="_blank" rel="noopener noreferrer">https://daily.afisha.ru/news/2235-sozdateli-luka-sozdali-cifrovoy-pamyatnik-romanu-mazurenk/</a> (дата обращения: 30.12.2026).</li>
+<li id="example-source-06-0" tabindex="-1"><span class="rr-bib-context">06 · Genetic and Environmental Influences</span>McGue, M., Bouchard, T. J. Jr. Genetic and Environmental Influences on Human Behavioral Differences // Annual Review of Neuroscience. — 1998. — Vol. 21. — P. 1–24. — URL: <a href="https://doi.org/10.1146/annurev.neuro.21.1.1" target="_blank" rel="noopener noreferrer">https://doi.org/10.1146/annurev.neuro.21.1.1</a>.</li>
+<li id="example-source-06-1" tabindex="-1"><span class="rr-bib-context">06 · Epigenetics and Individuality</span>Webster, A. K., Phillips, P. C. Epigenetics and individuality: from concepts to causality across timescales // Nature Reviews Genetics. — 2025. — Vol. 26. — P. 406–423. — URL: <a href="https://doi.org/10.1038/s41576-024-00804-z" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41576-024-00804-z</a> (дата обращения: 30.12.2026).</li>
+<li id="example-source-06-2" tabindex="-1"><span class="rr-bib-context">06 · Somatic mutations and lifespan</span>Efimov, E., Fedotov, V., Malaev, L., Khrameeva, E. E., Kriukov, D. Somatic mutations impose an entropic upper bound on human lifespan // npj Aging. — 2026. — Vol. 12. — 116. — URL: <a href="https://doi.org/10.1038/s41514-026-00421-6" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41514-026-00421-6</a> (дата обращения: 30.12.2026).</li>
+<li id="example-source-07-0" tabindex="-1"><span class="rr-bib-context">07 · NBIC · Converging Technologies</span>Converging Technologies for Improving Human Performance: Nanotechnology, Biotechnology, Information Technology and Cognitive Science / ed. by M. C. Roco, W. S. Bainbridge. — 2002. — URL: <a href="https://www.ibrea.org/wp-content/uploads/legacy_file/NBIC_report1.pdf" target="_blank" rel="noopener noreferrer">https://www.ibrea.org/wp-content/uploads/legacy_file/NBIC_report1.pdf</a>.</li>
+<li id="example-source-07-1" tabindex="-1"><span class="rr-bib-context">07 · Human Digital Twin: A Survey</span>Lin, Y. et al. Human digital twin: a survey // Journal of Cloud Computing. — 2024. — Vol. 13. — Article 131. — URL: <a href="https://doi.org/10.1186/s13677-024-00691-z" target="_blank" rel="noopener noreferrer">https://doi.org/10.1186/s13677-024-00691-z</a>.</li>
+<li id="example-source-07-2" tabindex="-1"><span class="rr-bib-context">07 · Human Digital Twins: Systematic Review</span>Gaffinet, B., Al Haj Ali, J., Naudet, Y., Panetto, H. Human Digital Twins: A systematic literature review and concept disambiguation for Industry 5.0 // Computers in Industry. — 2025. — Vol. 166. — 104230. — URL: <a href="https://doi.org/10.1016/j.compind.2024.104230" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.compind.2024.104230</a>.</li>
+<li id="example-source-07-3" tabindex="-1"><span class="rr-bib-context">07 · Who Owns My AI Twin?</span>Who owns my AI twin? Data ownership in a new world of simulated identities // Computer Law &amp; Security Review. — 2026. — Vol. 62. — 106347. — URL: <a href="https://doi.org/10.1016/j.clsr.2026.106347" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.clsr.2026.106347</a>.</li>
+<li id="example-source-07-4" tabindex="-1"><span class="rr-bib-context">07 · Технологический форсайт · горизонт 2040</span>Технологический форсайт 2040 : анонс // Газпромбанк. — 2026. — URL: <a href="https://www.gazprombank.tech/blog/1507/" target="_blank" rel="noopener noreferrer">https://www.gazprombank.tech/blog/1507/</a>.</li>
+</ol></details>
+<details class="rr-fold" id="chapter-sources"><summary>Дополнительные источники по главам · 28</summary>
+<ol>
+<li>Glyantsev, S. P., Bogopolsky, P. M., Tchantchaleishvili, V. Bryukhonenko&#x27;s Autojector: The First Apparatus for Cardiopulmonary Bypass and Extracorporeal Life Support // ASAIO Journal. — 2018. — Vol. 64, № 1. — P. 129–133. — URL: <a href="https://doi.org/10.1097/MAT.0000000000000605" target="_blank" rel="noopener noreferrer">https://doi.org/10.1097/MAT.0000000000000605</a>.</li>
+<li>Edlow, B. L. et al. Recovery from disorders of consciousness: mechanisms, prognosis and emerging therapies // Nature Reviews Neurology. — 2021. — URL: <a href="https://doi.org/10.1038/s41582-020-00428-x" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41582-020-00428-x</a> (дата обращения: 30.12.2026).</li>
+<li>Glyantsev, S. P., Bogopolsky, P. M., Loginov, D. T. Сергей Сергеевич Брюхоненко — создатель метода искусственного кровообращения // Кардиология и сердечно-сосудистая хирургия. — 2016. — Vol. 9, № 6. — P. 74–82. — URL: <a href="https://www.mediasphera.ru/issues/kardiologiya-i-serdechno-sosudistaya-khirurgiya/2016/6/1199663852016061074" target="_blank" rel="noopener noreferrer">https://www.mediasphera.ru/issues/kardiologiya-i-serdechno-sosudistaya-khirurgiya/2016/6/1199663852016061074</a> (дата обращения: 30.12.2026).</li>
+<li>“Taking the pulse of brain death: A meta-analysis of the natural history of brain death with somatic support” // European Journal of Neurology. — 2024. — Vol. 31, № 5. — e16243. — URL: <a href="https://doi.org/10.1111/ene.16243" target="_blank" rel="noopener noreferrer">https://doi.org/10.1111/ene.16243</a>.</li>
+<li>В криохранилище компании «КриоРус» помещены два первых пациента : пресс-релиз // КриоРус. — 2006. — 29 апреля. — URL: <a href="https://kriorus.ru/news/v-kriohranilishche-kompanii-kriorus-pomeshcheny-dva-pervyh-pacienta" target="_blank" rel="noopener noreferrer">https://kriorus.ru/news/v-kriohranilishche-kompanii-kriorus-pomeshcheny-dva-pervyh-pacienta</a> (дата обращения: 30.12.2026).</li>
+<li>McKenzie, A. T. et al. Cryopreservation of brain cell structure: a review // Free Neuropathology. — 2024. — Vol. 5. — 35. — URL: <a href="https://doi.org/10.17879/freeneuropathology-2024-5883" target="_blank" rel="noopener noreferrer">https://doi.org/10.17879/freeneuropathology-2024-5883</a> (дата обращения: 30.12.2026).</li>
+<li>McKenzie, A. T. et al. Structural brain preservation: a potential bridge to future medical technologies // Frontiers in Medical Technology. — 2024. — Vol. 6. — 1400615. — URL: <a href="https://doi.org/10.3389/fmedt.2024.1400615" target="_blank" rel="noopener noreferrer">https://doi.org/10.3389/fmedt.2024.1400615</a> (дата обращения: 30.12.2026).</li>
+<li>Dein, S. Cryonics: Science or Religion // Journal of Religion and Health. — 2022. — Vol. 61. — P. 3164–3176. — URL: <a href="https://doi.org/10.1007/s10943-020-01166-6" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s10943-020-01166-6</a>.</li>
+<li>Ershov, A. P. RITA: An Experimental Man-Computer System on a Natural Language Basis / A. P. Ershov, A. S. Nariniany, I. A. Mel’chuk // Proceedings of the Fourth International Joint Conference on Artificial Intelligence. — 1975. — P. 387–389. — URL: <a href="https://ijcai.org/proceedings/1975/61" target="_blank" rel="noopener noreferrer">https://ijcai.org/proceedings/1975/61</a> (дата обращения: 30.12.2026).</li>
+<li>Нариньяни, А. С. Между эволюцией и сверхвысокими технологиями: новый человек ближайшего будущего // Вопросы философии. — 2008. — № 4. — С. 3–17. — Запись в каталоге библиотеки Омского государственного университета. — URL: <a href="https://library.omsu.ru/cgi-bin/irbis64r/cgiirbis_64.exe?C21COM=S&amp;I21DBN=MARS_PRINT&amp;LNG=&amp;P21DBN=MARS&amp;S21CNR=500&amp;S21FMT=FULLW_print&amp;S21P01=0&amp;S21P02=0&amp;S21P03=K%3D&amp;S21STR=человек+%28философия%29&amp;Z21ID=" target="_blank" rel="noopener noreferrer">https://library.omsu.ru/cgi-bin/irbis64r/cgiirbis_64.exe?C21COM=S&amp;I21DBN=MARS_PRINT&amp;LNG=&amp;P21DBN=MARS&amp;S21CNR=500&amp;S21FMT=FULLW_print&amp;S21P01=0&amp;S21P02=0&amp;S21P03=K%3D&amp;S21STR=человек+%28философия%29&amp;Z21ID=</a>.</li>
+<li>Заседание семинара А. С. Нариньяни // Синергия. — 2010. — URL: <a href="https://synergia-isa.ru/zasedanie-seminara-as-narinyani/" target="_blank" rel="noopener noreferrer">https://synergia-isa.ru/zasedanie-seminara-as-narinyani/</a> (дата обращения: 30.12.2026).</li>
+<li>Michaelian, K. Is External Memory Memory? Biological Memory and Extended Mind // Consciousness and Cognition. — 2012. — Vol. 21, № 3. — P. 1154–1165. — URL: <a href="https://doi.org/10.1016/j.concog.2012.04.008" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.concog.2012.04.008</a>.</li>
+<li>Skulmowski, A. The Cognitive Architecture of Digital Externalization // Educational Psychology Review. — 2023. — Vol. 35. — Article 101. — URL: <a href="https://doi.org/10.1007/s10648-023-09818-1" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s10648-023-09818-1</a>.</li>
+<li>Risko, E. F., Kelly, M. O., Patel, P., Gaspar, C. Offloading Memory Leaves Us Vulnerable to Memory Manipulation // Cognition. — 2019. — Vol. 191. — 103954. — URL: <a href="https://doi.org/10.1016/j.cognition.2019.04.023" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.cognition.2019.04.023</a>.</li>
+<li>Henrickson, L. Chatting with the dead: The hermeneutics of thanabots // Media, Culture &amp; Society. — 2023. — Vol. 45, № 5. — URL: <a href="https://doi.org/10.1177/01634437221147626" target="_blank" rel="noopener noreferrer">https://doi.org/10.1177/01634437221147626</a>.</li>
+<li>Morse, T., Birnhack, M. The continuity principle of digital remains // New Media &amp; Society. — 2024. — Vol. 26, № 9. — P. 5240–5258. — URL: <a href="https://doi.org/10.1177/14614448221133535" target="_blank" rel="noopener noreferrer">https://doi.org/10.1177/14614448221133535</a>.</li>
+<li>Haneman, V. J. The Law of Digital Resurrection // Boston College Law Review. — 2025. — Vol. 66, № 5. — P. 1569–1626. — URL: <a href="https://doi.org/10.70167/YOEQ2314" target="_blank" rel="noopener noreferrer">https://doi.org/10.70167/YOEQ2314</a> (дата обращения: 30.12.2026).</li>
+<li>Dinneen, J. D., et al. Information science and the inevitable: A literature review at the intersection of death and information management // Journal of the Association for Information Science and Technology. — 2023. — URL: <a href="https://doi.org/10.1002/asi.24861" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/asi.24861</a>.</li>
+<li>Harbinja, E., McVey, M., Edwards, L. Post-mortem privacy and digital legacy: a qualitative enquiry // SCRIPTed. — 2024. — Vol. 21. — P. 4–39. — URL: <a href="https://doi.org/10.2218/scrip.210024.4" target="_blank" rel="noopener noreferrer">https://doi.org/10.2218/scrip.210024.4</a> (дата обращения: 30.12.2026).</li>
+<li>Harbinja, E., Morse, T., Edwards, L. Digital remains and post-mortem privacy in the UK: what do users want? // International Review of Law, Computers and Technology. — 2025, online publication. — URL: <a href="https://doi.org/10.1080/13600869.2025.2506164" target="_blank" rel="noopener noreferrer">https://doi.org/10.1080/13600869.2025.2506164</a>.</li>
+<li>Schafer, B., Briggs, J., Moncur, W., Nicol, E., Azzopardi, L. What the Dickens: Post-mortem privacy and intergenerational trust // Computer Law &amp; Security Review. — 2023. — Vol. 49. — 105800. — URL: <a href="https://doi.org/10.1016/j.clsr.2023.105800" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.clsr.2023.105800</a>.</li>
+<li>Allen, A. L., Rothman, J. E. Postmortem Privacy // Michigan Law Review. — 2024. — Vol. 123, № 2. — 285. — URL: <a href="https://doi.org/10.36644/mlr.123.2.postmortem" target="_blank" rel="noopener noreferrer">https://doi.org/10.36644/mlr.123.2.postmortem</a> (дата обращения: 30.12.2026).</li>
+<li>Governing ghostbots // Computer Law &amp; Security Review. — 2023. — Vol. 48. — 105791. — URL: <a href="https://doi.org/10.1016/j.clsr.2023.105791" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.clsr.2023.105791</a>.</li>
+<li>Chapman, M. S. et al. Mitochondrial mutation, drift and selection during human development and aging // Nature Genetics. — 2026. — URL: <a href="https://doi.org/10.1038/s41588-026-02858-7" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s41588-026-02858-7</a> (дата обращения: 30.12.2026).</li>
+<li>Sergeyev, O. et al. Somatic mutations in human ontogenesis and their impact on health // Ageing Research Reviews. — 2026. — Vol. 122. — 103338. — URL: <a href="https://doi.org/10.1016/j.arr.2026.103338" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.arr.2026.103338</a>.</li>
+<li>Converging Technologies for Improving Human Performance: Nanotechnology, Biotechnology, Information Technology and Cognitive Science / ed. by M. C. Roco, W. S. Bainbridge. — 2002. — URL: <a href="https://obamawhitehouse.archives.gov/sites/default/files/microsites/ostp/bioecon-(%23%20023SUPP)%20NSF-NBIC.pdf" target="_blank" rel="noopener noreferrer">https://obamawhitehouse.archives.gov/sites/default/files/microsites/ostp/bioecon-(%23%20023SUPP)%20NSF-NBIC.pdf</a>.</li>
+<li>Drummond, D., Gonsard, A. Definitions and Characteristics of Patient Digital Twins Being Developed for Clinical Use: Scoping Review // Journal of Medical Internet Research. — 2024. — Vol. 26. — e58504. — URL: <a href="https://doi.org/10.2196/58504" target="_blank" rel="noopener noreferrer">https://doi.org/10.2196/58504</a>.</li>
+<li>Fontes, C., Carpentras, D., Mahajan, S. Human digital twins unlocking Society 5.0? Approaches, emerging risks and disruptions // Ethics and Information Technology. — 2024. — Vol. 26. — Article 54. — URL: <a href="https://doi.org/10.1007/s10676-024-09787-1" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s10676-024-09787-1</a>.</li>
+</ol></details>
+<p class="rr-note">Пояснения к научным публикациям приведены в главах. <a href="#chapters">К главам ↑</a></p>
+</div></details>
+<details id="limits" class="map-limits"><summary>Ограничения</summary><p>Художественный образ показывает, как люди представляли воскрешение. Для оценки технологии нужны условия эксперимента и его результаты. Сообщение компании отражает её позицию. По этим примерам нельзя оценить вероятность воскрешения или переноса сознания. Полное восстановление личности остаётся недоказанным.</p><dl id="category-limits"></dl><p class="rr-note">Даты автожектора относятся к разным выступлениям. О первом опыте Брюхоненко сообщил в 1925 году. Новые результаты он представил в 1928 году. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2743238/" target="_blank" rel="noopener">Историческое исследование Николая Кременцова ↗</a></p></details></div><details class="map-toc" id="chapters" style="margin-bottom:0!important"><summary>Содержание исследования</summary><nav aria-label="Содержание исследования"><a href="#corpus">Карта ↑</a>
 <a href="#dataset-01">01 · Биологический</a>
 <a href="#dataset-02">02 · Нейрофизиологический</a>
 <a href="#dataset-03">03 · Криогенный</a>
@@ -298,7 +441,7 @@ html body main.rr-shell :is(#tools,#chapters)>summary:hover,#status-choice{color
 <h2>Сохранить знания</h2>
 <p><span class="rr-status">ХУДОЖЕСТВЕННЫЙ ОБРАЗ</span> В фильме «Его звали Роберт» (1967) роботоподобный двойник человека приобретает собственный опыт. Это сюжетный эксперимент с представлением об искусственном человеке, а не описание существовавшей системы.</p>
 <p><span class="rr-status">ЭКСПЕРИМЕНТАЛЬНАЯ СИСТЕМА</span> РИТА (Рисунок–Информация–Текст–Автор) — проект А. П. Ершова, А. С. Нариньяни и И. А. Мельчука. Публикация IJCAI 1975 описывает экспериментальную систему для работы с текстами на естественном языке и простыми геометрическими композициями. Она не была универсальной системой понимания языка. <a href="https://ijcai.org/proceedings/1975/61" target="_blank" rel="noopener noreferrer">Первичная публикация IJCAI ↗</a></p>
-<p><span class="rr-status">КОНЦЕПЦИЯ</span> eHOMO Нариньяни — философско-футурологическая концепция человека в условиях развития информационных технологий. Статья опубликована в журнале «Вопросы философии», 2008, № 4, с. 3–17. Это не реализованная технология переноса личности. <a href="https://library.omsu.ru/cgi-bin/irbis64r/cgiirbis_64.exe?C21COM=S&amp;I21DBN=MARS_PRINT&amp;LNG=&amp;P21DBN=MARS&amp;S21CNR=500&amp;S21FMT=FULLW_print&amp;S21P01=0&amp;S21P02=0&amp;S21P03=K%3D&amp;S21STR=человек+%28философия%29&amp;Z21ID=" target="_blank" rel="noopener noreferrer">Библиографическая запись ↗</a>
+<p><span class="rr-status">КОНЦЕПЦИЯ</span> eHOMO Нариньяни — философско-футурологическая концепция человека в условиях развития информационных технологий. Статья опубликована в журнале «Вопросы философии», 2008, № 4, с. 3–17. Это не реализованная технология переноса личности. <a href="https://library.omsu.ru/cgi-bin/irbis64r/cgiirbis_64.exe?C21COM=S&amp;I21DBN=MARS_PRINT&amp;LNG=&amp;P21DBN=MARS&amp;S21CNR=500&amp;S21FMT=FULLW_print&amp;S21P01=0&amp;S21P02=0&amp;S21P03=K%3D&amp;S21STR=человек+%28философия%29&amp;Z21ID=" target="_blank" rel="noopener noreferrer">Библиографическая запись ↗</a></p>
 <p><span class="rr-status">ПРОГРАММА / ГИПОТЕЗА</span> В 2011 году движение «Россия 2045» представило программу исследований по созданию искусственных тел и перспективам переноса сознания. Это исследовательская программа и футурологический сценарий, а не осуществлённая технология. Внешняя память и сохранённые знания расширяют возможности человека, но не равнозначны сохранению личности.</p>
 <p><a href="https://ijcai.org/proceedings/1975/0061.pdf" target="_blank" rel="noopener noreferrer">Публикация о РИТА, IJCAI 1975 ↗</a> · <a href="https://synergia-isa.ru/zasedanie-seminara-as-narinyani/" target="_blank" rel="noopener noreferrer">Семинар Нариньяни, 2010 ↗</a> · <a href="https://www.2045.ru/about" target="_blank" rel="noopener noreferrer">«Россия 2045» ↗</a></p>
 <p class="rr-question">Можно ли сохранить знания человека, не сохранив его самого?</p>
@@ -418,8 +561,7 @@ html body main.rr-shell :is(#tools,#chapters)>summary:hover,#status-choice{color
 <div><span class="rr-number">Метод</span><span class="rr-tag">Семь вопросов</span></div>
 <div>
 <h2>Как сравнивать датасеты</h2>
-<p>Слово «датасет» здесь используется как авторское исследовательское обозначение корпуса данных, биологических материалов или свидетельств, связанных с человеком. Семь категорий выделены по разным основаниям: материалу, функции, способу сохранения, содержанию данных и принципу их объединения. Это сравнительная классификация, а не семь однородных технологий и не доказательство возможности воскрешения.</p>
-<p>Один пример может относиться к нескольким категориям.</p>
+<p>В этом исследовании датасет — набор данных, материалов и свидетельств о человеке. Семь категорий различаются по материалу, функции, способу сохранения, содержанию данных или принципу их объединения. Один пример может относиться к нескольким категориям. В научных примерах сверяем заявленный результат с публикацией.</p>
 <div class="rr-method">
 <div><strong>01 / Объект</strong><p>Что пытаются сохранить или восстановить?</p></div>
 <div><strong>02 / Материал</strong><p>Какие данные, образцы или свидетельства используются?</p></div>
@@ -445,18 +587,22 @@ html body main.rr-shell :is(#tools,#chapters)>summary:hover,#status-choice{color
 <div><strong>6. Кто распоряжается цифровым образом</strong><p>При создании модели важно установить, кто дал согласие на использование данных. Отдельный вопрос — кто может изменить модель или остановить её работу.</p></div>
 </div>
 
-<h3>Как меняется наше представление о человеке, когда его отдельные свойства можно воспроизводить независимо от организма?</h3></div></section>
+<h3>Авторская гипотеза</h3><div class="rr-callout"><p>Чем больше свойств человека можно сохранить, объединить и воспроизвести независимо от его организма, тем важнее становится различать сохранение данных, реконструкцию отдельных свойств и создание новой системы, которая действует от имени человека.</p></div>
+<h3>Чью жизнь продолжает модель?</h3>
+<p>Слепок сохраняет форму лица. Бот может создать новую реплику по материалам переписки. В авторском сценарии цифровая бабушка запоминает события, которые произошли после её смерти.</p>
+<p>Если цифровая модель продолжает приобретать собственный опыт, чью жизнь она продолжает?</p></div></section>
 
 
-</details><h2 class="rr-related">Связанные материалы</h2><div class="rr-links">
+<h2 class="rr-related">Связанные материалы</h2><div class="rr-links">
 <a href="/publications/russian-resurrection-dataset/">Публикация «Русский датасет воскрешения» ↗</a>
 <a href="https://snob.ru/profile/412337/blog/3124396/" target="_blank" rel="noopener noreferrer">Оригинальная статья на «Снобе» ↗</a>
 <a href="/lectures/#lecture-04">Лекция «Русское бессмертное» ↗</a>
 <a href="/research/human-ai-partnership/">Исследование «Диалог с машиной» ↗</a>
 </div>
 <p class="rr-disclosure">Юлия Чернышева · ART.IS.YOU · Авторское исследование. 2026.</p>
+</details>
 </main>
-<link rel="stylesheet" href="/assets/art-is-you/series.css?v=1"><nav id="ay-series" aria-label="Навигация по материалам раздела"><a class="ay-s-prev" href="/research/russian-intellect/"><small>← Назад</small>Русский интеллект</a><a class="ay-s-index" href="/research/#models/dataset">Все карты<small>02 / 03</small></a><a class="ay-s-next" href="/research/artakt-language/"><small>Далее →</small>АртАкт. Слова</a></nav><footer class="ay-site-footer"></footer>
+<link rel="stylesheet" href="/assets/art-is-you/series.css?v=1"><nav id="ay-series" class="map-bottom" aria-label="Переходы между картами"><a class="ay-s-prev" href="/research/russian-intellect/" aria-label="Предыдущая карта. Русский интеллект" title="Русский интеллект">← Назад</a><a class="ay-s-index" href="/research/#models/dataset" aria-label="Все карты. Текущая карта 02 из 03">Все карты</a><a class="ay-s-next" href="/research/artakt-language/" aria-label="Следующая карта. АртАкт. Слова" title="АртАкт. Слова">Далее →</a></nav><footer class="ay-site-footer"></footer>
 <script>
 (()=>{
  const table=document.querySelector('.rr-table'),hint=document.querySelector('#rr-pan');
@@ -495,7 +641,7 @@ const graph=document.getElementById("graph"),NS="http://www.w3.org/2000/svg";
 const palette={fact:"#2c2927",experiment:"#064cff",technology:"#2c2927",concept:"#695e58",hypothesis:"#695e58",art:"#81766d",forecast:"#695e58",publication:"#695e58"};
 function statusOf(s){s=s.toLowerCase();if(/художеств|образ/.test(s))return"art";if(/прогноз|2045|nbic/.test(s))return"forecast";if(/гипотез|программ/.test(s))return"hypothesis";if(/концепц|проект/.test(s))return"concept";if(/эксперимент|опыт|brainex|перфуз/.test(s))return"experiment";if(/факт|артефакт|институт/.test(s))return"fact";return"publication"}
 function svg(tag,attrs,parent=graph,text){const n=document.createElementNS(NS,tag);Object.entries(attrs||{}).forEach(([k,v])=>n.setAttribute(k,v));if(text!==undefined)n.textContent=text;parent.appendChild(n);return n}
-let selected="01",active="Все материалы",nodes=[];
+let selected="",active="Все материалы",nodes=[];
 function renderGraph(){
  graph.innerHTML="";nodes=[];
  const cx=360,cy=302,R=182,r=264;
@@ -507,7 +653,7 @@ function renderGraph(){
  svg("text",{x,y:y>cy+100?y-46:y+48,"text-anchor":"middle",class:"graph-label"},g,d.name);
  g.addEventListener("click",()=>selectDataset(d.id));g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectDataset(d.id)}});
  nodes.push({type:"dataset",id:d.id,status:"all",g});
- d.cases.forEach((c,j)=>{const spread=(j-(d.cases.length-1)/2)*.14,aa=a+spread,xx=cx+Math.cos(aa)*r,yy=cy+Math.sin(aa)*r,st=statusOf(c[2]),cg=svg("g",{role:"button",tabindex:"0","aria-label":c[0]});
+ d.cases.forEach((c,j)=>{const spread=(j-(d.cases.length-1)/2)*.14,aa=a+spread,xx=cx+Math.cos(aa)*r,yy=cy+Math.sin(aa)*r,st=statusOf(c[2]),cg=svg("g",{role:"button",tabindex:"0","aria-label":caseLabel(d,j)[0]});
  svg("path",{d:`M ${x+Math.cos(aa)*32} ${y+Math.sin(aa)*32} Q ${cx+Math.cos(aa)*220} ${cy+Math.sin(aa)*220} ${xx} ${yy}`,stroke:"#776f69","stroke-width":1.35,"vector-effect":"non-scaling-stroke",fill:"none","stroke-dasharray":"3 4"},cg);
  svg("circle",{cx:xx,cy:yy,r:11,fill:palette[st],stroke:"#2c2927","stroke-width":.6},cg);
  cg.addEventListener("click",()=>selectCase(d.id,j));cg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();selectCase(d.id,j)}});
@@ -516,27 +662,218 @@ function renderGraph(){
  });
  applyFilter(active);
 }
-function citeMap(s){return s[0]+" // "+s[1]+'. — URL: <a href="'+s[2]+'" target="_blank" rel="noopener">'+s[2]+'</a>'+(["https://daily.afisha.ru/news/2235-sozdateli-luka-sozdali-cifrovoy-pamyatnik-romanu-mazurenk/", "https://doi.org/10.1038/s41514-026-00421-6", "https://doi.org/10.1038/s41576-024-00804-z", "https://doi.org/10.1038/s41582-020-00428-x", "https://doi.org/10.1038/s41586-019-1099-1", "https://doi.org/10.1038/s41588-026-02858-7", "https://doi.org/10.17879/freeneuropathology-2024-5883", "https://doi.org/10.2218/scrip.210024.4", "https://doi.org/10.2307/2497163", "https://doi.org/10.3389/fmedt.2024.1400615", "https://doi.org/10.3389/fvets.2022.877163", "https://doi.org/10.36644/mlr.123.2.postmortem", "https://doi.org/10.70167/YOEQ2314", "https://ijcai.org/proceedings/1975/61", "https://kriorus.ru/news/v-kriohranilishche-kompanii-kriorus-pomeshcheny-dva-pervyh-pacienta", "https://kriorus.ru/story/Pervyy-press-reliz-KrioRusa", "https://library.omsu.ru/cgi-bin/irbis64r/cgiirbis_64.exe?C21COM=S&I21DBN=MARS&LNG=&S21ALL=%28%3C.%3EK%3Dehomo%3C.%3E%29", "https://mosfilm.ru/cinema/films/begstvo-mistera-mak-kinli/", "https://pmc.ncbi.nlm.nih.gov/articles/PMC2743238/", "https://ru.wikisource.org/wiki/Красная_звезда_(Богданов)/Версия_2", "https://rusneb.ru/catalog/000199_000009_006920341/", "https://search.rsl.ru/ru/record/01009216353", "https://snob.ru/profile/412337/blog/3124396/", "https://synergia-isa.ru/zasedanie-seminara-as-narinyani/", "https://www.2045.ru/about", "https://www.blood.ru/en/about/history/our-history/", "https://www.mediasphera.ru/issues/kardiologiya-i-serdechno-sosudistaya-khirurgiya/2016/6/1199663852016061074", "https://www.rbc.ru/newspaper/2016/10/12/57f4d4b09a79470fc8973c6e"].includes(s[2])?" (дата обращения: 30.12.2026).":"")}
-function renderSources(d){document.getElementById("source-list").innerHTML=d.sources.map(s=>`<div class="source">${citeMap(s)}</div>`).join("")}
+const cardReading={
+ '01':{
+  title:'Переливание крови',
+  question:'Что передаётся вместе с кровью?',
+  material:'Донорскую кровь.',
+  action:'Богданов исследовал обменное переливание и его влияние на организм.',
+  result:'Переливание передаёт биологический материал. В опыте 1928 года у Богданова возникла тяжёлая реакция на переливание.',
+  exampleIndex:0,
+  example:'В романе «Красная звезда» Богданов связал обмен кровью с продлением молодости.',
+  examples:[
+   'Богданов описал обмен крови как способ продления молодости в научно-фантастическом романе.',
+   'Институт изучал переливание крови. Богданов руководил институтом с 1926 по 1928 год.'
+  ]
+ },
+ '02':{
+  title:'Отдельные функции мозга',
+  question:'Какие функции мозга удалось восстановить вне организма?',
+  material:'Изолированный мозг свиньи.',
+  action:'В BrainEx исследователи пропускали раствор через сосуды мозга и измеряли клеточную активность.',
+  result:'Учёные восстановили циркуляцию в мелких сосудах и отдельные клеточные функции.',
+  exampleIndex:3,
+  example:'В опыте авторы не обнаружили общей электрической активности коры.',
+  examples:[
+   'В произведении Беляева аппаратура поддерживает жизнь головы человека. Это сюжет научной фантастики.',
+   'В 1925 году Брюхоненко представил результаты опыта с аппаратом для искусственного кровообращения. В 1928 году он представил новые результаты.',
+   'Документальный фильм показывает медицинские демонстрации своего времени.',
+   'В изолированных мозгах свиней восстановились кровоток и некоторые клеточные функции. Авторы не выявили общей электрической активности коры.',
+   'Модель анализирует записи нейронной активности. В одной из задач авторы применили её к данным мышиной модели болезни Альцгеймера.'
+  ]
+ },
+ '03':{
+  title:'Крионическое хранение тела',
+  question:'Что удаётся сохранить при низкой температуре?',
+  material:'Отдельные клетки и ткани. При крионическом хранении — тело или мозг человека.',
+  action:'Клетки и ткани сохраняют при низкой температуре. После размораживания исследователи проверяют их жизнеспособность.',
+  result:'Некоторые клетки и ткани сохраняют жизнеспособность. Сохранение тела и восстановление работы органов требуют разных проверок.',
+  exampleIndex:2,
+  example:'В 2006 году «КриоРус» сообщила о помещении двух криопациентов в хранилище.',
+  examples:[
+   'В пьесе Маяковского герой просыпается в будущем после замораживания.',
+   'Фильм показывает вымышленную коммерческую услугу сохранения человека до будущего пробуждения.',
+   'Компания сообщила о помещении двух человек в своё хранилище.'
+  ]
+ },
+ '04':{
+  title:'Хранение и обработка знаний',
+  question:'Что из знаний человека можно сохранить во внешнем архиве?',
+  material:'Тексты, записи и формальные связи между понятиями.',
+  action:'Архивы хранят записи. Модели представляют связи между сведениями.',
+  result:'Архив даёт доступ к сохранённым сведениям. Программа может обработать их в заданной области. Как человек применял знания и создавал новые идеи — отдельный вопрос.',
+  exampleIndex:1,
+  example:'Авторы РИТА описали экспериментальную систему для преобразования текстовых описаний в схемы и обратно.',
+  examples:[
+   'В фильме робот-двойник приобретает собственный опыт.',
+   'Экспериментальная система обрабатывала тексты на естественном языке и простые геометрические композиции.',
+   'ОГАС проектировали для сбора и обработки данных. Систему не реализовали в задуманном масштабе.',
+   'Нариньяни предложил концепцию человека в условиях развития информационных технологий.',
+   'Движение предложило программу исследований искусственных тел и возможного переноса сознания.'
+  ]
+ },
+ '05':{
+  title:'Внешность, биография и цифровые следы',
+  question:'Что можно воспроизвести по следам жизни человека?',
+  material:'Форму лица и переписку человека.',
+  action:'Скульптор снимает слепок. Разработчики используют переписку для создания цифрового собеседника.',
+  result:'Слепок фиксирует форму лица. Бот может создавать новые реплики в похожей манере. Отсюда вопрос об ответственности за эти слова.',
+  exampleIndex:2,
+  example:'Переписка Романа Мазуренко стала одним из источников для бота Roman.',
+  examples:[
+   'Посмертная маска сохранила форму лица Александра Пушкина.',
+   'Метод Герасимова восстанавливает черты лица по форме черепа.',
+   'Команда Luka использовала переписку Романа Мазуренко. На её основе бот создавал новые реплики.'
+  ]
+ },
+ '06':{
+  title:'Наследственность и изменения ДНК',
+  question:'Какие сведения о человеке дают генетические данные?',
+  material:'Наследуемые варианты ДНК, мутации в клетках и сведения о регуляции генов.',
+  action:'Исследователи сопоставляют варианты ДНК с признаками организма. Они изучают изменения в клетках и работу генов.',
+  result:'Эти данные описывают наследственные предпосылки, часть истории клеток и регуляцию генов.',
+  exampleIndex:2,
+  example:'Математическая модель оценивает возможный вклад мутаций в продолжительность жизни при заданных допущениях.',
+  examples:[
+   'Обзор рассматривает вклад наследственности и среды в различия между людьми.',
+   'Обзор рассматривает, как механизмы регуляции генов связаны с различиями между людьми.',
+   'Авторы рассчитали возможный вклад мутаций в продолжительность жизни при заданных допущениях.'
+  ]
+ },
+ '07':{
+  title:'Данные для модели человека',
+  question:'Что меняется, если модель получает новый опыт после смерти человека?',
+  material:'Сведения об организме, поведении, знаниях и общении человека.',
+  action:'Разработчики объединяют сведения в цифровую модель. В сценарии цифрового бессмертия модель продолжает получать новые данные.',
+  result:'Модель описывает отдельные свойства человека. В авторском сценарии в ней появляются сведения о событиях, которых человек при жизни не застал.',
+  exampleIndex:4,
+  example:'Внучка рассказывает цифровой бабушке о своём замужестве. Свадьба состоялась после смерти бабушки.',
+  examples:[
+   'Доклад описывает сценарии сближения нанотехнологий, биотехнологий, информационных и когнитивных наук.',
+   'Авторы сравнивают подходы к созданию цифровых двойников человека.',
+   'Авторы систематизируют исследования цифровых двойников человека.',
+   'Работа рассматривает правовые вопросы владения и управления цифровым двойником.',
+   'Доклад описывает сценарий цифрового бессмертия. Юлия Чернышева раскрывает этот сценарий через историю цифровой бабушки, у которой появляется память о новых событиях.'
+  ]
+ }
+};
+function setCardText(id,text){document.getElementById(id).textContent=text}
+function caseLabel(d,index){
+ const [title,date,status,url]=d.cases[index];
+ if(d.id==='02'&&index===1)return ['Автожектор Брюхоненко','1925 и 1928',status,url];
+ if(d.id==='07'&&index===4)return [title,'2026 · горизонт 2040','Сценарий форсайта',url];
+ return [title,date,status,url];
+}
 function renderCard(d){
- document.querySelectorAll('#dataset-list button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===d.id)));
+ const card=document.querySelector('.detail-panel');
+ card.classList.remove('example10');
+ card.querySelector('.case-reading').hidden=true;
+ document.querySelectorAll('#dataset-list button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.id===d.id)));
  document.getElementById('read-dataset').href='#dataset-'+d.id;
- document.getElementById('case-sources').open=false;
-document.getElementById("selected-kicker").textContent=d.id+" / "+d.name.toUpperCase();document.getElementById("selected-title").textContent=d.title;document.getElementById("selected-intro").textContent=d.intro;for(const [field,key] of [["object","object"],["data","data"],["method","method"],["evidence","evidence"],["limit","limit"],["question","question"]])document.getElementById("selected-"+field).textContent=d[key];document.getElementById("case-list").innerHTML=d.cases.map((c,i)=>`<li><button type="button" data-case="${i}"><b>${c[0]}</b><br><span class="meta">${c[1]} · ${c[2]}</span></button></li>`).join("");document.querySelectorAll("[data-case]").forEach(b=>b.addEventListener("click",()=>selectCase(d.id,Number(b.dataset.case))));renderSources(d)}
-function selectDataset(id){selected=id;const d=data.find(x=>x.id===id);renderCard(d);renderGraph();reveal()}
+
+ const text=cardReading[d.id];
+ setCardText('selected-kicker',d.id+' / '+d.name.toUpperCase());
+ setCardText('selected-title',text.title);
+ setCardText('card-brief',text.question);
+ setCardText('card-material',text.material);
+ setCardText('card-action',text.action);
+ setCardText('card-result',text.result);
+ const [featuredTitle,,featuredStatus]=caseLabel(d,text.exampleIndex);
+ setCardText('card-example-status',featuredStatus);
+ setCardText('card-featured-title',featuredTitle);
+ setCardText('card-finding',text.example);
+ document.getElementById('card-featured-title').onclick=()=>selectCase(d.id,text.exampleIndex);
+
+ for(const field of ['intro','object','data','method','evidence','question'])setCardText('selected-'+field,d[field]);
+ const items=document.getElementById('case-list');
+ items.replaceChildren();
+ d.cases.forEach((entry,index)=>{
+  const [title,date,status]=caseLabel(d,index);
+  const item=document.createElement('li');
+  const button=document.createElement('button');
+  const name=document.createElement('strong');
+  const meta=document.createElement('span');
+  button.type='button';
+  button.dataset.case=index;
+  name.textContent=title;
+  meta.className='meta';
+  meta.textContent=date+' · '+status;
+  button.append(name,document.createElement('br'),meta);
+  button.onclick=()=>selectCase(d.id,index);
+  item.append(button);
+  items.append(item);
+ });
+}
+
+function selectDataset(id){selected=id;const d=data.find(x=>x.id===id);renderCard(d);renderGraph();applyFilter(active);reveal()}
 function applyFilter(label){active=label;document.getElementById('status-choice').textContent=label==='Все материалы'?'':'· '+label;document.querySelectorAll("#filters button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===label?"true":"false"));let count=0;nodes.forEach(n=>{const match=label==="Все материалы"||n.type==="dataset"||n.status===labelKey(label);n.g.classList.toggle("outside-filter",!match);if(n.type==="case"&&match)count++});document.getElementById("filter-note").textContent=label==="Все материалы"?"": "Выделено кейсов: "+count+". Остальные остаются на карте."}
 function labelKey(l){return({"Факт":"fact","Эксперимент":"experiment","Действующая технология":"technology","Концепция":"concept","Гипотеза":"hypothesis","Художественный образ":"art","Прогноз":"forecast","Научная публикация":"publication"})[l]||"all"}
-function selectCase(id,i){selected=id;const d=data.find(x=>x.id===id),c=d.cases[i];renderCard(d);document.getElementById("selected-title").textContent=c[0];document.getElementById("selected-intro").textContent=c[1]+" · "+c[2];document.getElementById("selected-evidence").textContent="Кейс открыт из карты. Перейдите к источнику по ссылке ниже.";document.getElementById("source-list").innerHTML=`<div class="source"><b>${c[0]}</b><span> · ${c[2]}</span><a href="${c[3]}" target="_blank" rel="noopener">Открыть источник ↗</a></div>`;renderGraph();applyFilter(active);reveal()}
+function selectCase(id,i){
+ selected=id;
+ const d=data.find(item=>item.id===id);
+ renderCard(d);
+ const [title,date,status]=caseLabel(d,i);
+ setCardText('selected-title',title);
+ setCardText('card-brief',date+' · '+status);
+ setCardText('card-example-text',cardReading[id].examples[i]);
+ document.querySelector('.detail-panel').classList.add('example10');
+ document.querySelector('.case-reading').hidden=false;
+ document.getElementById('card-example-source').href='#example-source-'+id+'-'+i;
+ renderGraph();
+ applyFilter(active);
+ reveal();
+}
 data.forEach(d=>{const b=document.createElement("button");b.className="dataset";b.dataset.id=d.id;b.innerHTML=`<span class="num">${d.id}</span><span><strong>${d.name}</strong><small>${d.cases.length} ${d.cases.length===5?"кейсов":"кейса"}</small></span>`;b.addEventListener("click",()=>selectDataset(d.id));document.getElementById("dataset-list").append(b)});
 statuses.forEach((label,i)=>{const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-pressed",i===0?"true":"false");b.addEventListener("click",()=>applyFilter(label));document.getElementById("filters").append(b)});
-data.forEach(d=>d.sources.forEach(s=>{const li=document.createElement("li");li.innerHTML=`<b>${d.id} / ${d.name}.</b> ${citeMap(s)}`;document.getElementById("full-sources").append(li)}));
-renderGraph();renderCard(data[0]);applyFilter("Все материалы");
-document.getElementById('map-count').textContent='· '+document.querySelectorAll('#full-sources a').length;
-function reveal(){
- const t=document.getElementById('selected-title');
- t.focus({preventScroll:true});
- if(t.getBoundingClientRect().top<80||t.getBoundingClientRect().bottom>innerHeight-100)t.scrollIntoView({block:'start'});
+for(const d of data){
+ const heading=document.createElement('dt');
+ heading.textContent=cardReading[d.id].title;
+ const text=document.createElement('dd');
+ text.textContent=d.limit;
+ document.getElementById('category-limits').append(heading,text);
+
 }
+const bibliography = document.getElementById('sources');
+const exampleSources = document.getElementById('example-sources');
+function revealBibliography() {
+ const hash = window.location.hash;
+ if (hash === '#sources') bibliography.open = true;
+ if (hash.startsWith('#example-source-')) {
+  bibliography.open = true;
+  exampleSources.open = true;
+  document.getElementById(hash.slice(1))?.scrollIntoView();
+ }
+}
+document.getElementById('card-example-source').addEventListener('click', event => {
+ const source = document.getElementById(event.currentTarget.hash.slice(1));
+ if (!source) return;
+ event.preventDefault();
+ if (document.getElementById('corpus').classList.contains('expanded9')) {
+  document.querySelector('#corpus [data-tool=expand]')?.click();
+ }
+ bibliography.open = true;
+ exampleSources.open = true;
+ document.querySelector('.detail-panel').hidden = true;
+ window.history.pushState(null, '', event.currentTarget.hash);
+ requestAnimationFrame(() => {
+  source.focus({preventScroll:true});
+  source.scrollIntoView();
+ });
+});
+window.addEventListener('hashchange', revealBibliography);
+renderGraph();applyFilter("Все материалы");
+revealBibliography();
+function reveal(){document.querySelector('.detail-panel').hidden=false;window.mapInspect?.()}
 
 })();</script></body>
 </html>

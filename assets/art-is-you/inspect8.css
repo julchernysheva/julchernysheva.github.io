@@ -1,0 +1,13 @@
+@layer mapEditorial {
+html body #corpus .layout{display:block}
+html body #corpus .layout>div:first-child{max-width:1000px;margin-inline:auto}
+html body #corpus .detail-panel[hidden],html body .map-inspector[hidden]{display:none!important}
+html body :is(#corpus .detail-panel,#graph02 #selection-card,#quantum-app #results).map-inspector:not([hidden]){
+display:block!important;box-sizing:border-box!important;position:fixed!important;inset:96px 24px auto auto!important;z-index:500!important;width:min(420px,40vw)!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - 120px)!important;max-width:none!important;overflow:auto!important;overscroll-behavior:contain;margin:0!important;box-shadow:0 12px 26px #2c29271a!important;padding:20px!important;background:#efefea!important;border:1px solid #8a8179!important}
+html body .map-inspector::backdrop{background:transparent;pointer-events:none}
+html body .map-inspector :is(p,li,a,button){overflow-wrap:anywhere;white-space:normal}
+html body .map-inspector :is(.back-graph,#clear-selection),html body #quantum-app #results.map-inspector>button:first-of-type{top:7px!important;right:10px!important}
+@media(max-width:900px){
+html body :is(#corpus .detail-panel,#graph02 #selection-card,#quantum-app #results).map-inspector:not([hidden]){inset:auto 12px max(12px,env(safe-area-inset-bottom)) 12px!important;width:auto!important;max-height:54dvh!important;padding:20px 16px!important}
+}
+}

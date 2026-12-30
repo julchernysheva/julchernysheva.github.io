@@ -1,6 +1,11 @@
 @layer mapEditorial {
 .map-after{display:block;box-sizing:border-box;margin:32px var(--m5-edge) 0;color:#2c2927;background:#efefea}
 :is(.rr-shell,#graph02) .map-after{margin-inline:0}
+.map-after > .map-guide{padding:0 0 20px;text-align:left}
+.map-after > .map-guide h2{margin:0 0 8px;color:#695e58!important;font:400 13px/18px "IBM Plex Mono",monospace!important;letter-spacing:0!important;text-transform:none!important}
+.map-after > .map-guide ol{margin:0;padding-inline-start:24px}
+.map-after > .map-guide li{color:#2c2927!important;font:400 14px/20px "IBM Plex Sans",sans-serif!important;letter-spacing:0!important}
+.map-after > .map-guide li+li{margin-top:4px}
 .map-after :is(#sources,#map-references){margin:0!important;width:100%!important;padding:0!important;scroll-margin-top:96px}
 .map-after .map-notes{margin:0;padding:28px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;text-align:left}
 .map-after .map-notes :is(dt,dd){margin:0;padding:0;color:#2c2927!important;text-transform:none!important;letter-spacing:normal!important}
