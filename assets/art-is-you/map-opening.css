@@ -1,0 +1,38 @@
+html body #map-opening{display:block;position:relative;box-sizing:border-box;width:100%;margin:0;padding:40px 32px 0;background:#efefea;color:#2c2927;text-align:left;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none}
+html body #map-opening :is(.mo-path,.mo-credit,.mo-label,.mo-links){font:400 13px/18px "IBM Plex Mono",monospace!important;letter-spacing:0!important;color:#695e58}
+#map-opening :is(.mo-path,.mo-label){text-transform:uppercase}
+html body #map-opening a{font:inherit!important;letter-spacing:inherit!important;color:#2c2927!important;text-decoration:none;background:none;border:0}
+html body #map-opening a:is(:hover,:focus-visible){color:#064cff!important;text-decoration:underline;text-underline-offset:4px}
+html body #map-opening h1#research-detail-title{display:block!important;max-width:none!important;margin:24px 0 16px!important;padding:0!important;color:#2c2927!important;font:400 clamp(36px,5.6vw,64px)/.98 "IBM Plex Sans",sans-serif!important;letter-spacing:-.045em!important;text-transform:none!important}
+html body #map-opening p:is(.mo-sub,.mo-question){font:400 20px/28px "IBM Plex Sans",sans-serif!important;letter-spacing:-.01em!important;max-width:760px;margin:0!important;color:#2c2927!important}
+
+#map-opening .mo-label{margin-bottom:8px}
+#map-opening .mo-links{display:flex;flex-wrap:wrap;column-gap:28px;border-block:1px solid #b8b1a8;padding:4px 0}
+#map-opening .mo-links a{display:inline-flex;align-items:center;min-height:44px}
+html body :is(#atlas,#ri-map,#ri-methodology-title,#ri-result,#ri-corpus,#quantum-app,#q-proof,#legendArea,#method,#sample,#limits,#sources,#conclusion,#corpus,#dataset-01){scroll-margin-top:90px!important}
+html:fullscreen body #map-opening{display:none!important}
+@media(max-width:760px){html body #map-opening{padding:28px 20px 0}#map-opening .mo-links{column-gap:18px}html body #map-opening p:is(.mo-sub,.mo-question){font-size:18px!important;line-height:24px!important}}
+
+#map-opening .mo-findings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;border-top:1px solid #b8b1a8;padding:22px 0 26px}
+html body #map-opening .mo-findings h2{color:#695e58!important;font:400 13px/18px "IBM Plex Mono",monospace!important;text-transform:uppercase!important;letter-spacing:0!important;margin:0 0 8px!important;padding:0!important}
+html body #map-opening .mo-findings p{font:400 16px/24px "IBM Plex Sans",sans-serif!important;text-transform:none!important;color:#2c2927!important;letter-spacing:0!important;margin:0!important;max-width:60ch}
+.mo-reference{margin:18px 0;font:400 16px/24px "IBM Plex Sans",sans-serif}.mo-reference summary{cursor:pointer}
+@media(max-width:760px){#map-opening .mo-findings{grid-template-columns:1fr;gap:16px;padding:18px 0}html body #map-opening .mo-findings h2{margin-bottom:4px!important}}
+/* Approved opening */
+#map-opening .mo-credit{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin:24px 0;padding-bottom:18px;border-bottom:1px solid #b8b1a8}
+#map-opening .mo-findings{margin-top:24px}
+#map-opening .mo-count{font:400 13px/20px "IBM Plex Mono",monospace;color:#695e58;padding-bottom:18px;text-wrap:pretty}
+@media(max-width:760px){#map-opening .mo-credit{margin:18px 0;flex-direction:column;gap:4px}#map-opening .mo-findings{margin-top:18px}}
+
+#map-opening .mo-bar{display:flex;align-items:baseline;justify-content:space-between;gap:4px 16px;flex-wrap:wrap}
+#map-opening .mo-switch{font:400 13px/18px "IBM Plex Mono",monospace;color:#2c2927;margin:0;border:0;padding:0;max-width:100%}
+#map-opening .mo-switch summary{cursor:pointer;list-style:none;padding:13px 0;text-align:right;min-height:44px;box-sizing:border-box}
+#map-opening .mo-switch summary::-webkit-details-marker{display:none}
+#map-opening .mo-switch summary:after{content:" ＋"}
+#map-opening .mo-switch[open] summary:after{content:" −"}
+#map-opening .mo-switch :is(a,span){display:flex;align-items:center;min-height:44px;border-top:1px solid #b8b1a8;padding:4px 0;box-sizing:border-box}
+#map-opening .mo-switch [aria-current],#map-opening .mo-switch summary:hover{color:#064cff}
+#map-opening .mo-switch :focus-visible{outline:2px solid #064cff;outline-offset:2px}
+@media(max-width:650px){#map-opening .mo-switch{width:100%}#map-opening .mo-switch summary{text-align:left}#map-opening .mo-bar{display:block}}
+
+html body :is(#art-map,#quantum-map,#corpus #graph,#ri-map){scroll-margin-top:12px!important}

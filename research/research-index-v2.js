@@ -98,6 +98,10 @@ function sheet(k){
  const media=k==='dataset'?matrix():k==='reverse'?triptych():`<img class="original" src="${item.image}" alt="${item.alt}">`;
  return `<span class="leaf">${punchFrame(i)}<span class="sheetbody">${media}</span></span>`;
 }
+catalog.get('ri').question='Какие методы прошлого продолжают работать внутри современных технологий?';
+catalog.get('quantum').question='Как научные открытия превращаются в квантовые технологии?';
+catalog.get('dataset').question='Из каких данных можно заново собрать человека?';
+catalog.get('artakt').question='Какими словами описывают вечное?';
 const cats=document.querySelector('#cats'),titles=document.querySelector('#titles'),plate=document.querySelector('#plate'),mobile=matchMedia('(max-width:768px)');
 
 let current,rows;
@@ -122,8 +126,28 @@ function show(n,toggle=false){
  <details class="proof"><summary>${row.dataset.key==='future-methods'?'Как работать с методом':item.cta?'Источники и гипотезы':item.label?'Метод и типы данных':'Метод и результат'}</summary><p>${item.process}</p><p>${item.result}</p></details>
  <a class="projects-evolve__cta" href="${item.route}">${item.cta||'Открыть исследование'} →</a>
  ${item.related?'<a class="projects-evolve__cta future-related" href="'+item.related+'">'+item.relatedLabel+' →</a>':''}`;
+ const isMap=groups.models.includes(row.dataset.key);
+ let zoomButton=plate.querySelector('.sheetbutton');
+ if(isMap){
+   const heading=plate.querySelector('h2'),link=document.createElement('a');
+   link.href=item.route;
+   link.className='map-title-link';
+   link.textContent=item.title;
+   heading.replaceChildren(link);
+   const preview=document.createElement('a');
+   preview.href=item.route;
+   preview.className='sheetbutton map-open';
+   preview.setAttribute('aria-label','Открыть карту «'+item.title+'»');
+   preview.append(...Array.from(zoomButton.childNodes));
+   zoomButton.replaceWith(preview);
+   zoomButton.className='map-zoom';
+   zoomButton.type='button';
+   zoomButton.textContent='Увеличить изображение';
+   plate.querySelector('figcaption').append(zoomButton);
+   plate.querySelector('.projects-evolve__cta').textContent='Открыть карту →';
+ }
  if(mobile.matches)plate.querySelector('.index-preview__header').remove();
- plate.querySelector('.sheetbutton').onclick=()=>{const d=document.querySelector('#zoom');d.querySelector('#enlarged').innerHTML=sheet(row.dataset.key);d.showModal();d.querySelector('button').onclick=()=>d.close()};
+ zoomButton.onclick=()=>{const d=document.querySelector('#zoom');d.querySelector('#enlarged').innerHTML=sheet(row.dataset.key);d.showModal();d.querySelector('button').onclick=()=>d.close()};
 }
 function align(el){
  const top=cats.getBoundingClientRect().bottom;
@@ -140,7 +164,7 @@ const filters=window.ART_IS_YOU_FILTERS || [
 ].map(([key,menuLabel])=>({key,menuLabel,href:'/research/'+(key?'#'+key:'')}));
 function draw(){
  const focus=cats.contains(document.activeElement);
- const hash=location.hash.slice(1),key=hash==='future-radar'?'radar':Object.hasOwn(groups,hash)?hash:'',keys=groups[key]||['radar','methods','models','studies'].flatMap(k=>groups[k]);
+ const [hash,requested]=location.hash.slice(1).split('/'),key=hash==='future-radar'?'radar':Object.hasOwn(groups,hash)?hash:'',keys=groups[key]||['radar','methods','models','studies'].flatMap(k=>groups[k]);
  document.querySelector('#territories-title').textContent='Материалов — '+keys.length;
  cats.innerHTML=filters.map(f=>`<a href="${f.href}" ${key===f.key?'aria-current="page"':''}>${f.menuLabel} <small>${groups[f.key]?.length||catalog.size}</small></a>`).join('');
  document.querySelectorAll('.ay-menu-panel--research a').forEach(a=>{if(a.hash===(key?'#'+key:''))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -148,14 +172,14 @@ function draw(){
  rows=[...titles.children];current=-1;
  rows.forEach((a,i)=>{
  let hover;
- a.onmouseenter=()=>{if(!mobile.matches)hover=setTimeout(()=>{if(a.isConnected&&a.matches(':hover'))show(i)},160)};
+ a.onmouseenter=()=>{if(!mobile.matches&&!groups.models.includes(a.dataset.key))hover=setTimeout(()=>{if(a.isConnected&&a.matches(':hover'))show(i)},160)};
  a.onmouseleave=()=>clearTimeout(hover);
  a.onfocus=()=>{if(!mobile.matches)show(i)};
  a.onclick=()=>{show(i,true);align(a)};
  a.onkeydown=e=>{
  if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();const next=(i+(e.key==='ArrowDown'?1:-1)+rows.length)%rows.length;show(next);rows[next].focus({preventScroll:true});align(rows[next])}}
  });
- show(Math.max(0,keys.indexOf(hash==='radar'?keys[0]:hash)));
+ show(Math.max(0,keys.indexOf(requested || (hash==='radar'?keys[0]:hash))));
  if(focus)cats.querySelector('[aria-current]').focus({preventScroll:true});
 }
 cats.onkeydown=e=>{
@@ -168,7 +192,7 @@ function navigate(){
  if(location.hash==='#research-graph'){
    const graph=document.getElementById('research-graph');
    graph.open=true;graph.scrollIntoView();
- }else if(catalog.has(location.hash.slice(1)))rows[current].scrollIntoView();
+ }else if(location.hash.includes('/') && current>=0){cats.scrollIntoView();rows[current].scrollIntoView({block:'nearest'});}else if(catalog.has(location.hash.slice(1)))rows[current].scrollIntoView();
  else cats.scrollIntoView();
 }
 cats.addEventListener('click',e=>{

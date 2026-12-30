@@ -1,0 +1,9 @@
+#ay-series{box-sizing:border-box;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;width:auto;max-width:none;margin:48px clamp(20px,4vw,56px) 32px;padding:12px 0;border-block:1px solid #b8b1a8;background:#efefea;color:#2c2927;clear:both;position:relative;text-transform:none;letter-spacing:normal}
+#ay-series a{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;box-sizing:border-box;min-width:0;min-height:48px;padding:8px 10px;gap:5px;color:#2c2927;background:none;border:none;text-decoration:none;font:400 16px/22px "IBM Plex Sans",sans-serif;text-align:left;overflow-wrap:anywhere;letter-spacing:normal;text-transform:none}
+#ay-series .ay-s-next{align-items:flex-end;text-align:right}
+#ay-series .ay-s-index{align-items:center;text-align:center;grid-column:2}
+#ay-series small{font:400 13px/18px "IBM Plex Mono",monospace;color:#695e58;text-transform:none;letter-spacing:normal}
+#ay-series a:is(:hover,:focus-visible),#ay-series a:is(:hover,:focus-visible) small{color:#064cff}
+#ay-series a:focus-visible{outline:2px solid #064cff;outline-offset:1px}
+@media(max-width:700px){#ay-series{margin:32px 16px 24px;grid-template-columns:1fr 1fr;gap:4px;align-items:start;padding:4px 0 8px}#ay-series a{padding:10px 5px;font-size:15px;line-height:20px;hyphens:auto}#ay-series .ay-s-index{grid-column:1/-1;grid-row:1;flex-direction:row;align-items:center;gap:12px;border-bottom:1px solid #b8b1a8}#ay-series .ay-s-only{grid-column:1/-1;align-items:center}}
+@media print{#ay-series{display:none}}
