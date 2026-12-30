@@ -1,0 +1,35 @@
+/* Editorial frame. Keep media ratios and page-specific gallery rhythms. */
+html[data-grid-page]{--edge:32px;--column-gap:24px;--opening-space:32px;--section-gap:48px}
+@media(max-width:960px){
+ html[data-grid-page]{--edge:20px;--column-gap:16px;--section-gap:32px}
+}
+html[data-grid-page]:not([data-grid-page="42"],[data-grid-page="43"]) body{
+ width:calc(100% - 2 * var(--edge));max-width:none;margin-inline:auto
+}
+html:is([data-grid-page="42"],[data-grid-page="43"]) body main{
+ box-sizing:border-box;width:100%;max-width:none!important;margin-inline:auto;padding-inline:var(--edge)!important;padding-top:var(--opening-space)!important
+}
+html[data-grid-page] body>main{padding-top:var(--opening-space)}
+html[data-grid-page] body>main>small{display:block;line-height:18px}
+html[data-grid-page] body>main>h1{margin:24px 0 var(--section-gap)}
+html[data-grid-page] body>main .grid{column-gap:var(--column-gap)}
+html[data-grid-page="16"] .hero{padding-block:var(--opening-space) var(--section-gap)}
+html[data-grid-page="16"] .forecast-tools{padding-block:12px}
+html[data-grid-page="3"] main .hero{padding:0 0 var(--section-gap);align-items:start}
+html[data-grid-page="3"] main .hero small{display:block}
+html[data-grid-page="3"] main .hero h1{margin:24px 0 0}
+@media(min-width:961px){
+ html[data-grid-page="3"] main .hero,html[data-grid-page="3"] main article{
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--column-gap)
+ }
+ html[data-grid-page="3"] main .hero>div{grid-column:1/9}
+ html[data-grid-page="3"] main .hero>img{grid-column:9/-1;width:100%}
+ html[data-grid-page="3"] main article>.meta{grid-column:1/4}
+ html[data-grid-page="3"] main article>h3{grid-column:4/8}
+ html[data-grid-page="3"] main article>div:last-child{grid-column:8/-1;min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:768px){
+ html[data-grid-page="43"] body main .themes{flex-wrap:wrap!important;gap:4px 16px!important;overflow:visible!important}
+ html[data-grid-page="43"] body main .tools{flex-wrap:wrap!important;gap:12px 16px!important}
+ html[data-grid-page="43"] body main input[type="search"]{width:172px!important;max-width:100%!important;min-width:0!important}
+}

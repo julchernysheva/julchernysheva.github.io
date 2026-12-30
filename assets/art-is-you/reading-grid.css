@@ -1,0 +1,31 @@
+/* Preserve specialist diagrams and reading measures inside a common outer frame. */
+html[data-layout-family]{--reading-edge:32px;--reading-gap:24px}
+@media(max-width:960px){
+ html[data-layout-family]{--reading-edge:20px;--reading-gap:16px}
+}
+html[data-layout-family="reference"] body{padding-inline:var(--reading-edge);margin-block:32px}
+html[data-layout-family="methods"] main.fm{--ay-page-gutter:var(--reading-edge);padding-inline:var(--reading-edge)!important}
+html[data-layout-family="lecture"] main.lecture-shell{--ay-page-gutter:var(--reading-edge)}
+@media(max-width:600px){
+ html[data-layout-family="lecture"] .lecture-heading{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding-block:4px 16px}
+ html[data-layout-family="lecture"] .lecture-heading a{justify-self:start;display:flex;align-items:center;min-height:44px;box-sizing:border-box}
+ html[data-layout-family="lecture"] .lecture-heading h1{line-height:1.18;overflow-wrap:anywhere}
+ html[data-layout-family="lecture"] .lecture-shell>p{margin-top:20px;line-height:1.5}
+}
+html[data-layout-family="essay"] .ay-essay .ay-essay__header{padding-inline:calc(var(--reading-edge) - 1px)}
+html[data-layout-family="essay"] .ay-essay__body{padding-inline:var(--reading-edge)}
+html[data-layout-family="publication"] body>:is(header,main){padding-inline:var(--reading-edge)}
+html[data-layout-family="dialogue"] body>main{padding-inline:var(--reading-edge)}
+html[data-layout-family="field"] #folio{width:calc(100% - var(--reading-edge) * 2);padding-top:32px}
+html[data-layout-family="dataset"] .rr-shell{padding-inline:var(--reading-edge)}
+html[data-layout-family="radar"] body{padding-inline:var(--reading-edge)}
+html[data-layout-family="radar"] .radarLayout{column-gap:var(--reading-gap)}
+@media screen and (min-width:961px){
+ html[data-layout-family="radar"] .radarLayout{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+html[data-layout-family="quantum"]:not(:fullscreen) #quantum-app .shell>.head{padding-inline:calc(var(--reading-edge) - 12px)}
+@media(max-width:700px){
+ html[data-layout-family="quantum"]:not(:fullscreen) #quantum-app .shell>.head{padding-inline:calc(var(--reading-edge) - 6px)}
+}
+html[data-layout-family="lecture"] body.reader .lecture-shell:not(:has(iframe)){padding-bottom:48px}
+html[data-layout-family="lecture"] .lecture-shell>p>a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
