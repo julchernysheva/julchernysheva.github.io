@@ -33,11 +33,22 @@ const graphItems=[
 ];
 const groups={
   studies:['dialogue-with-machine','reverse','living','prearchive','field'],
-  models:['ri','dataset','artakt'],
+  models:['ri','dataset','artakt','quantum-multiplier'],
   radar:["code-radar", "smart-radar", "art-radar", "fashion-radar", "poetry-radar", "changes", "living-radar", "memory-radar", "worlds-radar", "future-radar"]
 };
 const catalog=new Map(graphItems.map(i=>[i.key,i]));
 catalog.set('ri',{...catalog.get('ri'),title:'Русский интеллект'});
+catalog.set('quantum-multiplier', {
+  "title": "Квантовые технологии и мультипликатор",
+  "category": "QUANTUM TECHNOLOGIES",
+  "route": "/research/quantum-multiplier/",
+  "image": "/research/quantum-multiplier/preview.svg",
+  "alt": "Матрица из 33 сочетаний. Синяя линия ведёт от связки «Алмазный датчик + ИИ» к карте магнитного поля.",
+  "question": "В каких задачах квантовая технология экономит время, повышает точность или открывает новую возможность?",
+  "process": "В 33 цепочках сопоставлены научные эксперименты, результаты и условия будущих применений.",
+  "result": "В лабораторном опыте ИИ построил карту магнитного поля по сигналу алмазного датчика. Точность составила 1,8 микротесла.",
+  "cta": "Открыть карту"
+});
 catalog.set('dataset',{
   title:'Русский датасет воскрешения',category:'DATASET',route:'/research/russian-resurrection-dataset/',
   image:'./dataset.svg',alt:'Семь датасетов от биологического до интегрального',
